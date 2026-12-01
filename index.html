@@ -88,7 +88,7 @@ header .ib{width:42px;height:42px;padding:0;display:grid;place-items:center;bord
 .qw{flex:1 1 0;min-width:0;position:relative;display:flex}#q{flex:1 1 auto;width:100%;min-width:0;padding-left:40px;padding-right:40px;background-repeat:no-repeat;background-position:13px center;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239096b0' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E")}
 .sortgrp{flex:1.5 1 0;display:flex;gap:8px;min-width:0}.sortgrp select{flex:1 1 0;min-width:0}
-#qSc[hidden],#fTag[hidden],#fYear[hidden],#fSaga[hidden],#fHty[hidden]{display:none}
+#qSc[hidden],#fTag[hidden],#fYear[hidden],#fRel[hidden],#fSaga[hidden],#fHty[hidden]{display:none}
 .tbm{position:relative;flex:none;width:38px;height:36px;padding:0;display:grid;place-items:center;border-radius:11px;background:var(--panel2)}.tbm svg{transition:transform .2s}.toolbar.open .tbm svg{transform:rotate(180deg)}
 .tbdot{display:none;position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--accent2);border:2px solid var(--panel2);box-sizing:content-box}.tbdot.on{display:block}
 #tbx{display:none}.toolbar.open #tbx{display:flex}
@@ -264,6 +264,17 @@ nav .sh{display:none}
 .stars button.half span{background:linear-gradient(90deg,#ffc53d 50%,var(--mute) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stars button.on{color:#ffc53d;border-color:#ffc53d55;background:#ffc53d14}
 .two{display:flex;gap:8px}.two>div{flex:1;min-width:0}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.pchip{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel2)}
+.pchip button{border:0;border-radius:0;background:transparent;padding:6px 10px;font-size:13px;box-shadow:none}
+.pchip button+button{padding:6px 9px;color:var(--mute);border-left:1px solid var(--line)}
+.pchip.main{border-color:var(--accent)}.pchip.main button:first-child{color:var(--accent)}
+.runs{display:flex;flex-direction:column;gap:6px}
+.run{display:grid;grid-template-columns:22px 1fr 1fr 34px;gap:6px;align-items:center}
+.run b{font-size:12px;color:var(--mute);text-align:center;font-weight:600}
+.run.hd span{font-size:11px;color:var(--mute)}
+.run input[type=date]{min-width:0;width:100%}
+.run .mini{margin:0;height:34px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .tags button{padding:6px 12px;font-size:13px;border-radius:16px}
 .tags button.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -436,13 +447,14 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
       <option value="progress">Progreso</option>
       <option value="rating">Valoración</option>
       <option value="time">Duración</option>
+      <option value="rel">Lanzamiento</option>
       <option value="manual">Mi orden</option>
       <option value="added">Añadidos</option>
       <option value="saga">Saga</option>
       <option value="fin">Terminado</option>
       <option value="ini">Empezado</option>
     </select><button class="dir" id="fDir" type="button"></button><button class="tbm" id="tbMore" type="button" aria-label="Más filtros" aria-expanded="false" title="Más filtros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><i class="tbdot"></i></button></div></div>
-    <div class="trow" id="tbx"><select id="fYear" aria-label="Año de fin" hidden></select><button id="fSaga" class="fsel" type="button" aria-label="Saga" hidden></button><button id="fTag" class="fsel" type="button" aria-label="Etiquetas" hidden></button><select id="fDur" aria-label="Duración">
+    <div class="trow" id="tbx"><select id="fYear" aria-label="Año de fin" hidden></select><select id="fRel" aria-label="Lanzamiento" hidden></select><button id="fSaga" class="fsel" type="button" aria-label="Saga" hidden></button><button id="fTag" class="fsel" type="button" aria-label="Etiquetas" hidden></button><select id="fDur" aria-label="Duración">
       <option value="">Cualquier duración</option><option value="u5">Menos de 5 h</option><option value="u15">5–15 h</option><option value="u40">15–40 h</option><option value="o40">Más de 40 h</option><option value="none">Sin duración</option>
     </select><select id="fHty" aria-label="Tipo de horas" hidden><option value="">Horas: tu preferencia</option><option value="main">Solo Historia</option><option value="plus">Solo Extras</option><option value="full">Solo Completista</option></select><select id="qSc" aria-label="Buscar en" hidden></select></div>
   </div><div class="sec" id="sec"><h2 id="title"></h2><span id="count"></span><button class="tbtn" id="btnSel" hidden>Seleccionar</button></div><div class="grid" id="grid"></div><div id="empty"></div><div id="more"></div></main>
@@ -663,6 +675,7 @@ Object.assign(EN, {"Importar lista (txt, CSV, JSON)":"Import list (txt, CSV, JSO
 Object.assign(EN, {'Filtro de sagas igual que el de etiquetas: lo abres en una hoja con buscador, incluyes (✓) o excluyes (✕) varias sagas y ves cuántos juegos quedan.':'Series filter now works like the tags filter: open it in a sheet with search, include (✓) or exclude (✕) several series and see how many games remain.','Selección múltiple: las etiquetas y sagas más usadas salen a la vista sin tocar el buscador, con «Ver todas» para el resto. Tocar una saga la pone a todos los seleccionados.':'Multi-select: the most used tags and series are shown without touching the search box, with “Show all” for the rest. Tapping a series sets it on all selected games.','Selección múltiple: ahora ves qué saga tienen los seleccionados (todos la misma, varias o ninguna) y el campo se rellena si comparten una.':'Multi-select: you now see which series the selected games have (all the same, several or none) and the field is filled in when they share one.','En móvil y PC, la flecha que despliega los filtros pasa junto a la de orden ascendente/descendente.':'On mobile and PC, the arrow that expands the filters now sits next to the ascending/descending sort arrow.'});
 Object.assign(EN, {'La barra de búsqueda tiene su propia X para borrar (en algunos móviles no salía la del navegador).':'The search bar has its own clear (X) button (some phones did not show the browser one).','Barra de selección múltiple reordenada: los botones quedan alineados en tres filas.':'Multi-select bar tidied up: the buttons are now aligned in three rows.','Borrar búsqueda':'Clear search'});
 Object.assign(EN, {'Filtrar por sagas':'Filter by series','Buscar saga…':'Search series…','Ninguno tiene saga.':'None of them has a series.'});
+Object.assign(EN, {"Un juego puede tener varias plataformas (p. ej. Switch y PC). La principal (★) es la que sale en la tarjeta como «Switch +1»; toca otra para cambiarla. El filtro por plataforma encuentra el juego por cualquiera de ellas.": "A game can have several platforms (e.g. Switch and PC). The main one (★) shows on the card as “Switch +1”; tap another to change it. The platform filter finds the game by any of them.", "Registro de partidas: cada vez que lo juegas de nuevo se añade una partida con su fecha de inicio y fin. Tus fechas actuales pasan a ser la primera partida; puedes editarlas o quitarlas en el detalle.": "Run log: every time you play it again a run is added with its start and end date. Your current dates become the first run; edit or remove them in the detail view.", "Año de lanzamiento: se rellena solo con HowLongToBeat (o a mano), se ve en el detalle, y puedes filtrar por década («Lanzamiento») y ordenar por lanzamiento.": "Release year: filled in automatically from HowLongToBeat (or by hand), shown in the detail view; filter by decade (“Release”) and sort by release.", "Importar: varias plataformas separadas por «;» y columna «lanzamiento» (CSV y JSON). Las plantillas ya la incluyen.": "Import: several platforms separated by “;” and a “release” column (CSV and JSON). The templates already include it.", "Antes de actualizar, exporta una copia de tus datos (Ajustes › Copias): esta versión cambia cómo se guardan plataformas y fechas.": "Before updating, export a copy of your data (Settings › Backups): this version changes how platforms and dates are stored.", "Plataformas": "Platforms", "Añadir otra plataforma…": "Add another platform…", "Añadir plataforma…": "Add platform…", "Sin plataforma": "No platform", "Año de lanzamiento": "Release year", "Partidas": "Runs", "+ Añadir partida": "+ Add run", "Empezada": "Started", "Terminada": "Finished", "Cualquier lanzamiento": "Any release", "Antes de 1990": "Before 1990", "Sin año": "No year", "Lanzamiento": "Release", "Sin fechas todavía: se rellenan solas al empezar o completar el juego.": "No dates yet: they fill in automatically when you start or finish the game.", "La principal (★) es la que se ve en la tarjeta; toca otra para cambiarla.": "The main one (★) is shown on the card; tap another to change it.", "Hacer principal": "Make main", "Plataforma principal": "Main platform"});
 const RULES = [
   [/^Sagas · (\d+)$/, (m, n) => `Series · ${n}`],
   [/^Saga actual: «(.+)»\.$/, (m, t) => `Current series: “${t}”.`],
@@ -795,12 +808,16 @@ if (LANG === 'en'){
 const TRASH_MS = 30 * 864e5;   // los juegos eliminados se guardan 30 días en la papelera
 if (!D.games) D.games = {};
 D.meta = cleanMeta(D.meta);   // retos anuales (se sincronizan)
+const platFix = p => { p = typeof p === 'string' ? p.trim() : ''; const k = p.toLowerCase(); return Object.prototype.hasOwnProperty.call(PLAT_ALIAS, k) ? PLAT_ALIAS[k] : p; };
+const runMirror = g => { const l = g.runs[g.runs.length - 1]; g.started = l ? l.s : ''; g.finished = l ? l.f : ''; };   // «Empezado» y «Terminado» son los de la última partida
+const plats = g => g.platforms && g.platforms.length ? g.platforms : (g.platform ? [g.platform] : []);
+const platTxt = g => { const p = plats(g); return p.length > 1 ? p[0] + ' +' + (p.length - 1) : (p[0] || ''); };   // en tarjetas: la principal y cuántas más
 Object.values(D.games).forEach(g => norm(g));   // completa campos nuevos en datos antiguos
 if (compactTrash()) store(KEY, D);
 let syncBusy = false, syncDirty = false, syncTimer = null;
 const save = () => { if (!store(KEY, D)) toast('No se pudo guardar: almacenamiento lleno o bloqueado'); if (syncBusy) syncDirty = true; else scheduleSync(); };
 const saveS = () => store(SKEY, S);
-const UI = {tab:'playing', q:'', sg:{inc:[], exc:[]}, hty:'', plat:'', tg:{inc:[], exc:[], or:false}, dur:'', year:'', selecting:false, sel:new Set()};
+const UI = {tab:'playing', q:'', sg:{inc:[], exc:[]}, hty:'', plat:'', tg:{inc:[], exc:[], or:false}, dur:'', year:'', rel:'', selecting:false, sel:new Set()};
 const list = () => Object.values(D.games).filter(g => !g.deleted);   // los borrados se conservan como «lápidas» para poder sincronizarlos
 
 /* ---------- toast ---------- */
@@ -823,31 +840,40 @@ function norm(g){
   g.est = Math.max(0, +g.est || 0);   // duración puesta a mano
   for (const k of ['hm', 'hp', 'hf']) g[k] = Math.max(0, +g[k] || 0);   // horas de HowLongToBeat: historia, extras, completista (0 = sin dato)
   g.hid = Math.max(0, Math.round(+g.hid || 0));
-  g.started = typeof g.started === 'string' ? g.started : '';
-  g.finished = typeof g.finished === 'string' ? g.finished : '';
+  const dOk = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '';
+  const rn = x => ({s: dOk(x && x.s), f: dOk(x && x.f)});   // partidas: cada una con su inicio y su fin; las fechas de siempre son la primera
+  g.runs = (Array.isArray(g.runs) ? g.runs.map(rn) : (dOk(g.started) || dOk(g.finished) ? [rn({s:g.started, f:g.finished})] : [])).filter(r => r.s || r.f).slice(0, 50);
+  runMirror(g);
   g.notes = typeof g.notes === 'string' ? g.notes : '';
   g.saga = typeof g.saga === 'string' ? g.saga.trim().slice(0, 60) : '';
-  g.platform = typeof g.platform === 'string' ? g.platform.trim() : '';
-  if (Object.prototype.hasOwnProperty.call(PLAT_ALIAS, g.platform.toLowerCase())) g.platform = PLAT_ALIAS[g.platform.toLowerCase()];
+  let ps = (Array.isArray(g.platforms) ? g.platforms : []).map(platFix).filter(Boolean);   // varias plataformas: la primera es la principal
+  if (!ps.length && platFix(g.platform)) ps = [platFix(g.platform)];
+  g.platforms = ps.filter((x, i) => ps.findIndex(y => y.toLowerCase() === x.toLowerCase()) === i).slice(0, 12); g.platform = g.platforms[0] || '';
+  g.year = (y => y >= 1950 && y <= 2100 ? y : 0)(Math.round(+g.year || 0));   // año de lanzamiento (0 = sin dato)
   g.cover = typeof g.cover === 'string' ? g.cover : '';
   if (g.order === null || g.order === '' || g.order === undefined || !Number.isFinite(+g.order)) delete g.order; else g.order = +g.order;
   if (g.deleted !== true) delete g.deleted;
   return g;
 }
-function applyStatus(g, s){   // cambia de lista y mantiene fechas, progreso y veces completado
+function applyStatus(g, s){   // cambia de lista y mantiene partidas, progreso y veces completado
   const prev = g.status, today = ymd(); g.status = s;
+  if (!Array.isArray(g.runs)) g.runs = [];
+  const cur = () => g.runs[g.runs.length - 1];
   if (s === 'playing'){
-    if (prev === 'done'){ g.progress = 0; g.started = today; g.finished = ''; }
-    else if (!g.started) g.started = today;
+    if (prev === 'done'){ g.progress = 0; g.runs.push({s: today, f: ''}); }   // rejugar: nueva partida (la anterior se conserva)
+    else if (!cur()) g.runs.push({s: today, f: ''});
+    else if (!cur().s) cur().s = today;
     if (g.progress >= 100) g.progress = 0;
   } else if (s === 'done'){
-    g.progress = 100; if (!g.started) g.started = today;
-    g.finished = today; if (prev !== 'done') g.plays = (g.plays || 0) + 1;
+    g.progress = 100;
+    if (!cur()) g.runs.push({s: today, f: today}); else { if (!cur().s) cur().s = today; cur().f = today; }
+    if (prev !== 'done') g.plays = (g.plays || 0) + 1;
   }
+  runMirror(g);
 }
 function makeGame(o){   // crea el juego sin guardarlo (para editarlo antes de añadirlo)
   const now = Date.now();
-  const g = norm({id: uid(), title: o.title.trim(), platform: o.platform || '', status: 'backlog', progress: 0,
+  const g = norm({id: uid(), title: o.title.trim(), platform: o.platform || '', platforms: o.platforms, year: o.year || 0, status: 'backlog', progress: 0,
     cover: o.cover || '', sgdbId: o.sgdbId || null, added: now, updated: now});
   applyStatus(g, o.status || 'backlog'); return g;
 }
@@ -909,7 +935,7 @@ async function hltbFind(title){   // busca con el título tal cual y, si no coin
   const c = cleanTitle(title); if (c && nrmT(c) !== nrmT(title)){ const m2 = bestHltb(c, await hltbSearch(c)); if (usable(m2)) return m2; }
   return null;
 }
-function hltbApply(g, r){ g.hid = r.id || 0; g.hm = r.main || 0; g.hp = r.plus || 0; g.hf = r.full || 0; if (S.hOver) g.est = 0; }
+function hltbApply(g, r){ if (!g.year && +r.year >= 1950 && +r.year <= 2100) g.year = Math.round(+r.year); g.hid = r.id || 0; g.hm = r.main || 0; g.hp = r.plus || 0; g.hf = r.full || 0; if (S.hOver) g.est = 0; }
 async function hltbFill(id, known){   // al añadir un juego: se rellena solo y sin avisar si algo falla (si ya se buscó al añadirlo, se reutiliza)
   try {
     const g = D.games[id]; if (!g || g.deleted || hasHltb(g)) return;
@@ -1042,6 +1068,7 @@ function sgByName(name){   // para juegos que solo conocemos por nombre (de HowL
   })());
   return sgNames.get(name);
 }
+const relYear = r => r && r.release_date ? new Date(r.release_date * 1000).getUTCFullYear() : 0;
 const hRow = g => ({id:null, name:g.name, release_date:g.year ? Date.UTC(g.year, 0, 1) / 1000 : 0, h:g});   // fila de un juego que solo sale en HowLongToBeat
 const coverCache = new Map();
 async function grids(id, all, page){
@@ -1093,7 +1120,7 @@ const TOMB_MS = 90 * 864e5;   // las lápidas se limpian a los 90 días
 function adopt(id, g){        // copia saneada de un juego que viene de fuera (importación o nube)
   if (!g || typeof g.title !== 'string' || !ST[g.status]) return null;
   return norm({id, title:g.title, platform:g.platform, status:g.status, progress:clamp(+g.progress || 0, 0, 100), cover:g.cover, sgdbId:g.sgdbId || null,
-    notes:g.notes, saga:g.saga, tags:g.tags, rating:g.rating, plays:g.plays, est:g.est, hm:g.hm, hp:g.hp, hf:g.hf, hid:g.hid, started:g.started, finished:g.finished,
+    notes:g.notes, saga:g.saga, tags:g.tags, rating:g.rating, plays:g.plays, est:g.est, hm:g.hm, hp:g.hp, hf:g.hf, hid:g.hid, started:g.started, finished:g.finished, platforms:g.platforms, runs:g.runs, year:g.year,
     added:g.added || Date.now(), updated:+g.updated || 0, order:g.order, deleted:g.deleted === true});
 }
 function mergeRemote(remote, remoteMeta){   // gana el cambio más reciente de cada juego
@@ -1260,7 +1287,7 @@ async function openVersion(d){
     const missing = [...old.values()].filter(g => !D.games[g.id] || D.games[g.id].deleted);
     const extra = list().filter(g => !old.has(g.id));
     $('#vb').innerHTML = `<div class="kpis"><div class="kpi"><b>${old.size}</b><small>juegos en esa versión</small></div><div class="kpi"><b>${missing.length}</b><small>que ahora no tienes</small></div></div>
-      ${missing.length ? '<h3>Juegos que faltan</h3>' + missing.slice(0, 40).map(g => `<div class="res"><div class="th">${coverHTML(g)}</div><div class="t"><b>${esc(g.title)}</b><small>${esc([g.platform, ST[g.status].label].filter(Boolean).join(' · '))}</small></div></div>`).join('') : ''}
+      ${missing.length ? '<h3>Juegos que faltan</h3>' + missing.slice(0, 40).map(g => `<div class="res"><div class="th">${coverHTML(g)}</div><div class="t"><b>${esc(g.title)}</b><small>${esc([platTxt(g), ST[g.status].label].filter(Boolean).join(' · '))}</small></div></div>`).join('') : ''}
       <div class="btnrow"><button id="vrec" class="pri" ${missing.length ? '' : 'disabled'}>Recuperar ${missing.length} juego${missing.length === 1 ? '' : 's'}</button></div>
       <div class="btnrow" style="margin-top:8px"><button id="vrev" class="danger">Volver a esta versión</button></div>
       <div class="hint">«Recuperar» solo añade lo que falta y no toca nada más. «Volver a esta versión» deja tu lista como estaba ese día${extra.length ? `; los ${extra.length} juegos que tienes ahora y entonces no estaban irían a la papelera` : ''}.</div>`;
@@ -1299,8 +1326,8 @@ function ph(g){
   return `<div class="ph" style="background:linear-gradient(145deg,hsl(${h} 45% 32%),hsl(${(h + 50) % 360} 50% 20%))">${esc(ini)}</div>`;
 }
 const hrsChip = g => { const h = hoursOf(g); if (!h) return ''; const m = g.est > 0 ? '✎ ' : '~'; return g.status === 'playing' && g.progress > 0 && g.progress < 100 ? 'quedan ' + m + fmtH(h * (1 - g.progress / 100)) : m + fmtH(h); };   // «~» = de HowLongToBeat, «✎» = puesto a mano
-const chip = g => [g.platform, hrsChip(g)].filter(Boolean).join(' · ');
-const chipHTML = g => { const p = g.platform, h = hrsChip(g); if (!p && !h) return ''; return `<span class="chip">${p ? `<span class="cp">${esc(p)}${h ? '<i class="sp"> · </i>' : ''}</span>` : ''}${h ? `<span class="ch">${esc(h)}</span>` : ''}</span>`; };
+const chip = g => [platTxt(g), hrsChip(g)].filter(Boolean).join(' · ');
+const chipHTML = g => { const p = platTxt(g), h = hrsChip(g); if (!p && !h) return ''; return `<span class="chip">${p ? `<span class="cp">${esc(p)}${h ? '<i class="sp"> · </i>' : ''}</span>` : ''}${h ? `<span class="ch">${esc(h)}</span>` : ''}</span>`; };
 function fitChips(){   // una línea si cabe; si no, la plataforma arriba (puede recortarse) y la duración debajo, siempre entera
   document.querySelectorAll('.chip').forEach(c => { const p = c.querySelector('.cp'), h = c.querySelector('.ch'); if (p && h) c.classList.toggle('two', h.offsetTop > p.offsetTop + 2); });
 }
@@ -1320,7 +1347,7 @@ function cardHTML(g, showSt){
 }
 function rowHTML(g, i, showSt){   // vista compacta de «Mi orden»
   const st = ST[g.status], act = actOf(g), next = i === 0 && g.status === 'backlog';
-  const sub = [showSt ? st.label : '', g.platform, hrsChip(g), g.progress ? g.progress + ' %' : ''].filter(Boolean).join(' · ');
+  const sub = [showSt ? st.label : '', platTxt(g), hrsChip(g), g.progress ? g.progress + ' %' : ''].filter(Boolean).join(' · ');
   return `<div class="row2" data-id="${g.id}" style="--c:${st.c}">
     <span class="pos">${i + 1}</span>
     <div class="rth" data-act="open">${coverHTML(g)}</div>
@@ -1339,6 +1366,7 @@ const SORTS = {
   rating:   (a, b) => b.rating - a.rating || b.updated - a.updated,
   time:     (a, b) => { const x = hSel(a), y = hSel(b); return !x && !y ? 0 : !x ? 1 : !y ? -1 : x - y; },       // más corto primero; sin dato al final
   timeDesc: (a, b) => { const x = hoursOf(a), y = hoursOf(b); return !x && !y ? 0 : !x ? 1 : !y ? -1 : y - x; },
+  rel:      (a, b) => (b.year || 0) - (a.year || 0),
   saga:     (a, b) => (a.saga || '').localeCompare(b.saga || '', 'es') || a.title.localeCompare(b.title, 'es'),
   fin:      (a, b) => (b.finished || '').localeCompare(a.finished || ''),
   ini:      (a, b) => (b.started || '').localeCompare(a.started || ''),
@@ -1351,12 +1379,13 @@ if (S.sort === 'manual' && !S.sorts.backlog) S.sorts.backlog = 'manual';   // qu
 if (!S.rev || typeof S.rev !== 'object') S.rev = {};
 for (const k of Object.keys(S.sorts)) if (S.sorts[k] === 'timeDesc'){ S.sorts[k] = 'time'; S.rev[k] = true; }   // antes eran dos órdenes distintos
 const curSort = () => SORTS[S.sorts[UI.tab]] && S.sorts[UI.tab] !== 'timeDesc' ? S.sorts[UI.tab] : (DEF_SORT[UI.tab] || 'updated');
-const DEF_DIR = {saga:'asc', fin:'desc', ini:'desc', updated:'desc', added:'desc', title:'asc', progress:'desc', rating:'desc', time:'asc'};   // sentido natural de cada orden
+const DEF_DIR = {saga:'asc', fin:'desc', ini:'desc', updated:'desc', added:'desc', title:'asc', progress:'desc', rating:'desc', time:'asc', rel:'desc'};   // sentido natural de cada orden
 const curRev = () => curSort() !== 'manual' && !!S.rev[UI.tab];
 const curDir = () => curSort() === 'manual' ? 'asc' : ((DEF_DIR[curSort()] === 'asc') !== curRev() ? 'asc' : 'desc');
 function curCmp(){
   const s = curSort(), f = SORTS[s];
   if (s === 'saga'){ const rv = curRev(); return (a, b) => { const x = a.saga || '', y = b.saga || ''; if (!x || !y) return !x && !y ? a.title.localeCompare(b.title, 'es') : !x ? 1 : -1; return rv ? y.localeCompare(x, 'es') || b.title.localeCompare(a.title, 'es') : x.localeCompare(y, 'es') || a.title.localeCompare(b.title, 'es'); }; }   // sin saga, siempre al final
+  if (s === 'rel'){ const rv = curRev(); return (a, b) => { const x = a.year || 0, y = b.year || 0; if (!x || !y) return !x && !y ? 0 : !x ? 1 : -1; return rv ? x - y : y - x; }; }   // sin año, siempre al final
   if (s === 'fin' || s === 'ini'){ const k = s === 'fin' ? 'finished' : 'started', rv = curRev(); return (a, b) => { const x = a[k] || '', y = b[k] || ''; if (!x || !y) return !x && !y ? 0 : !x ? 1 : -1; return rv ? x.localeCompare(y) : y.localeCompare(x); }; }   // sin fecha, siempre al final
   if (!curRev()) return f;
   return s === 'time' ? SORTS.timeDesc : (a, b) => f(b, a);
@@ -1364,7 +1393,9 @@ function curCmp(){
 const hSel = (g, t = UI.hty) => t ? (g[HKEY[t]] || 0) : hoursOf(g);   // horas según el tipo elegido (Historia / Extras / Completista) o tu preferencia
 const durOk = (g, d, t) => { if (!d) return true; const h = hSel(g, t); return d === 'none' ? !h : !!h && (d === 'u5' ? h < 5 : d === 'u15' ? h >= 5 && h < 15 : d === 'u40' ? h >= 15 && h < 40 : h >= 40); };
 const qScope = () => S.qSc && ST[S.qSc] ? S.qSc : 'all';
-const platOk = g => !UI.plat || (UI.plat === '__none' ? !g.platform : g.platform === UI.plat);
+const platOk = g => !UI.plat || (UI.plat === '__none' ? !plats(g).length : plats(g).includes(UI.plat));
+const relDec = y => !y ? '__none' : y < 1990 ? '<1990' : String(Math.floor(y / 10) * 10);   // década de lanzamiento
+const relOk = g => !UI.rel || relDec(g.year) === UI.rel;
 const tgOn = () => UI.tg.inc.length + UI.tg.exc.length > 0;
 const hasTg = (g, t) => t === '__none' ? !g.tags.length : g.tags.includes(t);
 const tagOk = (g, f = UI.tg) => !f.exc.some(t => hasTg(g, t)) && (!f.inc.length || (f.or ? f.inc.some(t => hasTg(g, t)) : f.inc.every(t => hasTg(g, t))));
@@ -1374,12 +1405,12 @@ const yearOk = g => !UI.year || (UI.year === '__none' ? !g.finished : (g.finishe
 const inView = (g, q) => q ? nrmT(g.title).includes(q) && (qScope() === 'all' || g.status === qScope()) : g.status === UI.tab;   // búsqueda sin tildes ni mayúsculas
 function viewItems(){
   const q = nrmT(UI.q), yr = !q && UI.tab === 'done';
-  return list().filter(g => inView(g, q) && platOk(g) && sagaOk(g) && tagOk(g) && durOk(g, UI.dur) && (!yr || yearOk(g))).sort(curCmp());
+  return list().filter(g => inView(g, q) && platOk(g) && sagaOk(g) && tagOk(g) && durOk(g, UI.dur) && relOk(g) && (!yr || yearOk(g))).sort(curCmp());
 }
 function render(){
   const q = nrmT(UI.q);
   // navegación
-  const filt = !!(UI.plat || sgOn() || tgOn() || UI.dur), counts = {}; list().forEach(g => { if (!filt || (platOk(g) && sagaOk(g) && tagOk(g) && durOk(g, UI.dur))) counts[g.status] = (counts[g.status] || 0) + 1; });
+  const filt = !!(UI.plat || sgOn() || tgOn() || UI.dur || UI.rel), counts = {}; list().forEach(g => { if (!filt || (platOk(g) && sagaOk(g) && tagOk(g) && relOk(g) && durOk(g, UI.dur))) counts[g.status] = (counts[g.status] || 0) + 1; });
   $('#nav').innerHTML = STATUSES.map(s =>
     `<button data-tab="${s.id}" class="${!q && !UI.tiers && UI.tab === s.id ? 'on' : ''}" style="--c:${s.c}">${IC[s.id]}<span class="lg">${s.label}</span><span class="sh">${s.short}</span><span class="n">${counts[s.id] || 0}</span></button>`).join('') +
     `<button data-tier class="tnav${UI.tiers ? ' on' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect class="t0" x="2.8" y="2.6" width="4.8" height="4.8" rx="1.4" fill="currentColor" stroke="none"/><path d="M11 5h10.5"/><rect class="t2" x="2.8" y="9.6" width="4.8" height="4.8" rx="1.4" fill="currentColor" stroke="none"/><path d="M11 12h8"/><rect class="t3" x="2.8" y="16.6" width="4.8" height="4.8" rx="1.4" fill="currentColor" stroke="none"/><path d="M11 19h5.5"/></svg><span class="lg">Tier lists</span><span class="sh">Tier</span></button>`;
@@ -1387,10 +1418,10 @@ function render(){
   // filtros (según los juegos existentes)
   const nq = nrmT(UI.q), base = list().filter(g => inView(g, nq));   // los contadores cuentan lo que hay en la lista que miras
   const pc = {}, tc = {}; let noP = 0, noT = 0;
-  base.forEach(g => { if (g.platform) pc[g.platform] = (pc[g.platform] || 0) + 1; else noP++; if (g.tags.length) g.tags.forEach(t => tc[t] = (tc[t] || 0) + 1); else noT++; });
-  const plats = [...new Set(list().map(g => g.platform).filter(Boolean))].sort((a, b) => (pc[b] || 0) - (pc[a] || 0) || cmpEs(a, b));
-  if (UI.plat && UI.plat !== '__none' && !plats.includes(UI.plat)) UI.plat = '';
-  $('#fPlat').innerHTML = `<option value="">Todas las plataformas (${base.length})</option>` + (noP || UI.plat === '__none' ? `<option value="__none"${UI.plat === '__none' ? ' selected' : ''}>Sin plataforma (${noP})</option>` : '') + plats.map(p => `<option value="${esc(p)}"${p === UI.plat ? ' selected' : ''}>${esc(p)} (${pc[p] || 0})</option>`).join('');
+  base.forEach(g => { if (plats(g).length) plats(g).forEach(p => pc[p] = (pc[p] || 0) + 1); else noP++; if (g.tags.length) g.tags.forEach(t => tc[t] = (tc[t] || 0) + 1); else noT++; });
+  const pls = [...new Set(list().flatMap(plats))].sort((a, b) => (pc[b] || 0) - (pc[a] || 0) || cmpEs(a, b));
+  if (UI.plat && UI.plat !== '__none' && !pls.includes(UI.plat)) UI.plat = '';
+  $('#fPlat').innerHTML = `<option value="">Todas las plataformas (${base.length})</option>` + (noP || UI.plat === '__none' ? `<option value="__none"${UI.plat === '__none' ? ' selected' : ''}>Sin plataforma (${noP})</option>` : '') + pls.map(p => `<option value="${esc(p)}"${p === UI.plat ? ' selected' : ''}>${esc(p)} (${pc[p] || 0})</option>`).join('');
   const ft = $('#fTag'); ft.hidden = !allTags().length;
   const nT = UI.tg.inc.length + UI.tg.exc.length; ft.textContent = nT ? 'Etiquetas · ' + nT : 'Todas las etiquetas'; ft.classList.toggle('act', nT > 0);
   const sagas = [...new Set(list().map(g => g.saga).filter(Boolean))];
@@ -1401,6 +1432,9 @@ function render(){
   const fy = $('#fYear'), years = [...new Set(base.map(g => (g.finished || '').slice(0, 4)).filter(Boolean))].sort().reverse(), showY = !nq && UI.tab === 'done' && years.length > 0;
   if (UI.year && UI.year !== '__none' && !years.includes(UI.year)) UI.year = '';
   fy.hidden = !showY; fy.innerHTML = '<option value="">Cualquier año</option>' + years.map(y => `<option value="${y}"${y === UI.year ? ' selected' : ''}>${y}</option>`).join('') + `<option value="__none"${UI.year === '__none' ? ' selected' : ''}>Sin fecha</option>`;
+  const fr = $('#fRel'), decs = [...new Set(base.filter(g => g.year).map(g => relDec(g.year)))].sort((a, b) => (a === '<1990' ? 0 : +a) - (b === '<1990' ? 0 : +b)).reverse(), noY = base.filter(g => !g.year).length;
+  if (UI.rel && UI.rel !== '__none' && !decs.includes(UI.rel)) UI.rel = '';
+  fr.hidden = !decs.length; fr.innerHTML = '<option value="">Cualquier lanzamiento</option>' + decs.map(d => `<option value="${d}"${d === UI.rel ? ' selected' : ''}>${d === '<1990' ? 'Antes de 1990' : d + '–' + (+d + 9)}</option>`).join('') + (noY ? `<option value="__none"${UI.rel === '__none' ? ' selected' : ''}>Sin año</option>` : '');
   $('#fDur').value = UI.dur;
   const fd = $('#fDir'); fd.disabled = curSort() === 'manual'; fd.textContent = curDir() === 'asc' ? '↑' : '↓';
   fd.setAttribute('aria-label', curDir() === 'asc' ? 'Orden ascendente' : 'Orden descendente'); fd.title = fd.getAttribute('aria-label');
@@ -1408,7 +1442,7 @@ function render(){
   $('#qSc').hidden = !q;
   $('#toolbar').classList.toggle('open', !!S.tbx);
   $('#tbMore').setAttribute('aria-expanded', !!S.tbx);
-  $('#tbMore').querySelector('.tbdot').classList.toggle('on', !S.tbx && !!(tgOn() || UI.dur || sgOn() || (UI.year && UI.tab === 'done') || (q && qScope() !== 'all')));
+  $('#tbMore').querySelector('.tbdot').classList.toggle('on', !S.tbx && !!(tgOn() || UI.dur || UI.rel || sgOn() || (UI.year && UI.tab === 'done') || (q && qScope() !== 'all')));
   $('#qSc').innerHTML = '<option value="all">Todas las listas</option>' + STATUSES.map(st => `<option value="${st.id}"${st.id === qScope() ? ' selected' : ''}>${st.label}</option>`).join('');
   $('#qSc').value = qScope();
   // lista
@@ -1527,6 +1561,7 @@ $('#fPlat').addEventListener('change', e => { UI.plat = e.target.value; render()
 $('#fSort').addEventListener('change', e => { endSel(); S.sorts[UI.tab] = e.target.value; delete S.rev[UI.tab]; saveS(); render(); });
 $('#fDur').addEventListener('change', e => { UI.dur = e.target.value; render(); });
 $('#fYear').addEventListener('change', e => { UI.year = e.target.value; render(); });
+$('#fRel').addEventListener('change', e => { UI.rel = e.target.value; render(); });
 $('#fSaga').addEventListener('click', () => openSagaFilter());
 $('#fHty').addEventListener('change', e => { UI.hty = e.target.value; render(); });
 $('#fDir').addEventListener('click', () => { if (curSort() === 'manual') return; if (S.rev[UI.tab]) delete S.rev[UI.tab]; else S.rev[UI.tab] = true; saveS(); render(); });
@@ -1652,10 +1687,10 @@ function closeSheet(){ $('#wrap').hidden = true; $('#sheet').innerHTML = ''; }
 $('#wrap').addEventListener('mousedown', e => { if (e.target === $('#wrap')) closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#wrap').hidden) closeSheet(); else if (UI.tiers){ if (UI.tid){ UI.tid = null; TS.sel = null; renderTiers(); } else closeTiers(); } else if (UI.selecting) setSelecting(false); });
 
-const platList = () => { const n = {}; list().forEach(g => { if (g.platform) n[g.platform] = (n[g.platform] || 0) + 1; }); return [...new Set([...PLATFORMS, ...Object.keys(n)])].sort((a, b) => (n[b] || 0) - (n[a] || 0) || cmpEs(a, b)); };   // las más usadas primero
-function platSelect(id, val){   // desplegable alfabético; las plataformas propias ya usadas también aparecen
+const platList = () => { const n = {}; list().forEach(g => plats(g).forEach(p => { n[p] = (n[p] || 0) + 1; })); return [...new Set([...PLATFORMS, ...Object.keys(n)])].sort((a, b) => (n[b] || 0) - (n[a] || 0) || cmpEs(a, b)); };   // las más usadas primero
+function platSelect(id, val, ph = 'Sin plataforma'){   // desplegable alfabético; las plataformas propias ya usadas también aparecen
   const all = platList(); if (val && !all.includes(val)) all.unshift(val);
-  return `<select id="${id}"><option value="">Sin plataforma</option>${all.map(p => `<option value="${esc(p)}"${p === val ? ' selected' : ''}>${esc(p)}</option>`).join('')}<option value="__other">Otra (escribir)…</option></select><input id="${id}-o" class="other" placeholder="Nombre de la plataforma" maxlength="40" hidden>`;
+  return `<select id="${id}"><option value="">${ph}</option>${all.map(p => `<option value="${esc(p)}"${p === val ? ' selected' : ''}>${esc(p)}</option>`).join('')}<option value="__other">Otra (escribir)…</option></select><input id="${id}-o" class="other" placeholder="Nombre de la plataforma" maxlength="40" hidden>`;
 }
 function platBind(id, onChange){
   const sel = $('#' + id), inp = $('#' + id + '-o');
@@ -1668,7 +1703,7 @@ const platVal = id => { const sel = $('#' + id); return sel.value === '__other' 
 const normTitle = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 function findDup(title, sgdbId){ const nt = normTitle(title); return list().find(g => (sgdbId && g.sgdbId === sgdbId) || normTitle(g.title) === nt) || null; }
 const platPick = (label, list) => `<select class="ps" aria-label="Elegir plataforma"><option value="">${label}</option>${(list || platList()).map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select>`;
-const dupText = d => `ya en ${ST[d.status].label}${d.platform ? ' (' + d.platform + ')' : ''}`;
+const dupText = d => `ya en ${ST[d.status].label}${plats(d).length ? ' (' + plats(d).join(' / ') + ')' : ''}`;
 function openAdd(prefill){
   openSheet(`
     <div class="top"><h2>Añadir juego</h2><button id="x">Cerrar</button></div>
@@ -1752,13 +1787,13 @@ function openAdd(prefill){
         if (findDup(r.name, r.id) && !row.dataset.ok){ row.dataset.ok = 1; if (sel) sel.value = ''; row.querySelector('small').innerHTML = '<span class="dup">Ya lo tienes. Pulsa otra vez para añadirlo igualmente</span>'; return; }
         row.classList.add('busy');
         let sid = r.id, cover = ''; if (sid) cover = await firstCover(sid); else { const sg = await sgByName(r.name); sid = sg.id; cover = sg.cover; }
-        const ng = addGame({title: r.name, sgdbId: sid || null, cover, ...opts(plat)}); if (S.hAuto !== false) hltbFill(ng.id, hm[i]);
+        const ng = addGame({title: r.name, sgdbId: sid || null, cover, year: relYear(r), ...opts(plat)}); if (S.hAuto !== false) hltbFill(ng.id, hm[i]);
         row.classList.add('added'); row.querySelector('small').textContent = '✓ añadido' + (plat ? ' · ' + plat : ''); row.querySelector('.pls').innerHTML = ''; toast(`«${r.name}» añadido`);
       };
       const editRow = async row => {   // abre la ficha completa antes de añadirlo: no se guarda hasta confirmar
         const i = +row.dataset.i, r = rows[i]; row.classList.add('busy');
         let sid = r.id, cover = ''; try { if (sid) cover = await firstCover(sid); else { const sg = await sgByName(r.name); sid = sg.id; cover = sg.cover; } } catch(_){}
-        const ng = makeGame({title: r.name, sgdbId: sid || null, cover, ...opts('')}); if (usable(hm[i])) hltbApply(ng, hm[i]);
+        const ng = makeGame({title: r.name, sgdbId: sid || null, cover, year: relYear(r), ...opts('')}); if (usable(hm[i])) hltbApply(ng, hm[i]);
         row.classList.remove('busy'); openDetail(ng, {back: () => openAdd(term)});
       };
       box.onclick = e => {
@@ -1998,8 +2033,12 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     <div class="detail-head">
       <div class="th edit" id="dth" role="button" tabindex="0" aria-label="Cambiar portada">${coverHTML(g)}</div>
       <div class="f"><label style="margin-top:0">Título</label><input id="dt" value="${esc(g.title)}">
-        <label>Plataforma</label>${platSelect('dp', g.platform)}</div>
+        <label>Año de lanzamiento</label><input id="dy" type="number" inputmode="numeric" min="1950" max="2100" step="1" value="${g.year || ''}" placeholder="p. ej. 2017"></div>
     </div>
+    <label>Plataformas</label>
+    <div class="pchips" id="dpls">${plats(g).map((p, i) => `<span class="pchip${i ? '' : ' main'}"><button type="button" data-pm="${esc(p)}" title="${i ? 'Hacer principal' : 'Plataforma principal'}">${i ? '☆' : '★'} ${esc(p)}</button><button type="button" data-px="${esc(p)}" aria-label="Quitar ${esc(p)}">✕</button></span>`).join('') || '<span class="hint" style="margin:0">Sin plataforma</span>'}</div>
+    ${platSelect('dp', '', plats(g).length ? 'Añadir otra plataforma…' : 'Añadir plataforma…')}
+    <div class="hint" style="margin-top:6px">La principal (★) es la que se ve en la tarjeta; toca otra para cambiarla.</div>
     <label>Lista</label>
     <div class="seg" id="dst">${STATUSES.map(s => `<button data-s="${s.id}" class="${g.status === s.id ? 'on' : ''}" style="--c:${s.c}">${s.label}</button>`).join('')}</div>
     <label>Progreso</label>
@@ -2007,10 +2046,8 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     <label>Valoración</label>
     <div class="stars" id="dstars">${[1, 2, 3, 4, 5].map(n => `<button data-r="${n}" class="${g.rating >= n ? 'on' : g.rating === n - 0.5 ? 'half' : ''}" aria-label="${n} de 5"><span>★</span></button>`).join('')}</div>
     <div class="hint" style="margin-top:4px">Toca la mitad izquierda de una estrella para media nota (p. ej. 2,5).</div>
-    <div class="two">
-      <div><label>Empezado${g.started ? '<button class="mini" data-clr="started">Quitar</button>' : ''}</label><input id="dd1" type="date" value="${esc(g.started)}"></div>
-      <div><label>Terminado${g.finished ? '<button class="mini" data-clr="finished">Quitar</button>' : ''}</label><input id="dd2" type="date" value="${esc(g.finished)}"></div>
-    </div>
+    <label>Partidas<button class="mini" id="dra">+ Añadir partida</button></label>
+    <div class="runs" id="druns">${g.runs.length ? `<div class="run hd"><span></span><span>Empezada</span><span>Terminada</span><span></span></div>` + g.runs.map((r, i) => { const last = i === g.runs.length - 1; return `<div class="run" data-i="${i}"><b>${i + 1}</b><input type="date"${last ? ' id="dd1"' : ''} data-k="s" value="${esc(r.s)}" aria-label="Empezada"><input type="date"${last ? ' id="dd2"' : ''} data-k="f" value="${esc(r.f)}" aria-label="Terminada"><button type="button" class="mini" data-rx="${i}" aria-label="Quitar partida ${i + 1}">✕</button></div>`; }).join('') : '<div class="hint" style="margin:0">Sin fechas todavía: se rellenan solas al empezar o completar el juego.</div>'}</div>
     <div class="two">
       <div><label>Duración a mano (h)</label><input id="de" type="number" min="0" step="0.5" value="${g.est || ''}" placeholder="p. ej. 25"></div>
       <div><label>Veces completado</label><input id="dpl" type="number" min="0" step="1" value="${g.plays}"></div>
@@ -2037,7 +2074,14 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     };
     if (draft){ $('#dadd').onclick = () => commit(false); $('#dadd2').onclick = () => commit(true); }
     $('#dt').onchange = e => { const t = e.target.value.trim(); if (t){ g.title = t; touch(g); } else e.target.value = g.title; };
-    platBind('dp', v => { g.platform = v; touch(g); draw(); });
+    const setPlats = ps => { g.platforms = ps; g.platform = ps[0] || ''; touch(g); draw(); };
+    platBind('dp', v => { v = platFix(v); if (v && !plats(g).some(x => x.toLowerCase() === v.toLowerCase())) setPlats([...plats(g), v]); else draw(); });
+    $('#dpls').onclick = e => {
+      const x = e.target.closest('[data-px]'), m = e.target.closest('[data-pm]');
+      if (x) setPlats(plats(g).filter(p => p !== x.dataset.px));
+      else if (m && m.dataset.pm !== plats(g)[0]) setPlats([m.dataset.pm, ...plats(g).filter(p => p !== m.dataset.pm)]);
+    };
+    $('#dy').onchange = e => { const y = Math.round(+e.target.value || 0); g.year = y >= 1950 && y <= 2100 ? y : 0; e.target.value = g.year || ''; touch(g); };
     const setSg = v => { v = String(v).trim().slice(0, 60); const ex = list().map(x => x.saga).find(x => x && x.toLowerCase() === v.toLowerCase()); g.saga = ex || v; $('#dsg').value = g.saga; touch(g); };
     $('#dsg').onchange = e => setSg(e.target.value); sagaBox($('#dsg'), $('#dsgs'), setSg);
     $('#dno').onchange = e => { g.notes = e.target.value; touch(g); };
@@ -2047,9 +2091,10 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     r.onchange = () => { setProgress(g, +r.value); draw(); };
     n.onchange = () => { setProgress(g, clamp(+n.value || 0, 0, 100)); draw(); };
     $('#dstars').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; const r = b.getBoundingClientRect(), v = +b.dataset.r - (e.clientX - r.left < r.width * 0.45 ? 0.5 : 0); g.rating = g.rating === v ? 0 : v; touch(g); draw(); };
-    $('#sheet').querySelectorAll('[data-clr]').forEach(b => b.onclick = e => { e.preventDefault(); g[b.dataset.clr] = ''; touch(g); draw(); });
-    $('#dd1').onchange = e => { g.started = e.target.value; touch(g); draw(); };
-    $('#dd2').onchange = e => { g.finished = e.target.value; touch(g); draw(); };
+    const runsChanged = redraw => { g.runs = g.runs.filter(r => r.s || r.f); runMirror(g); touch(g); if (redraw) draw(); };
+    $('#dra').onclick = e => { e.preventDefault(); g.runs.push({s: ymd(), f: ''}); runsChanged(true); };
+    $('#druns').onchange = e => { const inp = e.target.closest('input[data-k]'), row = inp && inp.closest('.run'); if (!inp) return; g.runs[+row.dataset.i][inp.dataset.k] = inp.value; runsChanged(!inp.value); };
+    $('#druns').onclick = e => { const b = e.target.closest('[data-rx]'); if (!b) return; g.runs.splice(+b.dataset.rx, 1); runsChanged(true); };
     $('#de').onchange = e => { g.est = Math.max(0, +e.target.value || 0); touch(g); draw(); };
     $('#dhs').onclick = async () => {
       const box = $('#dhr'); box.innerHTML = '<div class="hint">Buscando…</div>';
@@ -2102,15 +2147,15 @@ const RND_SETS = {playing:['playing'], backlog:['backlog'], wish:['wish'], hold:
 function openRandom(skipId, keep){
   if (!keep || !UI.rnd) UI.rnd = {set:'backlog', plat:UI.plat, tag:UI.tg.inc.find(t => t !== '__none') || '', dur:UI.dur};   // al abrirlo parte de los filtros de la pantalla; luego se cambian aquí
   const f = UI.rnd, base = list().filter(g => RND_SETS[f.set].includes(g.status));
-  const plats = [...new Set(base.map(g => g.platform).filter(Boolean))].sort(cmpEs), tags = [...new Set(base.flatMap(g => g.tags))].sort((a, b) => a.localeCompare(b, 'es'));
-  if (f.plat && !plats.includes(f.plat)) f.plat = ''; if (f.tag && !tags.includes(f.tag)) f.tag = '';
-  const pool = base.filter(g => (!f.plat || g.platform === f.plat) && (!f.tag || g.tags.includes(f.tag)) && durOk(g, f.dur, ''));
+  const pls = [...new Set(base.flatMap(plats))].sort(cmpEs), tags = [...new Set(base.flatMap(g => g.tags))].sort((a, b) => a.localeCompare(b, 'es'));
+  if (f.plat && !pls.includes(f.plat)) f.plat = ''; if (f.tag && !tags.includes(f.tag)) f.tag = '';
+  const pool = base.filter(g => (!f.plat || plats(g).includes(f.plat)) && (!f.tag || g.tags.includes(f.tag)) && durOk(g, f.dur, ''));
   const opts = pool.length > 1 ? pool.filter(g => g.id !== skipId) : pool, g = opts.length ? opts[Math.floor(Math.random() * opts.length)] : null;
   const o = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
   openSheet(`<div class="top"><h2>¿A qué juego ahora?</h2><button id="x">Cerrar</button></div>
     <div class="rnd">
       <div><label>Lista</label><select id="rl">${o('playing', 'Jugando', f.set)}${o('backlog', 'Backlog', f.set)}${o('wish', 'Deseados', f.set)}${o('hold', 'En espera', f.set)}${o('backlog+hold', 'Backlog + En espera', f.set)}</select></div>
-      <div><label>Plataforma</label><select id="rp2"><option value="">Todas las plataformas</option>${plats.map(p => o(p, p, f.plat)).join('')}</select></div>
+      <div><label>Plataforma</label><select id="rp2"><option value="">Todas las plataformas</option>${pls.map(p => o(p, p, f.plat)).join('')}</select></div>
       <div><label>Duración</label><select id="rd">${[['', 'Cualquier duración'], ['u5', 'Menos de 5 h'], ['u15', '5–15 h'], ['u40', '15–40 h'], ['o40', 'Más de 40 h']].map(([v, l]) => o(v, l, f.dur)).join('')}</select></div>
       ${tags.length ? `<div><label>Etiqueta</label><select id="rt"><option value="">Todas las etiquetas</option>${tags.map(t => o(t, t, f.tag)).join('')}</select></div>` : '<div></div>'}
     </div>
@@ -2618,7 +2663,7 @@ async function openCovers(g, back){
 /* --- copiar listas como texto --- */
 function listsText(onlyTab){
   const d = new Date(), head = `BacklogMGR · ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`;
-  const line = g => '• ' + g.title + (g.platform ? ' — ' + g.platform : '') + (g.progress > 0 && g.progress < 100 ? ` — ${g.progress} %` : '') + (g.rating ? ' — ' + '★'.repeat(Math.floor(g.rating)) + (g.rating % 1 ? '½' : '') : '');
+  const line = g => '• ' + g.title + (plats(g).length ? ' — ' + plats(g).join(' / ') : '') + (g.progress > 0 && g.progress < 100 ? ` — ${g.progress} %` : '') + (g.rating ? ' — ' + '★'.repeat(Math.floor(g.rating)) + (g.rating % 1 ? '½' : '') : '');
   const blocks = (onlyTab ? [ST[onlyTab]] : STATUSES).map(s => {
     const items = list().filter(g => g.status === s.id).sort(s.id === 'backlog' ? SORTS.manual : SORTS.title);
     return items.length || onlyTab ? `${T(s.label)} (${items.length})\n${items.map(line).join('\n') || T('(vacía)')}` : '';
@@ -2638,7 +2683,7 @@ function openTrash(){
     <div class="hint">Los juegos eliminados se guardan 30 días y se pueden restaurar.</div>
     <div id="tl">${items.length ? items.map(g => {
       const d = Math.floor((Date.now() - g.updated) / 864e5), left = Math.max(0, 30 - d);
-      return `<div class="res" data-id="${g.id}"><div class="th">${coverHTML(g)}</div><div class="t"><b>${esc(g.title)}</b><small>${esc([g.platform, ST[g.status] && ST[g.status].label].filter(Boolean).join(' · '))} · ${d === 0 ? 'hoy' : 'hace ' + d + ' d'} · quedan ${left} d</small></div><button data-act="restore">Restaurar</button></div>`;
+      return `<div class="res" data-id="${g.id}"><div class="th">${coverHTML(g)}</div><div class="t"><b>${esc(g.title)}</b><small>${esc([platTxt(g), ST[g.status] && ST[g.status].label].filter(Boolean).join(' · '))} · ${d === 0 ? 'hoy' : 'hace ' + d + ' d'} · quedan ${left} d</small></div><button data-act="restore">Restaurar</button></div>`;
     }).join('') : '<div class="hint">La papelera está vacía.</div>'}</div>
     ${items.length ? '<div class="btnrow"><button id="tempty" class="danger">Vaciar papelera</button></div>' : ''}`);
   $('#x').onclick = () => openSettings('data');
@@ -2797,7 +2842,7 @@ function impPlat(raw){   // texto → plataforma de la app; ok = false si no se 
   if (Object.prototype.hasOwnProperty.call(PLAT_ALIAS, lc)) return {name:PLAT_ALIAS[lc], ok:true};
   const k = nrmT(s); if (_impPlat[k]) return {name:_impPlat[k], ok:true};
   if (HPLAT[lc]) return {name:HPLAT[lc], ok:true};
-  const own = list().map(g => g.platform).find(p => p && nrmT(p) === k); if (own) return {name:own, ok:true};
+  const own = list().flatMap(plats).find(p => p && nrmT(p) === k); if (own) return {name:own, ok:true};
   return {name:s, ok:false};
 }
 const impNum = v => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.').replace(/[^\d.\-]/g, '')); return Number.isFinite(n) ? n : 0; };
@@ -2828,6 +2873,7 @@ const IMP_COLS = {
   saga:['saga', 'sagas', 'serie', 'series', 'franchise', 'franquicia'],
   notes:['notes', 'note', 'notas', 'comments', 'comentarios'],
   plays:['plays', 'veces', 'veces completado', 'playthroughs'],
+  year:['year', 'release', 'release year', 'lanzamiento', 'año', 'ano', 'año de lanzamiento', 'anio'],
   cover:['cover', 'portada', 'image', 'imagen']
 };
 const IMP_KEY = (() => { const m = {}; for (const [k, ns] of Object.entries(IMP_COLS)) ns.forEach(n => { m[nrmT(n)] = k; }); return m; })();
@@ -2836,8 +2882,9 @@ const impObj = x => { const o = {}; for (const [k, v] of Object.entries(x)){ con
 
 function impRow(o){   // campos sueltos → fila de la pantalla de revisión
   const title = String(o.title == null ? '' : o.title).replace(/\s+/g, ' ').trim(); if (!title || !/[\p{L}\p{N}]/u.test(title)) return null;   // vacío o solo signos («---»)
-  const st = o.status ? impStatus(o.status) : '', pl = impPlat(o.platform), has = v => v != null && v !== '';
-  return {title, status:st, stBad:o.status && !st ? String(o.status) : '', platform:pl.name, platOk:pl.ok, noPl:false,
+  const pls = (Array.isArray(o.platform) ? o.platform : String(o.platform == null ? '' : o.platform).split(/\s*[;|]\s*/)).map(x => String(x).trim()).filter(Boolean);   // varias plataformas: separadas por «;»
+  const st = o.status ? impStatus(o.status) : '', pl = impPlat(pls[0] || ''), has = v => v != null && v !== '', more = pls.slice(1).map(impPlat).filter(x => x.ok && x.name).map(x => x.name), yr = Math.round(impNum(o.year));
+  return {title, status:st, stBad:o.status && !st ? String(o.status) : '', platform:pl.name, platOk:pl.ok, noPl:false, more, year:yr >= 1950 && yr <= 2100 ? yr : 0,
     rating:has(o.rating) ? impRating(o.rating) : 0, progress:has(o.progress) ? clamp(Math.round(impNum(o.progress)), 0, 100) : 0,
     est:has(o.est) ? Math.max(0, impNum(o.est)) : 0, started:impDate(o.started), finished:impDate(o.finished),
     tags:(Array.isArray(o.tags) ? o.tags : String(o.tags || '').split(/[;|,]/)).map(x => String(x).trim()).filter(Boolean).slice(0, 12),
@@ -2956,9 +3003,9 @@ function impParse(text, name){
 }
 
 /* --- pantalla de entrada --- */
-const IMP_TPL = 'titulo,plataforma,estado,nota,progreso,horas,inicio,fin,etiquetas,saga,notas\nHades,Nintendo Switch,completado,4.5,100,22,2024-03-01,2024-03-20,roguelike;indie,,Me encantó\nCeleste,PC,backlog,,,,,,plataformas,,\nHollow Knight,Nintendo Switch,jugando,,35,,2024-05-02,,metroidvania,,\nThe Legend of Zelda: Breath of the Wild,Nintendo Switch,backlog,,,,,,aventura,The Legend of Zelda,\n';
+const IMP_TPL = 'titulo,plataforma,estado,nota,progreso,horas,inicio,fin,etiquetas,saga,notas,lanzamiento\nHades,Nintendo Switch;PC,completado,4.5,100,22,2024-03-01,2024-03-20,roguelike;indie,,Me encantó,2020\nCeleste,PC,backlog,,,,,,plataformas,,,2018\nHollow Knight,Nintendo Switch,jugando,,35,,2024-05-02,,metroidvania,,,2017\nThe Legend of Zelda: Breath of the Wild,Nintendo Switch,backlog,,,,,,aventura,The Legend of Zelda,,2017\n';
 const IMP_TPL_JSON = JSON.stringify([
-  {titulo:'Hades', plataforma:'Nintendo Switch', estado:'completado', nota:4.5, progreso:100, horas:22, inicio:'2024-03-01', fin:'2024-03-20', etiquetas:['roguelike', 'indie'], saga:'', notas:'Me encantó'},
+  {titulo:'Hades', plataforma:['Nintendo Switch', 'PC'], lanzamiento:2020, estado:'completado', nota:4.5, progreso:100, horas:22, inicio:'2024-03-01', fin:'2024-03-20', etiquetas:['roguelike', 'indie'], saga:'', notas:'Me encantó'},
   {titulo:'Celeste', plataforma:'PC', estado:'backlog', etiquetas:['plataformas']},
   {titulo:'Hollow Knight', plataforma:'Nintendo Switch', estado:'jugando', progreso:35, inicio:'2024-05-02', etiquetas:['metroidvania']},
   {titulo:'The Legend of Zelda: Breath of the Wild', plataforma:'Nintendo Switch', estado:'backlog', saga:'The Legend of Zelda'}
@@ -3084,7 +3131,7 @@ function impReview(p, from){
     for (const r of IM.rows){
       if (!r.sel) continue;
       const status = impEffSt(r);
-      const g = norm({id:uid(), title:r.title, platform:impEffPl(r), status, progress:0, cover:r.cover, sgdbId:null, notes:r.notes, saga:r.saga || '', tags:r.tags, rating:r.rating,
+      const g = norm({id:uid(), title:r.title, platform:impEffPl(r), platforms:r.noPl ? [] : [impEffPl(r), ...(r.more || [])], year:r.year || 0, status, progress:0, cover:r.cover, sgdbId:null, notes:r.notes, saga:r.saga || '', tags:r.tags, rating:r.rating,
         plays:r.plays, est:r.est, started:r.started, finished:r.finished, added:now + ids.length, updated:now + ids.length});
       if (status === 'done'){ g.progress = 100; if (!g.plays) g.plays = 1; } else g.progress = r.progress < 100 ? r.progress : 0;
       D.games[g.id] = g; ids.push(g.id);
@@ -3138,9 +3185,16 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 39;
+const APP_VER = 40;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:40, items:[
+    'Un juego puede tener varias plataformas (p. ej. Switch y PC). La principal (★) es la que sale en la tarjeta como «Switch +1»; toca otra para cambiarla. El filtro por plataforma encuentra el juego por cualquiera de ellas.',
+    'Registro de partidas: cada vez que lo juegas de nuevo se añade una partida con su fecha de inicio y fin. Tus fechas actuales pasan a ser la primera partida; puedes editarlas o quitarlas en el detalle.',
+    'Año de lanzamiento: se rellena solo con HowLongToBeat (o a mano), se ve en el detalle, y puedes filtrar por década («Lanzamiento») y ordenar por lanzamiento.',
+    'Importar: varias plataformas separadas por «;» y columna «lanzamiento» (CSV y JSON). Las plantillas ya la incluyen.',
+    'Antes de actualizar, exporta una copia de tus datos (Ajustes › Copias): esta versión cambia cómo se guardan plataformas y fechas.'
+  ]},
   {v:39, items:[
     'Filtro de sagas igual que el de etiquetas: lo abres en una hoja con buscador, incluyes (✓) o excluyes (✕) varias sagas y ves cuántos juegos quedan.',
     'Selección múltiple: las etiquetas y sagas más usadas salen a la vista sin tocar el buscador, con «Ver todas» para el resto. Tocar una saga la pone a todos los seleccionados.',
@@ -3218,7 +3272,7 @@ window.addEventListener('hashchange', checkSyncLink);   // enlace pulsado con la
 
 /* «Atrás»: cierra la ventana abierta; si no hay ninguna y no estás en el inicio, vuelve al inicio; en el inicio, sale como siempre */
 const isHome = () => UI.tab === 'playing' && !UI.q && !UI.plat && !sgOn() && !tgOn();
-function goHome(){ endSel(); UI.tab = 'playing'; UI.q = ''; UI.plat = ''; UI.sg = {inc:[], exc:[]}; UI.tg = {inc:[], exc:[], or:false}; $('#q').value = ''; render(); $('#main').scrollTop = 0; }
+function goHome(){ endSel(); UI.tab = 'playing'; UI.q = ''; UI.plat = ''; UI.rel = ''; UI.sg = {inc:[], exc:[]}; UI.tg = {inc:[], exc:[], or:false}; $('#q').value = ''; render(); $('#main').scrollTop = 0; }
 const guard = () => history.pushState({bm:'app'}, '', location.href);
 history.replaceState({bm:'base'}, '', location.href); guard();
 window.addEventListener('popstate', e => {

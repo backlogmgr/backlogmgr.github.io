@@ -126,6 +126,13 @@ Importar desde Steam, el resto de la hoja de ruta y, más adelante, cuentas con 
 - Plantillas de ejemplo CSV / JSON / TXT (Ajustes → Datos y copias, y en la pantalla de importar).
 - «Añadir y seguir buscando» en «Editar y añadir». Filtro de sagas traducido.
 
+## Novedades de la versión 40
+- Varias plataformas por juego (la principal ★ sale en la tarjeta como «Switch +1»; el filtro busca en todas).
+- Registro de partidas con inicio y fin; las fechas antiguas pasan a ser la primera partida; rejugar añade una nueva.
+- Año de lanzamiento (HowLongToBeat o a mano): filtro por década y orden por lanzamiento.
+- Importar: plataformas separadas por «;» y columna «lanzamiento».
+- Las estadísticas por plataforma usan la principal; el resumen anual usa la fecha de fin de la última partida.
+
 ## Novedades de la versión 39
 - Filtro de sagas igual que el de etiquetas (hoja con buscador, incluir ✓ / excluir ✕).
 - Selección múltiple: etiquetas y sagas más usadas a la vista con «Ver todas»; tocar una saga la aplica a todos; se ve qué saga tienen los seleccionados.
