@@ -2,6 +2,11 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 45
+- Nuevo campo **Horas jugadas** en cada juego (a mano o desde Steam): sale en la tarjeta junto a la duración de HowLongToBeat, se puede ordenar por él y se sincroniza.
+- Steam tiene su propio botón en Ajustes → Datos y copias («Steam: biblioteca y horas»): al importar la biblioteca se guardan las horas jugadas y «Actualizar horas jugadas de mis juegos» las pone al día en los juegos de PC que ya tienes (los vincula por nombre; no baja las horas escritas a mano).
+- Las importaciones CSV/JSON entienden una columna de horas jugadas.
+
 ## Versión 44
 - Steam: si la lectura normal no funciona, se puede usar una clave gratuita de la API de Steam (opción desplegable en «Importar lista»). Los errores indican qué ha respondido Steam. **Hay que volver a pegar `worker.js` en Cloudflare.**
 - La barra inferior del móvil vuelve a mostrar el número de juegos de cada lista.

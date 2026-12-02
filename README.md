@@ -89,7 +89,7 @@ La app se puede servir desde una dirección propia. Como los datos locales se gu
 La clave se guarda solo en tu navegador. No la subas al repositorio.
 
 ## Importar tu biblioteca de Steam
-En «Importar lista» escribe tu perfil de Steam (nombre, ID de 17 cifras o enlace). El perfil y los «Detalles del juego» deben estar en **Público**. Por defecto el Worker lee la lista pública del perfil, sin clave. Si Steam no responde, usa una clave gratuita de la API (steamcommunity.com/dev/apikey, vale cualquier dominio) en la opción desplegable. Requiere el `worker.js` actual en Cloudflare.
+En Ajustes → Datos y copias → «Steam: biblioteca y horas» escribe tu perfil de Steam (nombre, ID de 17 cifras o enlace). El perfil y los «Detalles del juego» deben estar en **Público**. Por defecto el Worker lee la lista pública del perfil, sin clave. Si Steam no responde, usa una clave gratuita de la API (steamcommunity.com/dev/apikey, vale cualquier dominio) en la opción desplegable. Al importar se guardan las horas jugadas, y «Actualizar horas jugadas de mis juegos» las refresca en los juegos de PC que ya tienes. Requiere el `worker.js` actual en Cloudflare.
 
 ## Pendiente
 

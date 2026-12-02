@@ -490,6 +490,7 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
       <option value="progress">Progreso</option>
       <option value="rating">Valoración</option>
       <option value="time">Duración</option>
+      <option value="played">Horas jugadas</option>
       <option value="manual">Mi orden</option>
       <option value="added">Añadidos</option>
       <option value="saga">Saga</option>
@@ -745,7 +746,11 @@ Object.assign(EN, {"Colecciones propias: crea las tuyas con nombre y color, y me
 Object.assign(EN, {'Importar desde Steam':'Import from Steam','Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.':'Type your profile name, your 17-digit ID or paste your profile link. Your profile and “Game details” must be set to Public.','Perfil de Steam':'Steam profile','Traer mi biblioteca':'Fetch my library','Leyendo tu biblioteca…':'Reading your library…','Desde un archivo o texto':'From a file or text','Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.':'Type your profile name, your 17-digit ID or your profile link.','Tu biblioteca de Steam está vacía.':'Your Steam library is empty.','Primero pon la dirección del Worker.':'First set the Worker address.','El Worker todavía no admite Steam: pega el nuevo worker.js en Cloudflare.':'The Worker does not support Steam yet: paste the new worker.js into Cloudflare.','Tu perfil o los «Detalles del juego» no están en Público: cámbialo en Steam → Privacidad.':'Your profile or “Game details” are not Public: change it in Steam → Privacy.','No he encontrado ese perfil de Steam.':'I could not find that Steam profile.','Steam no ha respondido. Prueba otra vez en un rato.':'Steam did not respond. Try again in a while.','Parece una banda sonora, demo o herramienta':'Looks like a soundtrack, demo or tool','Qué importar':'What to import','Toda la biblioteca':'Whole library','Solo los que has jugado':'Only games you have played','Solo los que no has jugado':'Only unplayed games','Quitados a mano':'Removed by hand','Cumplen una saga o etiqueta de arriba, pero los has sacado de esta colección. Toca uno para devolverlo.':'They match a saga or tag above, but you took them out of this collection. Tap one to put it back.'});
 Object.assign(EN, {'Este juego todavía no está añadido. ¿Descartar los cambios?':'This game has not been added yet. Discard the changes?','Añadir este juego ahora':'Add this game now','Retomarla':'Resume it','Descartarla':'Discard it'});
 Object.assign(EN, {'Importa tu biblioteca de Steam: en «Importar lista» escribe tu perfil (nombre, ID o enlace) y revisa los juegos antes de añadirlos, con sus horas jugadas. Puedes importar solo los jugados o solo los que no has jugado; las bandas sonoras y demos salen sin marcar. Tu perfil y los «Detalles del juego» deben estar en Público.':'Import your Steam library: in “Import list” type your profile (name, ID or link) and review the games before adding them, with their hours played. You can import only the ones you have played or only the unplayed ones; soundtracks and demos come unticked. Your profile and “Game details” must be Public.','Hace falta pegar el nuevo worker.js en Cloudflare para que Steam funcione.':'You need to paste the new worker.js into Cloudflare for Steam to work.','Colecciones por saga o etiqueta: ahora puedes quitar un juego concreto desde su detalle o desde la selección múltiple. Los quitados a mano aparecen en la colección para devolverlos.':'Collections by series or tag: you can now remove a single game from its detail or from multi-select. The ones removed by hand show up in the collection so you can put them back.','Steam: si la lectura normal no funciona, puedes usar una clave gratuita de la API de Steam (opción desplegable en «Importar lista»), y los errores ahora dicen qué ha pasado.':'Steam: if the normal read does not work, you can use a free Steam API key (collapsible option in “Import list”), and errors now say what happened.','La barra de abajo vuelve a mostrar cuántos juegos hay en cada lista.':'The bottom bar shows how many games are in each list again.','Al editar un juego antes de añadirlo, los botones «Añadir» quedan siempre visibles abajo, y «Cancelar» te pregunta antes de descartar lo que hayas cambiado.':'When you edit a game before adding it, the “Add” buttons stay visible at the bottom, and “Cancel” asks before discarding your changes.','En la revisión de una importación puedes añadir un juego concreto al momento («Añadir este juego ahora»), y si cierras la pantalla por error puedes retomar la importación donde estabas.':'In the import review you can add a single game right away (“Add this game now”), and if you close the screen by mistake you can resume the import where you left off.','Arreglado: una etiqueta o saga que ya no existe se quedaba seleccionada en el filtro y no se podía quitar.':'Fixed: a tag or series that no longer exists stayed selected in the filter and could not be removed.','Arreglado: el formulario ya no salta mientras escribes la saga.':'Fixed: the form no longer jumps while you type the series.','Arreglado: las novedades de la versión 43 salían en español con la app en inglés.':'Fixed: the version 43 news showed in Spanish with the app in English.','Si no carga: usar una clave de la API de Steam':'If it does not load: use a Steam API key','Es gratuita: entra en steamcommunity.com/dev/apikey con tu cuenta, pon cualquier nombre de dominio y copia la clave (32 caracteres). Solo se usa para leer tu biblioteca y se guarda en este dispositivo.':'It is free: go to steamcommunity.com/dev/apikey with your account, enter any domain name and copy the key (32 characters). It is only used to read your library and is stored on this device.','Clave de la API de Steam (opcional)':'Steam API key (optional)','Steam no ha aceptado esa clave de la API. Revísala o déjala en blanco.':'Steam did not accept that API key. Check it or leave it blank.','Steam no ha respondido. Prueba otra vez en un rato o usa una clave de la API (opción de abajo).':'Steam did not respond. Try again in a while or use an API key (option below).'});
+Object.assign(EN, {'Nuevo campo «Horas jugadas» en cada juego: lo escribes tú o lo trae Steam. Sale en la tarjeta junto a la duración de HowLongToBeat (▶), se puede ordenar por él y se sincroniza con el resto de datos.':'New “Hours played” field on every game: you type it in or Steam fills it in. It shows on the card next to the HowLongToBeat length (▶), you can sort by it, and it syncs with the rest of your data.','Steam tiene ahora su propio botón en Ajustes → Datos y copias («Steam: biblioteca y horas»). Al importar la biblioteca se guardan las horas jugadas, y «Actualizar horas jugadas de mis juegos» las pone al día en los juegos de PC que ya tienes (los vincula por nombre y no baja las horas que hayas escrito a mano).':'Steam now has its own button in Settings → Data and backups (“Steam: library and hours”). Importing the library saves the hours played, and “Update hours played on my games” refreshes them on the PC games you already have (it links them by name and never lowers hours you typed in).','En las importaciones de CSV y JSON se entiende una columna de horas jugadas (jugadas, played…).':'CSV and JSON imports understand an hours-played column (jugadas, played…).','Steam: biblioteca y horas':'Steam: library and hours','Steam':'Steam','Trae tu biblioteca de Steam o actualiza las horas jugadas de los juegos que ya tienes. Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.':'Fetch your Steam library or update the hours played on the games you already have. Type your profile name, your 17-digit ID or paste your profile link. Your profile and “Game details” must be Public.','Añade los juegos que aún no tienes, con sus horas jugadas. Antes de añadir nada verás una pantalla para revisarlo.':'Adds the games you do not have yet, with their hours played. Before adding anything you will get a screen to review it.','Actualizar horas jugadas de mis juegos':'Update hours played on my games','Pone las horas de Steam en los juegos de PC que ya tienes y los vincula. Si ya tenías horas escritas a mano, no se bajan.':'Puts the Steam hours on the PC games you already have and links them. Hours you typed in by hand are never lowered.','Horas jugadas':'Hours played','Vinculado con Steam: se actualiza desde «Datos y copias → Steam».':'Linked to Steam: it updates from “Data and backups → Steam”.','A mano, o desde Steam.':'By hand, or from Steam.'});
 const RULES = [
+  [/^Horas actualizadas en (\d+) juegos?$/, (m, n) => `Hours updated on ${n} ${n === '1' ? 'game' : 'games'}`],
+  [/^(\d+) vinculados? con Steam$/, (m, n) => `${n} linked to Steam`],
+  [/^(\d+) ya no están en tu biblioteca$/, (m, n) => `${n} no longer in your library`],
   [/^Tienes una importación sin terminar \((\d+) juegos?\)\.$/, (m, n) => `You have an unfinished import (${n} ${n === '1' ? 'game' : 'games'}).`],
   [/^Sagas · (\d+)$/, (m, n) => `Series · ${n}`],
   [/^Saga actual: «(.+)»\.$/, (m, t) => `Current series: “${t}”.`],
@@ -911,6 +916,8 @@ function norm(g){
   g.est = Math.max(0, +g.est || 0);   // duración puesta a mano
   for (const k of ['hm', 'hp', 'hf']) g[k] = Math.max(0, +g[k] || 0);   // horas de HowLongToBeat: historia, extras, completista (0 = sin dato)
   g.hid = Math.max(0, Math.round(+g.hid || 0));
+  g.played = Math.min(99999, Math.max(0, Math.round((+g.played || 0) * 10) / 10));   // horas jugadas (a mano o desde Steam)
+  g.steam = Math.max(0, Math.round(+g.steam || 0));   // appid de Steam, si el juego está vinculado
   const dOk = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '';
   const rn = x => ({s: dOk(x && x.s), f: dOk(x && x.f)});   // partidas: cada una con su inicio y su fin; las fechas de siempre son la primera
   g.runs = (Array.isArray(g.runs) ? g.runs.map(rn) : (dOk(g.started) || dOk(g.finished) ? [rn({s:g.started, f:g.finished})] : [])).filter(r => r.s || r.f).slice(0, 50);
@@ -1201,7 +1208,7 @@ const TOMB_MS = 90 * 864e5;   // las lápidas se limpian a los 90 días
 function adopt(id, g){        // copia saneada de un juego que viene de fuera (importación o nube)
   if (!g || typeof g.title !== 'string' || !ST[g.status]) return null;
   return norm({id, title:g.title, platform:g.platform, status:g.status, progress:clamp(+g.progress || 0, 0, 100), cover:g.cover, sgdbId:g.sgdbId || null,
-    notes:g.notes, saga:g.saga, tags:g.tags, rating:g.rating, plays:g.plays, est:g.est, hm:g.hm, hp:g.hp, hf:g.hf, hid:g.hid, started:g.started, finished:g.finished, platforms:g.platforms, runs:g.runs, casual:g.casual, crown:g.crown, pmode:g.pmode, pmax:g.pmax, chd:g.chd, cht:g.cht,
+    notes:g.notes, saga:g.saga, tags:g.tags, rating:g.rating, plays:g.plays, est:g.est, hm:g.hm, hp:g.hp, hf:g.hf, hid:g.hid, played:g.played, steam:g.steam, started:g.started, finished:g.finished, platforms:g.platforms, runs:g.runs, casual:g.casual, crown:g.crown, pmode:g.pmode, pmax:g.pmax, chd:g.chd, cht:g.cht,
     added:g.added || Date.now(), updated:+g.updated || 0, order:g.order, deleted:g.deleted === true});
 }
 function mergeRemote(remote, remoteMeta){   // gana el cambio más reciente de cada juego
@@ -1407,7 +1414,7 @@ function ph(g){
   const h = hue(g.title);
   return `<div class="ph" style="background:linear-gradient(145deg,hsl(${h} 45% 32%),hsl(${(h + 50) % 360} 50% 20%))">${esc(ini)}</div>`;
 }
-const hrsChip = g => { const h = hoursOf(g); if (!h) return ''; const m = g.est > 0 ? '✎ ' : '~'; return g.status === 'playing' && g.progress > 0 && g.progress < 100 ? 'quedan ' + m + fmtH(h * (1 - g.progress / 100)) : m + fmtH(h); };   // «~» = de HowLongToBeat, «✎» = puesto a mano
+const hrsChip = g => { const h = hoursOf(g), m = g.est > 0 ? '✎ ' : '~', a = !h ? '' : g.status === 'playing' && g.progress > 0 && g.progress < 100 ? 'quedan ' + m + fmtH(h * (1 - g.progress / 100)) : m + fmtH(h); return [a, g.played > 0 ? '▶\uFE0E ' + fmtH(g.played) : ''].filter(Boolean).join(' · '); };   // «~» = de HowLongToBeat, «✎» = puesto a mano
 const chip = g => [platTxt(g), hrsChip(g)].filter(Boolean).join(' · ');
 const chipHTML = g => { const p = platTxt(g), h = hrsChip(g); if (!p && !h) return ''; return `<span class="chip">${p ? `<span class="cp">${esc(p)}${h ? '<i class="sp"> · </i>' : ''}</span>` : ''}${h ? `<span class="ch">${esc(h)}</span>` : ''}</span>`; };
 function fitChips(){   // una línea si cabe; si no, la plataforma arriba (puede recortarse) y la duración debajo, siempre entera
@@ -1448,6 +1455,7 @@ const SORTS = {
   rating:   (a, b) => b.rating - a.rating || b.updated - a.updated,
   time:     (a, b) => { const x = hSel(a), y = hSel(b); return !x && !y ? 0 : !x ? 1 : !y ? -1 : x - y; },       // más corto primero; sin dato al final
   timeDesc: (a, b) => { const x = hoursOf(a), y = hoursOf(b); return !x && !y ? 0 : !x ? 1 : !y ? -1 : y - x; },
+  played:   (a, b) => { const x = a.played, y = b.played; return !x && !y ? 0 : !x ? 1 : !y ? -1 : y - x; },   // más jugadas primero; sin dato al final
   saga:     (a, b) => (a.saga || '').localeCompare(b.saga || '', 'es') || a.title.localeCompare(b.title, 'es'),
   fin:      (a, b) => (b.finished || '').localeCompare(a.finished || ''),
   ini:      (a, b) => (b.started || '').localeCompare(a.started || ''),
@@ -2234,6 +2242,10 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     <label>Partidas<button class="mini" id="dra">+ Añadir partida</button></label>
     <div class="runs" id="druns">${g.runs.length ? `<div class="run hd"><span></span><span>Empezada</span><span>Terminada</span><span></span></div>` + g.runs.map((r, i) => { const last = i === g.runs.length - 1; return `<div class="run" data-i="${i}"><b>${i + 1}</b><input type="date"${last ? ' id="dd1"' : ''} data-k="s" value="${esc(r.s)}" aria-label="Empezada"><input type="date"${last ? ' id="dd2"' : ''} data-k="f" value="${esc(r.f)}" aria-label="Terminada"><button type="button" class="mini" data-rx="${i}" aria-label="Quitar partida ${i + 1}">✕</button></div>`; }).join('') : '<div class="hint" style="margin:0">Sin fechas todavía: se rellenan solas al empezar o completar el juego.</div>'}</div>
     <div class="two">
+      <div><label>Horas jugadas</label><input id="dpy" type="number" min="0" step="0.5" value="${g.played || ''}" placeholder="0"></div>
+      <div class="hint" style="margin:22px 0 0">${g.steam ? 'Vinculado con Steam: se actualiza desde «Datos y copias → Steam».' : 'A mano, o desde Steam.'}</div>
+    </div>
+    <div class="two">
       <div><label>Duración a mano (h)</label><input id="de" type="number" min="0" step="0.5" value="${g.est || ''}" placeholder="p. ej. 25"></div>
       <div><label>Veces completado</label><input id="dpl" type="number" min="0" step="1" value="${g.plays}"></div>
     </div>
@@ -2290,6 +2302,7 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     $('#dra').onclick = e => { e.preventDefault(); g.runs.push({s: ymd(), f: ''}); runsChanged(true); };
     $('#druns').onchange = e => { const inp = e.target.closest('input[data-k]'), row = inp && inp.closest('.run'); if (!inp) return; g.runs[+row.dataset.i][inp.dataset.k] = inp.value; runsChanged(!inp.value); };
     $('#druns').onclick = e => { const b = e.target.closest('[data-rx]'); if (!b) return; g.runs.splice(+b.dataset.rx, 1); runsChanged(true); };
+    $('#dpy').onchange = e => { g.played = Math.min(99999, Math.max(0, Math.round((+e.target.value || 0) * 10) / 10)); touch(g); draw(); };
     $('#de').onchange = e => { g.est = Math.max(0, +e.target.value || 0); touch(g); draw(); };
     $('#dhs').onclick = async () => {
       const box = $('#dhr'); box.innerHTML = '<div class="hint">Buscando…</div>';
@@ -2938,7 +2951,7 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
     </div></details>
     <details class="acc" ${which === 'data' ? 'open' : ''}><summary>Datos y copias <small>${list().length} juegos</small></summary><div class="in">
       <div class="btnrow" style="margin-top:0"><button id="exp">Exportar copia</button><button id="imp">Importar copia</button></div>
-      <div class="btnrow" style="margin-top:8px"><button id="impl">Importar lista (txt, CSV, JSON)</button></div>
+      <div class="btnrow" style="margin-top:8px"><button id="impl">Importar lista (txt, CSV, JSON)</button><button id="stbtn">Steam: biblioteca y horas</button></div>
       ${tplLinks()}
       <input id="impf" type="file" accept=".json,application/json" hidden>
       <div class="btnrow" style="margin-top:8px"><button id="copyall">Copiar todas las listas</button>${ST[UI.tab] ? `<button id="copycur">Copiar «${esc(ST[UI.tab].label)}»</button>` : ''}</div>
@@ -2987,6 +3000,7 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
   };
   $('#imp').onclick = () => $('#impf').click();
   $('#impl').onclick = () => openImport();
+  $('#stbtn').onclick = () => openSteam();
   bindTpl($('#sheet'));
   $('#tagsbtn').onclick = () => openTags(() => openSettings('tags'));
   $('#settags').onclick = e => { const b = e.target.closest('[data-t]'); if (b) editTag(b.dataset.t, () => openSettings('tags')); };
@@ -3070,6 +3084,7 @@ const IMP_COLS = {
   saga:['saga', 'sagas', 'serie', 'series', 'franchise', 'franquicia'],
   notes:['notes', 'note', 'notas', 'comments', 'comentarios'],
   plays:['plays', 'veces', 'veces completado', 'playthroughs'],
+  played:['played', 'jugadas', 'horas jugadas', 'hours played', 'playtime', 'tiempo jugado'],
   cover:['cover', 'portada', 'image', 'imagen']
 };
 const IMP_KEY = (() => { const m = {}; for (const [k, ns] of Object.entries(IMP_COLS)) ns.forEach(n => { m[nrmT(n)] = k; }); return m; })();
@@ -3084,7 +3099,7 @@ function impRow(o){   // campos sueltos → fila de la pantalla de revisión
     rating:has(o.rating) ? impRating(o.rating) : 0, progress:has(o.progress) ? clamp(Math.round(impNum(o.progress)), 0, 100) : 0,
     est:has(o.est) ? Math.max(0, impNum(o.est)) : 0, started:impDate(o.started), finished:impDate(o.finished),
     tags:(Array.isArray(o.tags) ? o.tags : String(o.tags || '').split(/[;|,]/)).map(x => String(x).trim()).filter(Boolean).slice(0, 12),
-    saga:String(o.saga || '').trim().slice(0, 60), notes:String(o.notes || '').trim().slice(0, 2000), plays:Math.max(0, Math.round(impNum(o.plays))),
+    saga:String(o.saga || '').trim().slice(0, 60), notes:String(o.notes || '').trim().slice(0, 2000), plays:Math.max(0, Math.round(impNum(o.plays))), played:has(o.played) ? Math.max(0, impNum(o.played)) : 0, steam:Math.max(0, Math.round(+o.steam || 0)),
     cover:/^https:\/\//.test(o.cover || '') ? String(o.cover) : '', sel:true, open:false};
 }
 function impClass(p){   // qué es cada trozo de una línea de texto
@@ -3220,17 +3235,7 @@ function openImport(from){
   openSheet(`<div class="top"><h2>Importar lista</h2><button id="x">Atrás</button></div>
     <div class="hint">Un juego por línea (txt), una tabla (CSV) o una lista (JSON). Antes de añadir nada verás una pantalla para revisarlo.</div>
     ${(() => { const o = impPending(); return o ? `<div class="status-line" id="ires">Tienes una importación sin terminar (${o.rows.length} ${o.rows.length === 1 ? 'juego' : 'juegos'}).<div class="btnrow"><button id="iresgo" class="pri">Retomarla</button><button id="iresx">Descartarla</button></div></div>` : ''; })()}
-    <label>Importar desde Steam</label>
-    <div class="hint">Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.</div>
-    <input id="stu" value="${esc(S.steamId || '')}" placeholder="Perfil de Steam" autocomplete="off" spellcheck="false">
-    <details class="hnone"><summary>Si no carga: usar una clave de la API de Steam</summary>
-      <div class="hint">Es gratuita: entra en steamcommunity.com/dev/apikey con tu cuenta, pon cualquier nombre de dominio y copia la clave (32 caracteres). Solo se usa para leer tu biblioteca y se guarda en este dispositivo.</div>
-      <input id="stk" value="${esc(S.steamKey || '')}" placeholder="Clave de la API de Steam (opcional)" autocomplete="off" spellcheck="false">
-    </details>
-    <div class="btnrow"><button id="stgo">Traer mi biblioteca</button></div>
-    <div id="stmsg"></div>
-    <label>Desde un archivo o texto</label>
-    <div class="btnrow"><button id="ifile" class="pri">Elegir archivo</button></div>
+    <div class="btnrow" style="margin-top:12px"><button id="ifile" class="pri">Elegir archivo</button></div>
     <input id="ifin" type="file" accept=".txt,.csv,.tsv,.json,.md,text/*,application/json" hidden>
     <label>O pega aquí tu lista</label>
     <textarea id="itxt" rows="8" placeholder="Hades — Nintendo Switch — ★★★★½&#10;Celeste&#10;Hollow Knight (PC)" spellcheck="false"></textarea>
@@ -3250,8 +3255,6 @@ function openImport(from){
     impReview(p, from);
   };
   if ($('#ires')){ $('#iresgo').onclick = () => impResume(from); $('#iresx').onclick = () => { impUnstash(); $('#ires').remove(); }; }
-  $('#stgo').onclick = () => steamImport(from);
-  $('#stu').onkeydown = e => { if (e.key === 'Enter') steamImport(from); };
   $('#ifile').onclick = () => $('#ifin').click();
   $('#ifin').onchange = async e => { const f = e.target.files[0]; if (!f) return; let t; try { t = await impRead(f); } catch(_){ toast('No he podido leer ese archivo'); return; } run(t, f.name); };
   $('#irev').onclick = () => run($('#itxt').value, '');
@@ -3275,13 +3278,36 @@ function steamRows(games){
   const rows = [];
   for (const g of games){
     const r = impRow({title:g.name, platform:'PC'}); if (!r) continue;
-    r.sh = g.h || 0; r.odd = STEAM_ODD.test(g.name); rows.push(r);
+    r.sh = g.h || 0; r.played = r.sh; r.steam = g.id; r.odd = STEAM_ODD.test(g.name); rows.push(r);
   }
   const p = impPrepare(rows); for (const r of p.rows) if (r.odd) r.sel = false;
   return p;
 }
-async function steamImport(from){
-  const u = $('#stu').value.trim(), msg = (t, d) => { const el = $('#stmsg'); if (el && el.isConnected) el.innerHTML = t ? `<div class="status-line ko">${esc(t)}${d ? `<small data-notr style="display:block;opacity:.7;margin-top:4px">${esc(d)}</small>` : ''}</div>` : ''; };
+const isPcLike = g => plats(g).some(p => /^(pc|steam)/i.test(p));
+function openSteam(){
+  openSheet(`<div class="top"><h2>Steam</h2><button id="x">Atrás</button></div>
+    <div class="hint">Trae tu biblioteca de Steam o actualiza las horas jugadas de los juegos que ya tienes. Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.</div>
+    ${(() => { const o = impPending(); return o && o.kind === 'Steam' ? `<div class="status-line" id="ires">Tienes una importación sin terminar (${o.rows.length} ${o.rows.length === 1 ? 'juego' : 'juegos'}).<div class="btnrow"><button id="iresgo" class="pri">Retomarla</button><button id="iresx">Descartarla</button></div></div>` : ''; })()}
+    <label>Perfil de Steam</label>
+    <input id="stu" value="${esc(S.steamId || '')}" placeholder="Perfil de Steam" autocomplete="off" spellcheck="false">
+    <details class="hnone"><summary>Si no carga: usar una clave de la API de Steam</summary>
+      <div class="hint">Es gratuita: entra en steamcommunity.com/dev/apikey con tu cuenta, pon cualquier nombre de dominio y copia la clave (32 caracteres). Solo se usa para leer tu biblioteca y se guarda en este dispositivo.</div>
+      <input id="stk" value="${esc(S.steamKey || '')}" placeholder="Clave de la API de Steam (opcional)" autocomplete="off" spellcheck="false">
+    </details>
+    <div class="btnrow"><button id="stgo" class="pri">Traer mi biblioteca</button></div>
+    <div class="hint">Añade los juegos que aún no tienes, con sus horas jugadas. Antes de añadir nada verás una pantalla para revisarlo.</div>
+    <div class="btnrow"><button id="stsync">Actualizar horas jugadas de mis juegos</button></div>
+    <div class="hint">Pone las horas de Steam en los juegos de PC que ya tienes y los vincula. Si ya tenías horas escritas a mano, no se bajan.</div>
+    <div id="stmsg"></div>`);
+  $('#x').onclick = () => openSettings('data');
+  if ($('#ires')){ $('#iresgo').onclick = () => impResume('steam'); $('#iresx').onclick = () => { impUnstash(); $('#ires').remove(); }; }
+  $('#stgo').onclick = () => steamImport();
+  $('#stsync').onclick = () => steamSync();
+  $('#stu').onkeydown = e => { if (e.key === 'Enter') steamImport(); };
+}
+const steamMsg = (t, d, cls = 'ko') => { const el = $('#stmsg'); if (el && el.isConnected) el.innerHTML = t ? `<div class="status-line ${cls}">${esc(t)}${d ? `<small data-notr style="display:block;opacity:.7;margin-top:4px">${esc(d)}</small>` : ''}</div>` : ''; };
+async function steamImport(){
+  const u = $('#stu').value.trim(), msg = steamMsg;
   if (!u){ msg('Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.'); return; }
   const b = $('#stgo'); b.disabled = true; b.textContent = 'Leyendo tu biblioteca…'; msg('');
   try {
@@ -3290,9 +3316,31 @@ async function steamImport(from){
     const p = steamRows(j.games);
     if (!p.rows.length){ msg('Tu biblioteca de Steam está vacía.'); return; }
     const cut = p.rows.length > IMP_MAX; if (cut) p.rows = p.rows.slice(0, IMP_MAX);
-    impReview({rows:p.rows, have:p.have, kind:'Steam', cut}, from);
+    impReview({rows:p.rows, have:p.have, kind:'Steam', cut}, 'steam');
   } catch(e){ msg(e.message, e.detail); }
   finally { if (b.isConnected){ b.disabled = false; b.textContent = 'Traer mi biblioteca'; } }
+}
+async function steamSync(){   // horas jugadas de Steam → juegos que ya tienes
+  const u = $('#stu').value.trim();
+  if (!u){ steamMsg('Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.'); return; }
+  const b = $('#stsync'); b.disabled = true; b.textContent = 'Leyendo tu biblioteca…'; steamMsg('');
+  try {
+    const j = await steamFetch(u); S.steamId = u; saveS();
+    const byId = new Map(j.games.map(x => [x.id, x])), byTitle = new Map(); for (const x of j.games){ const k = normTitle(x.name); if (!byTitle.has(k)) byTitle.set(k, x); }
+    let upd = 0, linked = 0, none = 0, now = Date.now();
+    for (const g of list()){
+      if (!g.steam && !isPcLike(g)) continue;
+      const e = g.steam ? byId.get(g.steam) : byTitle.get(normTitle(g.title));
+      if (!e){ if (g.steam) none++; continue; }
+      let ch = false;
+      if (!g.steam){ g.steam = e.id; linked++; ch = true; }
+      if (e.h > (g.played || 0)){ g.played = e.h; upd++; ch = true; }   // solo sube: nunca se pisan horas escritas a mano que sean mayores
+      if (ch) g.updated = now++;
+    }
+    save(); render();
+    steamMsg(`Horas actualizadas en ${upd} ${upd === 1 ? 'juego' : 'juegos'} · ${linked} ${linked === 1 ? 'vinculado' : 'vinculados'} con Steam` + (none ? ` · ${none} ya no están en tu biblioteca` : ''), '', 'ok');
+  } catch(e){ steamMsg(e.message, e.detail); }
+  finally { if (b.isConnected){ b.disabled = false; b.textContent = 'Actualizar horas jugadas de mis juegos'; } }
 }
 
 /* --- pantalla de revisión (staging) --- */
@@ -3357,7 +3405,7 @@ function impReview(p, from){
     <div class="btnrow"><button id="iall">Todos</button><button id="inone">Ninguno</button><button id="iwarn">Solo avisos</button></div>
     <div id="iml" style="margin-top:12px"></div>
     <div class="imbar"><button id="igo" class="pri"></button></div>`);
-  $('#x').onclick = () => openImport(from);
+  $('#x').onclick = () => from === 'steam' ? openSteam() : openImport(from);
   if ($('#ifil')) $('#ifil').onchange = e => { const m = e.target.value; IM.rows.forEach(r => { r.sel = !r.dup && !r.rep && !r.odd && (!m || (m === 'played') === (r.sh > 0)); }); impDraw(); };
   $('#ist').onchange = e => { IM.st = e.target.value; $('#idefw').hidden = !!IM.st; impDraw(); };
   $('#idefst').onchange = e => { IM.defSt = e.target.value; impDraw(); };
@@ -3405,7 +3453,7 @@ function impReview(p, from){
 function impMake(r, t){   // fila de la revisión → juego
   const status = impEffSt(r);
   const g = norm({id:uid(), title:r.title, platform:impEffPl(r), platforms:r.noPl ? [] : [impEffPl(r), ...(r.more || [])], status, progress:0, cover:r.cover, sgdbId:null, notes:r.notes, saga:r.saga || '', tags:r.tags, rating:r.rating,
-    plays:r.plays, est:r.est, started:r.started, finished:r.finished, added:t, updated:t});
+    plays:r.plays, est:r.est, played:r.played || 0, steam:r.steam || 0, started:r.started, finished:r.finished, added:t, updated:t});
   if (status === 'done'){ g.progress = 100; if (!g.plays) g.plays = 1; } else g.progress = r.progress < 100 ? r.progress : 0;
   return g;
 }
@@ -3420,7 +3468,7 @@ function impPending(){ try { const o = JSON.parse(localStorage.getItem(IMP_STASH
 function impResume(from){
   const o = impPending(); if (!o) return;
   const sel = o.rows.map(r => !!r.sel), p = impPrepare(o.rows); p.rows.forEach((r, i) => { r.sel = sel[i]; });
-  impReview({rows:p.rows, have:p.have, kind:o.kind, cut:false}, from);
+  impReview({rows:p.rows, have:p.have, kind:o.kind, cut:false}, o.kind === 'Steam' ? 'steam' : from);
   if (o.st){ IM.st = o.st; $('#ist').value = o.st; $('#idefw').hidden = true; } if (o.defSt){ IM.defSt = o.defSt; $('#idefst').value = o.defSt; } if (o.defPl){ IM.defPl = o.defPl; $('#idefpl').value = o.defPl; }
   impDraw();
 }
@@ -3468,9 +3516,14 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 44;
+const APP_VER = 45;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:45, items:[
+    'Nuevo campo «Horas jugadas» en cada juego: lo escribes tú o lo trae Steam. Sale en la tarjeta junto a la duración de HowLongToBeat (▶), se puede ordenar por él y se sincroniza con el resto de datos.',
+    'Steam tiene ahora su propio botón en Ajustes → Datos y copias («Steam: biblioteca y horas»). Al importar la biblioteca se guardan las horas jugadas, y «Actualizar horas jugadas de mis juegos» las pone al día en los juegos de PC que ya tienes (los vincula por nombre y no baja las horas que hayas escrito a mano).',
+    'En las importaciones de CSV y JSON se entiende una columna de horas jugadas (jugadas, played…).'
+  ]},
   {v:44, items:[
     'Steam: si la lectura normal no funciona, puedes usar una clave gratuita de la API de Steam (opción desplegable en «Importar lista»), y los errores ahora dicen qué ha pasado.',
     'La barra de abajo vuelve a mostrar cuántos juegos hay en cada lista.',
