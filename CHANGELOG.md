@@ -2,6 +2,14 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 47
+- Los juegos abandonados traen el botón **«Reintentar»** en vez de «Jugar».
+- Los juegos completados con horas jugadas muestran solo ese tiempo en la tarjeta; si no tienen, se queda el de HowLongToBeat.
+- En inglés, el «left» ya no se pega a las horas jugadas de la tarjeta.
+- La sección Steam pide siempre la **clave de la API** (gratuita, con enlace para conseguirla): sin ella no se puede leer la biblioteca. El perfil se sigue escribiendo para saber de quién es.
+- Steam tiene su propia sección en Ajustes, debajo de Sincronización (ya no está en Datos y copias).
+- Nuevo **«Vincular mis juegos y traer horas»**: busca en tu biblioteca los juegos que ya tenías en la app (de cualquier plataforma), te deja revisar la lista y los vincula con Steam con sus horas jugadas.
+
 ## Versión 46
 - Steam: lista de **juegos ignorados**. Al revisar una importación, «Ignorar para siempre los desmarcados» los oculta en futuras importaciones; se sincroniza y se gestiona desde la pantalla de Steam.
 - Barra lateral de PC con scroll propio y logo con fondo opaco (ya no se ve el texto detrás).
