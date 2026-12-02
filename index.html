@@ -119,6 +119,13 @@ nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;heig
 nav button .n{position:absolute;top:5px;left:calc(50% + 8px);background:var(--panel2);color:var(--text);border-radius:9px;padding:0 5px;font-size:10px;min-width:16px;text-align:center}
 nav button.on .n{background:var(--c);color:#fff}
 nav .sh{display:none}
+nav .nsec{display:none}
+nav .tl{display:none}
+.crown{position:absolute;right:7px;top:7px;z-index:3;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#000b;color:#f0cf3a;box-shadow:0 0 0 1.5px #f0cf3a99}.crown svg{width:16px;height:16px}
+.cr .badge{top:39px}.selecting .crown{display:none}
+.chk2{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.cflag{flex:1 1 140px;display:flex;align-items:center;gap:8px;justify-content:center;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-weight:600;color:var(--mute)}.cflag svg{width:18px;height:18px}
+.cflag.on[data-flag=crown]{color:#f0cf3a;border-color:#f0cf3a;background:#f0cf3a1c}.cflag.on[data-flag=casual]{color:#c49a6c;border-color:#c49a6c;background:#c49a6c1c}
+.two{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.two input{width:84px}.two span{color:var(--mute);font-size:13px}
 
 .fab{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));height:58px;min-width:58px;border-radius:20px;border:0;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 17px;font-weight:700;box-shadow:0 10px 28px #5b4fe055,0 2px 6px #0006;z-index:7}
 .fab svg{width:26px;height:26px}
@@ -344,16 +351,36 @@ nav .sh{display:none}
 nav button.tnav.on{color:var(--text)}
 nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav button.tnav.on .t3{fill:#3ecf8e}nav button.tnav.on::before{background:linear-gradient(180deg,#ef5b6b,#f5a524 35%,#e8d44d 65%,#3ecf8e)}
 @media(min-width:900px){#tiers{left:228px}.tnav{display:flex}.tonly{display:none!important}.tt{width:70px;height:105px}.tstrip.insend::after{height:105px}.tstrip,.tstrip.pool{min-height:116px}.tlab{width:84px}.tmain{flex-direction:row}.tmain .tbody{max-width:none;margin:0}#tiers>.tbody{max-width:1100px;width:100%;margin:0 auto}.ttray{width:350px;border-top:0;border-left:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column;box-shadow:none;padding:12px 14px}.ttray .tstrip.pool,.ttray.big .tstrip.pool{flex-wrap:wrap;overflow:visible;max-height:none;align-content:flex-start;flex:1}.thandle{display:none}}
-@media(max-width:430px){nav .lg{display:none}nav .sh{display:inline}nav button{font-size:10.5px;padding-left:0;padding-right:0}nav button .n{left:calc(50% + 6px)}}
+#btnMenu{display:none}
+#drawer{position:fixed;inset:0;z-index:40;visibility:hidden;pointer-events:none}
+#drawer .dwb{position:absolute;inset:0;background:#000a;opacity:0;transition:opacity .22s}
+#drawer .dwp{position:absolute;left:0;top:0;bottom:0;width:min(78vw,300px);background:var(--panel);border-right:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top)) 12px 18px;overflow-y:auto;transform:translateX(-102%);transition:transform .24s ease;display:flex;flex-direction:column;gap:4px;box-shadow:8px 0 30px #0008}
+#drawer.open{visibility:visible;pointer-events:auto}#drawer.open .dwb{opacity:1}#drawer.open .dwp{transform:none}
+.dwh{display:flex;align-items:center;gap:10px;padding:4px 6px 14px;font-size:21px;font-weight:800;letter-spacing:-.5px}.dwh svg{width:38px;height:38px;filter:drop-shadow(0 4px 10px #7c6cff55)}.dwh em{font-style:normal;color:var(--accent)}
+.dwp .nsec{display:block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);padding:14px 10px 4px}
+.dwp button{display:flex;align-items:center;gap:12px;width:100%;flex:none;height:auto;min-height:0;padding:12px 12px;border-radius:12px;background:none;border:0;color:var(--mute);font:inherit;font-weight:600;font-size:15px;text-align:left;position:relative}
+.dwp button svg{width:22px;height:22px;flex:none}.dwp button .lg{display:inline!important}.dwp button .sh{display:none!important}
+.dwp button .n{margin-left:auto;font-size:12px;background:var(--panel2);border-radius:999px;padding:1px 8px;position:static;display:inline-block}
+.dwp button.on{color:var(--c,var(--text));background:color-mix(in srgb,var(--c) 14%,var(--panel2))}
+.dwp button.on svg{color:var(--c)}.dwp .sdot{right:14px;top:14px}
+@media(max-width:899px){nav .nsec,nav .col,nav .tl{display:none!important}#btnMenu{display:grid}.brand span{display:none}nav .lg{display:none}nav button{font-size:10px;padding-left:0;padding-right:0;padding-top:12px;padding-bottom:12px}nav button.on{padding-top:8px;padding-bottom:6px}nav button.on .sh{display:inline;white-space:nowrap}nav button .n{display:none}nav button.on .n{display:none}nav button.on .sh{max-width:100%;overflow:hidden;text-overflow:ellipsis}nav button svg{width:23px;height:23px}}
 @media(min-width:900px){
   #app{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
   .brand{position:fixed;left:20px;top:16px;z-index:7;flex:none}
-  nav{position:fixed;top:0;bottom:0;left:0;right:auto;width:228px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:84px 12px 16px;gap:4px;background:var(--navbg2)}
+  nav{position:fixed;top:0;bottom:0;left:0;right:auto;width:228px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:84px 12px 16px;gap:4px;background:var(--navbg2);overflow-y:auto}
   nav button{flex:none;flex-direction:row;gap:12px;font-size:15px;padding:12px 14px;border-radius:12px;justify-content:flex-start}
   nav button:hover{background:#ffffff0a}
   nav button.on{background:var(--panel2)}
   nav button.on::before{left:0;right:auto;top:22%;bottom:22%;width:3px;height:auto;border-radius:0 3px 3px 0}
-  nav button .n{position:static;margin-left:auto}
+  nav button .n{position:static;margin-left:auto;display:inline-block}
+  nav .nsec{display:block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);padding:14px 14px 4px}
+  nav .nsec:first-child{padding-top:0}
+  nav button .sh{display:none!important}nav button .lg{display:inline!important}
+  nav button.tl{display:flex}nav button.c0{border-left:0}
+  nav button.col.on{background:color-mix(in srgb,var(--c) 14%,var(--panel2))}
+  nav button.tl{margin-top:0}
+  #btnStats,#btnSettings{display:none}
+  #btnMenu,#drawer{display:none!important}
   header,main{margin-left:228px;width:calc(100% - 228px)}
   header{flex:none;justify-content:flex-end;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;z-index:8}
   .toolbar{flex-direction:row;flex-wrap:wrap}.trow{display:contents}
@@ -370,7 +397,7 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
   .sheet:has(.covers){max-width:880px}.covers{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 }
 @media(min-width:1100px){   /* PC: la barra de búsqueda y los filtros suben a la fila de la cabecera, junto a los botones */
-  .toolbar{position:fixed;top:12px;left:calc(228px + 14px);right:184px;z-index:8;margin:0;padding:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;flex-wrap:nowrap;gap:8px;align-items:center;transition:none}
+  .toolbar{position:fixed;top:12px;left:calc(228px + 14px);right:76px;z-index:8;margin:0;padding:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;flex-wrap:nowrap;gap:8px;align-items:center;transition:none}
   .toolbar #q,.toolbar select,.toolbar .fsel,.toolbar .dir,.toolbar .tbm{height:42px;padding-top:0;padding-bottom:0;font-size:14px;border-radius:13px}
   .toolbar .qw{flex:1.5 1 160px;min-width:140px}.toolbar #q{padding-left:40px}
   .toolbar select,.toolbar .fsel{padding-left:12px;padding-right:30px}
@@ -414,6 +441,7 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
 <body>
 <div id="app">
   <header>
+    <button class="ib" id="btnMenu" aria-label="Menú" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="brand" href="./" aria-label="BacklogMGR">
       <svg class="logo" viewBox="0 0 512 512" aria-hidden="true">
         <defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#3fa7ff"/></linearGradient></defs>
@@ -459,6 +487,7 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
     </select><select id="fHty" aria-label="Tipo de horas" hidden><option value="">Horas: tu preferencia</option><option value="main">Solo Historia</option><option value="plus">Solo Extras</option><option value="full">Solo Completista</option></select><select id="qSc" aria-label="Buscar en" hidden></select></div>
   </div><div class="sec" id="sec"><h2 id="title"></h2><span id="count"></span><button class="tbtn" id="btnSel" hidden>Seleccionar</button></div><div class="grid" id="grid"></div><div id="empty"></div><div id="more"></div></main>
   <nav id="nav"></nav>
+  <div id="drawer" aria-hidden="true"><div class="dwb"></div><aside class="dwp" id="dwp" role="dialog" aria-label="Menú"></aside></div>
   <button class="fab" id="fab" aria-label="Añadir juego" title="Añadir juego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Añadir juego</span></button>
 </div>
 <div id="tiers" hidden></div>
@@ -490,6 +519,18 @@ const STATUSES = [
   {id:'done',    label:'Completados', short:'Completos', c:'var(--done)'}
 ];
 const ST = Object.fromEntries(STATUSES.map(s => [s.id, s]));
+const COLS = [   // colecciones fijas: un juego puede estar en varias y no cambian su estado
+  {id:'all',    label:'Todos',     short:'Todos',   c:'#2fc4c4'},
+  {id:'casual', label:'Casual',    short:'Casual',  c:'#c49a6c'},
+  {id:'crown',  label:'Coronados', short:'Corona',  c:'#f0cf3a'}];
+const TB = Object.assign({}, ST, Object.fromEntries(COLS.map(c => [c.id, c])));   // todas las pestañas
+const isCol = t => COLS.some(c => c.id === t);
+const inTab = (g, t) => t === 'all' ? true : t === 'casual' ? !!g.casual : t === 'crown' ? !!g.crown : g.status === t;
+const rawPct = g => Math.round(g.progress * (g.pmax || 100) / 100);   // lo que ves: 56 de 112 %
+const CROWN_IC = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><rect x="5" y="20" width="14" height="1.8" rx=".9"/></svg>';
+IC.all = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>';
+IC.casual = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M19 10.5h1a2 2 0 0 1 0 4h-1M8 4.5c0 1 1 1 1 2M12 4.5c0 1 1 1 1 2"/></svg>';
+IC.crown = CROWN_IC;
 const PLATFORMS = [
   // Nintendo
   'NES / Famicom','Famicom Disk System','SNES / Super Famicom','Nintendo 64','GameCube','Wii','Wii U','Nintendo Switch','Nintendo Switch 2',
@@ -676,6 +717,8 @@ Object.assign(EN, {'Filtro de sagas igual que el de etiquetas: lo abres en una h
 Object.assign(EN, {'La barra de búsqueda tiene su propia X para borrar (en algunos móviles no salía la del navegador).':'The search bar has its own clear (X) button (some phones did not show the browser one).','Barra de selección múltiple reordenada: los botones quedan alineados en tres filas.':'Multi-select bar tidied up: the buttons are now aligned in three rows.','Borrar búsqueda':'Clear search'});
 Object.assign(EN, {'Filtrar por sagas':'Filter by series','Buscar saga…':'Search series…','Ninguno tiene saga.':'None of them has a series.'});
 Object.assign(EN, {"Un juego puede tener varias plataformas (p. ej. Switch y PC). La principal (★) es la que sale en la tarjeta como «Switch +1»; toca otra para cambiarla. El filtro por plataforma encuentra el juego por cualquiera de ellas.": "A game can have several platforms (e.g. Switch and PC). The main one (★) shows on the card as “Switch +1”; tap another to change it. The platform filter finds the game by any of them.", "Registro de partidas: cada vez que lo juegas de nuevo se añade una partida con su fecha de inicio y fin. Tus fechas actuales pasan a ser la primera partida; puedes editarlas o quitarlas en el detalle.": "Run log: every time you play it again a run is added with its start and end date. Your current dates become the first run; edit or remove them in the detail view.", "Año de lanzamiento: se rellena solo con HowLongToBeat (o a mano), se ve en el detalle, y puedes filtrar por década («Lanzamiento») y ordenar por lanzamiento.": "Release year: filled in automatically from HowLongToBeat (or by hand), shown in the detail view; filter by decade (“Release”) and sort by release.", "Importar: varias plataformas separadas por «;» y columna «lanzamiento» (CSV y JSON). Las plantillas ya la incluyen.": "Import: several platforms separated by “;” and a “release” column (CSV and JSON). The templates already include it.", "Antes de actualizar, exporta una copia de tus datos (Ajustes › Copias): esta versión cambia cómo se guardan plataformas y fechas.": "Before updating, export a copy of your data (Settings › Backups): this version changes how platforms and dates are stored.", "Plataformas": "Platforms", "Añadir otra plataforma…": "Add another platform…", "Añadir plataforma…": "Add platform…", "Sin plataforma": "No platform", "Año de lanzamiento": "Release year", "Partidas": "Runs", "+ Añadir partida": "+ Add run", "Empezada": "Started", "Terminada": "Finished", "Cualquier lanzamiento": "Any release", "Antes de 1990": "Before 1990", "Sin año": "No year", "Lanzamiento": "Release", "Sin fechas todavía: se rellenan solas al empezar o completar el juego.": "No dates yet: they fill in automatically when you start or finish the game.", "La principal (★) es la que se ve en la tarjeta; toca otra para cambiarla.": "The main one (★) is shown on the card; tap another to change it.", "Hacer principal": "Make main", "Plataforma principal": "Main platform"});
+Object.assign(EN, {"Al actualizar, la app busca sola el año de lanzamiento de los juegos que ya tenías (también hay un botón en Ajustes › HowLongToBeat).":"On update, the app looks up the release year of the games you already had by itself (there is also a button in Settings › HowLongToBeat).","Buscar años de lanzamiento":"Look up release years","Todos los juegos tienen año.":"All games have a year."});
+Object.assign(EN, {"Nueva barra lateral en PC con el logo, las listas, las colecciones y las herramientas. En móvil, panel lateral deslizante (botón de menú o arrastrando desde el borde izquierdo) con el logo, las colecciones y las herramientas; la barra de abajo pasa a iconos y la activa muestra su nombre.": "New sidebar on desktop with the logo, lists, collections and tools. On mobile, a sliding side panel (menu button or drag from the left edge) with the logo, collections and tools; the bottom bar becomes icons and the active one shows its name.", "Colecciones fijas con su propio color: Todos (turquesa), Casual (marrón claro) y Coronados (oro). Un juego puede estar en varias y no cambia de lista.": "Fixed collections with their own colour: All (teal), Casual (light brown) and Crowned (gold). A game can be in several and keeps its list.", "Coronados: una corona arriba a la derecha de la miniatura marca los juegos que has completado al 100 % (el «platino»). Se pone a mano desde el detalle; al completar un juego, un aviso opcional te pregunta si también está al 100 % (se desactiva en Ajustes).": "Crowned: a crown at the top right of the cover marks games you completed to 100% (the “platinum”). Set it by hand from the detail view; when you complete a game an optional prompt asks if it is also at 100% (turn it off in Settings).", "Casual: marca a mano los juegos de rato suelto; tienen su sección aparte sin salir de su lista de estado.": "Casual: mark games for casual play by hand; they get their own section without leaving their status list.", "Porcentaje máximo por juego: si un juego llega a 112 % o 300 %, pon su máximo en el detalle y completarlo es llegar a él. También puedes poner capítulos (3 de 12) y el progreso se calcula solo.": "Maximum percentage per game: if a game goes up to 112% or 300%, set its maximum in the detail view and completing it means reaching it. You can also set chapters (3 of 12) and progress is calculated for you.", "Listas": "Lists", "Colecciones": "Collections", "Herramientas": "Tools", "Todos": "All", "Casual": "Casual", "Coronados": "Crowned", "Estadísticas": "Statistics", "Ajustes": "Settings", "Máximo del juego": "Game maximum", "Capítulos": "Chapters", "de": "of", "Coronado (100 %)": "Crowned (100%)", "Coronado": "Crowned", "Algunos juegos pasan del 100 % (112 %, 300 %): pon su máximo y completarlo es llegar a él. Con capítulos, el progreso se calcula solo.": "Some games go past 100% (112%, 300%): set their maximum and completing it means reaching it. With chapters, progress is calculated for you.", "Al completar un juego, preguntar si también está al 100 % (corona)": "When completing a game, ask if it is also at 100% (crown)", "¿Al 100 %? 👑": "At 100%? 👑", "Corona los juegos que has completado al 100 % desde su detalle.": "Crown the games you completed to 100% from their detail view.", "Marca como casual los juegos de rato suelto desde su detalle.": "Mark games for casual play from their detail view."});
 const RULES = [
   [/^Sagas · (\d+)$/, (m, n) => `Series · ${n}`],
   [/^Saga actual: «(.+)»\.$/, (m, t) => `Current series: “${t}”.`],
@@ -849,6 +892,9 @@ function norm(g){
   let ps = (Array.isArray(g.platforms) ? g.platforms : []).map(platFix).filter(Boolean);   // varias plataformas: la primera es la principal
   if (!ps.length && platFix(g.platform)) ps = [platFix(g.platform)];
   g.platforms = ps.filter((x, i) => ps.findIndex(y => y.toLowerCase() === x.toLowerCase()) === i).slice(0, 12); g.platform = g.platforms[0] || '';
+  g.casual = !!g.casual; g.crown = !!g.crown;   // colecciones marcadas a mano
+  g.pmax = clamp(Math.round(+g.pmax || 100), 100, 1000);   // porcentaje máximo del juego (112 %, 300 %…)
+  g.cht = clamp(Math.round(+g.cht || 0), 0, 999); g.chd = clamp(Math.round(+g.chd || 0), 0, g.cht || 0);   // capítulos hechos / totales
   g.year = (y => y >= 1950 && y <= 2100 ? y : 0)(Math.round(+g.year || 0));   // año de lanzamiento (0 = sin dato)
   g.cover = typeof g.cover === 'string' ? g.cover : '';
   if (g.order === null || g.order === '' || g.order === undefined || !Number.isFinite(+g.order)) delete g.order; else g.order = +g.order;
@@ -969,13 +1015,32 @@ async function hltbBulk(onProg, ids){   // sin «ids»: los pendientes (menos co
   }
   bulkRun = false; save(); render(); return res;
 }
+const needYear = () => list().filter(g => !g.year);
+let yearRun = false, yearStop = false;
+async function hltbYears(onProg){   // rellena solo el año de lanzamiento de los juegos que no lo tienen (no toca las horas)
+  const targets = needYear(), res = {total: targets.length, found: 0, none: 0, err: 0, aborted: '', stopped: false}; let consec = 0, i = 0;
+  if (yearRun) return res; yearRun = true; yearStop = false;
+  for (const g of targets){
+    if (yearStop){ res.stopped = true; break; }
+    if (onProg) onProg(++i, targets.length);
+    try {
+      const m = await hltbFind(g.title); consec = 0;
+      const y = m && Math.round(+m.year);
+      if (y >= 1950 && y <= 2100 && !g.year){ g.year = y; g.updated = Date.now(); res.found++; } else res.none++;
+    } catch(e){ res.err++; if (++consec >= 3){ res.aborted = e.message; break; } }
+    if (i % 5 === 0){ save(); render(); }
+    await new Promise(r => setTimeout(r, 350));
+  }
+  yearRun = false; save(); render(); return res;
+}
+const crownAct = g => !g.crown && S.crownAsk !== false ? {label: '¿Al 100 %? 👑', fn: () => { g.crown = true; touch(g); toast(`«${g.title}» coronado`); }} : undefined;
 function setStatus(g, s, quiet){
-  applyStatus(g, s); touch(g);
-  if (!quiet) toast(`«${g.title}» → ${ST[s].label}`);
+  const was = g.status; applyStatus(g, s); touch(g);
+  if (!quiet) toast(`«${g.title}» → ${ST[s].label}`, s === 'done' && was !== 'done' ? crownAct(g) : undefined);
 }
 function setProgress(g, v){
   g.progress = clamp(Math.round(v), 0, 100);
-  if (g.progress >= 100 && g.status !== 'done'){ applyStatus(g, 'done'); toast(`«${g.title}» completado`); }
+  if (g.progress >= 100 && g.status !== 'done'){ applyStatus(g, 'done'); toast(`«${g.title}» completado`, crownAct(g)); }
   touch(g);
 }
 /* Papelera: eliminar marca el juego como borrado conservando sus datos 30 días (así se puede restaurar).
@@ -1120,7 +1185,7 @@ const TOMB_MS = 90 * 864e5;   // las lápidas se limpian a los 90 días
 function adopt(id, g){        // copia saneada de un juego que viene de fuera (importación o nube)
   if (!g || typeof g.title !== 'string' || !ST[g.status]) return null;
   return norm({id, title:g.title, platform:g.platform, status:g.status, progress:clamp(+g.progress || 0, 0, 100), cover:g.cover, sgdbId:g.sgdbId || null,
-    notes:g.notes, saga:g.saga, tags:g.tags, rating:g.rating, plays:g.plays, est:g.est, hm:g.hm, hp:g.hp, hf:g.hf, hid:g.hid, started:g.started, finished:g.finished, platforms:g.platforms, runs:g.runs, year:g.year,
+    notes:g.notes, saga:g.saga, tags:g.tags, rating:g.rating, plays:g.plays, est:g.est, hm:g.hm, hp:g.hp, hf:g.hf, hid:g.hid, started:g.started, finished:g.finished, platforms:g.platforms, runs:g.runs, year:g.year, casual:g.casual, crown:g.crown, pmax:g.pmax, chd:g.chd, cht:g.cht,
     added:g.added || Date.now(), updated:+g.updated || 0, order:g.order, deleted:g.deleted === true});
 }
 function mergeRemote(remote, remoteMeta){   // gana el cambio más reciente de cada juego
@@ -1157,7 +1222,8 @@ async function syncErr(r){
   if (r.status === 413) return 'Hay demasiados datos para sincronizar (probablemente portadas subidas a mano).';
   return 'El Worker respondió HTTP ' + r.status + '.';
 }
-function setSync(state){ const d = $('#sdot'); if (d) d.className = 'sdot ' + (S.syncCode ? state : ''); }
+let syncState = '';
+function setSync(state){ syncState = state; document.querySelectorAll('.sdot').forEach(d => d.className = 'sdot ' + (S.syncCode ? state : '')); }
 function scheduleSync(){ if (!syncReady()) return; clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), 8000); }
 const ymd8 = () => ymd().replace(/-/g, '');
 const fmtD8 = d => `${+d.slice(6)}/${+d.slice(4, 6)}/${d.slice(0, 4)}`;
@@ -1335,11 +1401,11 @@ window.addEventListener('resize', () => requestAnimationFrame(fitChips));
 const actOf = g => g.status === 'playing' ? ['done', 'Completar', IC.done] : g.status === 'done' ? ['playing', 'Rejugar', IC.playing] : g.status === 'wish' ? ['backlog', 'Al backlog', IC.backlog] : ['playing', 'Jugar', IC.playing];
 function cardHTML(g, showSt){
   const st = ST[g.status], act = actOf(g), sel = UI.selecting && UI.sel.has(g.id);
-  return `<article class="card${sel ? ' sel' : ''}" data-id="${g.id}" style="--c:${st.c}">
-    <div class="cover" data-act="open">${coverHTML(g)}<span class="ck"></span>${showSt ? `<span class="badge">${st.label}</span>` : ''}${g.rating ? `<span class="rate">★ ${g.rating}</span>` : ''}${chipHTML(g)}</div>
+  return `<article class="card${sel ? ' sel' : ''}${g.crown ? ' cr' : ''}" data-id="${g.id}" style="--c:${st.c}">
+    <div class="cover" data-act="open">${coverHTML(g)}<span class="ck"></span>${g.crown ? `<span class="crown" title="Coronado" aria-label="Coronado">${CROWN_IC}</span>` : ''}${showSt ? `<span class="badge">${st.label}</span>` : ''}${g.rating ? `<span class="rate">★ ${g.rating}</span>` : ''}${chipHTML(g)}</div>
     <div class="meta">
       <h3 data-act="open">${esc(g.title)}</h3>
-      <div class="pg"><div class="bar" role="slider" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.progress}"><i style="width:${g.progress}%"></i></div><span class="pct">${g.progress}%</span></div>
+      <div class="pg"><div class="bar" role="slider" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.progress}"><i style="width:${g.progress}%"></i></div><span class="pct">${rawPct(g)}%</span></div>
       <div class="row">
         <button class="go" data-act="move" data-to="${act[0]}">${act[2]}${act[1]}</button>
         <button class="more" data-act="open" aria-label="Detalles">⋯</button></div>
@@ -1347,7 +1413,7 @@ function cardHTML(g, showSt){
 }
 function rowHTML(g, i, showSt){   // vista compacta de «Mi orden»
   const st = ST[g.status], act = actOf(g), next = i === 0 && g.status === 'backlog';
-  const sub = [showSt ? st.label : '', platTxt(g), hrsChip(g), g.progress ? g.progress + ' %' : ''].filter(Boolean).join(' · ');
+  const sub = [showSt ? st.label : '', platTxt(g), hrsChip(g), g.progress ? rawPct(g) + ' %' : ''].filter(Boolean).join(' · ');
   return `<div class="row2" data-id="${g.id}" style="--c:${st.c}">
     <span class="pos">${i + 1}</span>
     <div class="rth" data-act="open">${coverHTML(g)}</div>
@@ -1402,7 +1468,7 @@ const tagOk = (g, f = UI.tg) => !f.exc.some(t => hasTg(g, t)) && (!f.inc.length 
 const sgOn = () => UI.sg.inc.length + UI.sg.exc.length > 0;
 const sagaOk = (g, f = UI.sg) => { const k = g.saga || '__none'; return !f.exc.includes(k) && (!f.inc.length || f.inc.includes(k)); };
 const yearOk = g => !UI.year || (UI.year === '__none' ? !g.finished : (g.finished || '').startsWith(UI.year));
-const inView = (g, q) => q ? nrmT(g.title).includes(q) && (qScope() === 'all' || g.status === qScope()) : g.status === UI.tab;   // búsqueda sin tildes ni mayúsculas
+const inView = (g, q) => q ? nrmT(g.title).includes(q) && (qScope() === 'all' || g.status === qScope()) : inTab(g, UI.tab);   // búsqueda sin tildes ni mayúsculas
 function viewItems(){
   const q = nrmT(UI.q), yr = !q && UI.tab === 'done';
   return list().filter(g => inView(g, q) && platOk(g) && sagaOk(g) && tagOk(g) && durOk(g, UI.dur) && relOk(g) && (!yr || yearOk(g))).sort(curCmp());
@@ -1411,10 +1477,22 @@ function render(){
   const q = nrmT(UI.q);
   // navegación
   const filt = !!(UI.plat || sgOn() || tgOn() || UI.dur || UI.rel), counts = {}; list().forEach(g => { if (!filt || (platOk(g) && sagaOk(g) && tagOk(g) && relOk(g) && durOk(g, UI.dur))) counts[g.status] = (counts[g.status] || 0) + 1; });
-  $('#nav').innerHTML = STATUSES.map(s =>
-    `<button data-tab="${s.id}" class="${!q && !UI.tiers && UI.tab === s.id ? 'on' : ''}" style="--c:${s.c}">${IC[s.id]}<span class="lg">${s.label}</span><span class="sh">${s.short}</span><span class="n">${counts[s.id] || 0}</span></button>`).join('') +
-    `<button data-tier class="tnav${UI.tiers ? ' on' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect class="t0" x="2.8" y="2.6" width="4.8" height="4.8" rx="1.4" fill="currentColor" stroke="none"/><path d="M11 5h10.5"/><rect class="t2" x="2.8" y="9.6" width="4.8" height="4.8" rx="1.4" fill="currentColor" stroke="none"/><path d="M11 12h8"/><rect class="t3" x="2.8" y="16.6" width="4.8" height="4.8" rx="1.4" fill="currentColor" stroke="none"/><path d="M11 19h5.5"/></svg><span class="lg">Tier lists</span><span class="sh">Tier</span></button>`;
-  $('#title').textContent = q ? 'Resultados' : ST[UI.tab].label;
+  const navBtn = (s, k) => `<button data-tab="${s.id}" class="${!q && !UI.tiers && UI.tab === s.id ? 'on' : ''}${k ? ' ' + k : ''}" style="--c:${s.c}">${IC[s.id]}<span class="lg">${s.label}</span><span class="sh">${s.short}</span><span class="n">${counts[s.id] || 0}</span></button>`;
+  list().forEach(g => { counts.all = (counts.all || 0) + 1; if (g.casual) counts.casual = (counts.casual || 0) + 1; if (g.crown) counts.crown = (counts.crown || 0) + 1; });
+  $('#nav').innerHTML = '<span class="nsec">Listas</span>' + STATUSES.map(s => navBtn(s)).join('') +
+    '<span class="nsec">Colecciones</span>' + COLS.map((s, i) => navBtn(s, 'col' + (i ? '' : ' c0'))).join('') +
+    '<span class="nsec">Herramientas</span>' + `<button data-tier class="tnav${UI.tiers ? ' on' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect class="t0" x="2.8" y="2.6" width="4.8" height="4.8" rx="1.4" fill="currentColor" stroke="none"/><path d="M11 5h10.5"/><rect class="t2" x="2.8" y="9.6" width="4.8" height="4.8" rx="1.4" fill="currentColor" stroke="none"/><path d="M11 12h8"/><rect class="t3" x="2.8" y="16.6" width="4.8" height="4.8" rx="1.4" fill="currentColor" stroke="none"/><path d="M11 19h5.5"/></svg><span class="lg">Tier lists</span><span class="sh">Tier</span></button>` +
+    `<button data-tool="stats" class="tnav tl" aria-label="Estadísticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span class="lg">Estadísticas</span></button>` +
+    `<button data-tool="settings" class="tnav tl" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lg">Ajustes</span><i class="sdot"></i></button>`;
+  if (syncState) setSync(syncState);
+  const dw = $('#dwp');   // panel lateral del móvil: logo, colecciones y herramientas
+  dw.innerHTML = `<div class="dwh">${$('.brand .logo').outerHTML.replace('id="lgG"', 'id="lgG2"').replace('url(#lgG)', 'url(#lgG2)')}<b>Backlog<em>MGR</em></b></div>
+    <span class="nsec">Colecciones</span>${COLS.map(s => navBtn(s, 'col')).join('')}
+    <span class="nsec">Herramientas</span><button data-tier class="tl2">${$('#btnTier').innerHTML}<span class="lg">Tier lists</span></button>
+    <button data-tool="stats" class="tl2">${$('#btnStats').innerHTML}<span class="lg">Estadísticas</span></button>
+    <button data-tool="settings" class="tl2">${$('#btnSettings').innerHTML.replace('<i class="sdot" id="sdot"></i>', '<i class="sdot"></i>')}<span class="lg">Ajustes</span></button>`;
+  if (syncState) setSync(syncState);
+  $('#title').textContent = q ? 'Resultados' : TB[UI.tab].label;
   // filtros (según los juegos existentes)
   const nq = nrmT(UI.q), base = list().filter(g => inView(g, nq));   // los contadores cuentan lo que hay en la lista que miras
   const pc = {}, tc = {}; let noP = 0, noT = 0;
@@ -1449,15 +1527,15 @@ function render(){
   const items = viewItems(), listMode = curSort() === 'manual';
   if (UI.selecting) UI.sel = new Set([...UI.sel].filter(id => items.some(g => g.id === id)));
   const grid = $('#grid'); grid.className = 'grid' + (listMode ? ' list' : '');
-  grid.innerHTML = items.map((g, i) => listMode ? rowHTML(g, i, !!q) : cardHTML(g, !!q)).join(''); fitChips(); requestAnimationFrame(fitChips);
-  const tot = q ? 0 : list().filter(g => g.status === UI.tab).length, fl = !q && items.length !== tot;
+  grid.innerHTML = items.map((g, i) => listMode ? rowHTML(g, i, !!q || isCol(UI.tab)) : cardHTML(g, !!q || isCol(UI.tab))).join(''); fitChips(); requestAnimationFrame(fitChips);
+  const tot = q ? 0 : list().filter(g => inTab(g, UI.tab)).length, fl = !q && items.length !== tot;
   $('#count').textContent = (fl ? items.length + ' de ' + tot : items.length) + (items.length === 1 && !fl ? ' juego' : ' juegos');
-  $('#sec').style.setProperty('--c', q ? 'var(--accent)' : ST[UI.tab].c);
+  $('#sec').style.setProperty('--c', q ? 'var(--accent)' : TB[UI.tab].c);
   const bs = $('#btnSel'); bs.hidden = listMode || !items.length; bs.textContent = UI.selecting ? 'Listo' : 'Seleccionar';
   updateSelBar(); scheduleMore();
   $('#empty').innerHTML = items.length ? '' : (q
     ? `<div class="empty">${EMPTY_IC}<b>Sin resultados</b>No hay juegos tuyos con ese nombre.</div>`
-    : `<div class="empty">${EMPTY_IC}<b>Aquí no hay nada todavía</b>Pulsa + para añadir un juego a «${ST[UI.tab].label}».</div>`);
+    : `<div class="empty">${EMPTY_IC}<b>Aquí no hay nada todavía</b>${UI.tab === 'crown' ? 'Corona los juegos que has completado al 100 % desde su detalle.' : UI.tab === 'casual' ? 'Marca como casual los juegos de rato suelto desde su detalle.' : `Pulsa + para añadir un juego a «${TB[UI.tab].label}».`}</div>`);
 }
 
 /* ---------- «No añadidos»: lo que la búsqueda encuentra en SteamGridDB y todavía no tienes ---------- */
@@ -1542,12 +1620,24 @@ function moveOrder(g, idx, others){   // others: juegos visibles sin g, en orden
 const moveToTop = g => moveOrder(g, 0, viewItems().filter(x => x.id !== g.id));
 
 /* ---------- eventos del listado ---------- */
-$('#nav').addEventListener('click', e => {
+const drawerOpen = on => { const d = $('#drawer'); d.classList.toggle('open', on); d.setAttribute('aria-hidden', on ? 'false' : 'true'); $('#btnMenu').setAttribute('aria-expanded', on ? 'true' : 'false'); };
+$('#btnMenu').onclick = () => drawerOpen(true);
+$('#drawer').addEventListener('click', e => { if (e.target.closest('.dwb')) drawerOpen(false); });
+$('#drawer').addEventListener('click', e => { if (e.target.closest('button[data-tab],button[data-tool],button[data-tier]')){ drawerOpen(false); navClick(e); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#drawer').classList.contains('open')) drawerOpen(false); });
+(() => {   // gesto: arrastrar desde el borde izquierdo abre el panel; arrastrar hacia la izquierda lo cierra
+  let t = null;
+  document.addEventListener('touchstart', e => { const x = e.touches[0]; const open = $('#drawer').classList.contains('open'); t = (!open && x.clientX < 22 && innerWidth < 900) || open ? {x: x.clientX, y: x.clientY, open} : null; }, {passive: true});
+  document.addEventListener('touchend', e => { if (!t) return; const x = e.changedTouches[0], dx = x.clientX - t.x, dy = x.clientY - t.y; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) drawerOpen(!t.open && dx > 0 ? true : t.open && dx < 0 ? false : t.open); t = null; }, {passive: true});
+})();
+$('#nav').addEventListener('click', navClick);
+function navClick(e){
+  const tl = e.target.closest('[data-tool]'); if (tl){ $(tl.dataset.tool === 'stats' ? '#btnStats' : '#btnSettings').click(); return; }
   if (e.target.closest('[data-tier]')){ endSel(); openTiers(); return; }
   const b = e.target.closest('[data-tab]'); if (!b) return;
   if (UI.tiers){ UI.tiers = false; UI.tid = null; $('#tiers').hidden = true; }
   endSel(); UI.tab = b.dataset.tab; UI.q = ''; $('#q').value = ''; render(); $('#main').scrollTop = 0;
-});
+}
 $('#more').addEventListener('click', e => {
   if (e.target.closest('#moreTgl')){ S.qNew = S.qNew === false; saveS(); render(); return; }
   const row = e.target.closest('.res'); if (!row) return;
@@ -1709,7 +1799,7 @@ function openAdd(prefill){
     <div class="top"><h2>Añadir juego</h2><button id="x">Cerrar</button></div>
     <label>Buscar en SteamGridDB</label>
     <input id="aq" type="search" placeholder="Nombre del juego…" autocomplete="off">
-    <label>Añadir a</label><select id="as">${STATUSES.map(s => `<option value="${s.id}" ${s.id === UI.tab ? 'selected' : ''}>${s.label}</option>`).join('')}</select>
+    <label>Añadir a</label><select id="as">${STATUSES.map(s => `<option value="${s.id}" ${s.id === UI.tab || (!ST[UI.tab] && s.id === 'backlog') ? 'selected' : ''}>${s.label}</option>`).join('')}</select>
     <div id="ares" style="margin-top:12px"></div>
     <div class="btnrow"><button id="manual">Añadir «<span id="mt">…</span>» sin buscar</button><button id="manualed">Editar y añadir</button></div>
     <div class="btnrow" style="margin-top:8px"><button id="aimp">Importar una lista…</button></div>`);
@@ -2042,7 +2132,11 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     <label>Lista</label>
     <div class="seg" id="dst">${STATUSES.map(s => `<button data-s="${s.id}" class="${g.status === s.id ? 'on' : ''}" style="--c:${s.c}">${s.label}</button>`).join('')}</div>
     <label>Progreso</label>
-    <div class="prog"><input id="dr" type="range" min="0" max="100" value="${g.progress}" style="flex:1;--p:${g.progress}%"><span class="pn"><input id="dn" type="number" min="0" max="100" value="${g.progress}"><span>%</span></span></div>
+    <div class="prog"><input id="dr" type="range" min="0" max="${g.pmax}" value="${rawPct(g)}" style="flex:1;--p:${g.progress}%"><span class="pn"><input id="dn" type="number" min="0" max="${g.pmax}" value="${rawPct(g)}"><span>%</span></span></div>
+    <div class="two" style="margin-top:8px"><span>Máximo del juego</span><input id="dpm" type="number" inputmode="numeric" min="100" max="1000" step="1" value="${g.pmax}" aria-label="Porcentaje máximo"><span>%</span>
+      <span style="margin-left:6px">Capítulos</span><input id="dch" type="number" inputmode="numeric" min="0" max="${g.cht || 999}" value="${g.chd || ''}" placeholder="0" aria-label="Capítulos hechos"><span>de</span><input id="dct" type="number" inputmode="numeric" min="0" max="999" value="${g.cht || ''}" placeholder="—" aria-label="Capítulos totales"></div>
+    <div class="hint" style="margin-top:4px">Algunos juegos pasan del 100 % (112 %, 300 %): pon su máximo y completarlo es llegar a él. Con capítulos, el progreso se calcula solo.</div>
+    <div class="chk2" id="dfl"><button type="button" class="cflag${g.crown ? ' on' : ''}" data-flag="crown">${CROWN_IC}Coronado (100 %)</button><button type="button" class="cflag${g.casual ? ' on' : ''}" data-flag="casual">${IC.casual}Casual</button></div>
     <label>Valoración</label>
     <div class="stars" id="dstars">${[1, 2, 3, 4, 5].map(n => `<button data-r="${n}" class="${g.rating >= n ? 'on' : g.rating === n - 0.5 ? 'half' : ''}" aria-label="${n} de 5"><span>★</span></button>`).join('')}</div>
     <div class="hint" style="margin-top:4px">Toca la mitad izquierda de una estrella para media nota (p. ej. 2,5).</div>
@@ -2087,9 +2181,13 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     $('#dno').onchange = e => { g.notes = e.target.value; touch(g); };
     $('#dst').onclick = e => { const b = e.target.closest('[data-s]'); if (b){ setStatus(g, b.dataset.s, true); draw(); } };
     const r = $('#dr'), n = $('#dn');
-    r.oninput = () => { n.value = r.value; r.style.setProperty('--p', r.value + '%'); };
-    r.onchange = () => { setProgress(g, +r.value); draw(); };
-    n.onchange = () => { setProgress(g, clamp(+n.value || 0, 0, 100)); draw(); };
+    r.oninput = () => { n.value = r.value; r.style.setProperty('--p', (+r.value / g.pmax * 100) + '%'); };
+    r.onchange = () => { setProgress(g, +r.value / g.pmax * 100); draw(); };
+    n.onchange = () => { setProgress(g, clamp(+n.value || 0, 0, g.pmax) / g.pmax * 100); draw(); };
+    $('#dpm').onchange = e => { const raw = rawPct(g); g.pmax = clamp(Math.round(+e.target.value || 100), 100, 1000); g.progress = clamp(Math.round(raw / g.pmax * 100), 0, 100); touch(g); draw(); };   // el número que ves se mantiene
+    const chap = () => { g.cht = clamp(Math.round(+$('#dct').value || 0), 0, 999); g.chd = clamp(Math.round(+$('#dch').value || 0), 0, g.cht); if (g.cht) setProgress(g, g.chd / g.cht * 100); else touch(g); draw(); };
+    $('#dch').onchange = chap; $('#dct').onchange = chap;
+    $('#dfl').onclick = e => { const b = e.target.closest('[data-flag]'); if (!b) return; g[b.dataset.flag] = !g[b.dataset.flag]; touch(g); draw(); };
     $('#dstars').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; const r = b.getBoundingClientRect(), v = +b.dataset.r - (e.clientX - r.left < r.width * 0.45 ? 0.5 : 0); g.rating = g.rating === v ? 0 : v; touch(g); draw(); };
     const runsChanged = redraw => { g.runs = g.runs.filter(r => r.s || r.f); runMirror(g); touch(g); if (redraw) draw(); };
     $('#dra').onclick = e => { e.preventDefault(); g.runs.push({s: ymd(), f: ''}); runsChanged(true); };
@@ -2728,8 +2826,10 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
       <div class="seg" id="hprefseg">${[['main', 'Historia'], ['plus', 'Historia + extras'], ['full', 'Completista']].map(([v, l]) => `<button data-h="${v}" class="${hPref() === v ? 'on' : ''}" style="--c:var(--accent)">${l}</button>`).join('')}</div>
       <div class="hint">Si un juego no tiene el tiempo que prefieres: con un solo dato se usa ese; con dos, el más grande si prefieres «Completista» y el más pequeño en los otros casos.</div>
       <label class="chk"><input type="checkbox" id="hauto" ${S.hAuto !== false ? 'checked' : ''}> Buscar las horas al añadir un juego</label>
+      <label class="chk"><input type="checkbox" id="cask" ${S.crownAsk !== false ? 'checked' : ''}> Al completar un juego, preguntar si también está al 100 % (corona)</label>
       <label class="chk"><input type="checkbox" id="hover" ${S.hOver ? 'checked' : ''}> Sobrescribir las horas que puse a mano si HowLongToBeat las tiene</label>
-      <div class="btnrow"><button id="hbulk">Buscar horas de todos los juegos</button></div>
+      <div class="btnrow"><button id="hbulk">Buscar horas de todos los juegos</button><button id="hyears">Buscar años de lanzamiento</button></div>
+      <div id="hyprog"></div>
       <div id="hprog"></div>
       <div class="btnrow" style="margin-top:8px"><button id="htest">Probar HowLongToBeat</button></div>
       <div id="htres"></div>
@@ -2745,7 +2845,7 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
       <div class="btnrow" style="margin-top:8px"><button id="impl">Importar lista (txt, CSV, JSON)</button></div>
       ${tplLinks()}
       <input id="impf" type="file" accept=".json,application/json" hidden>
-      <div class="btnrow" style="margin-top:8px"><button id="copyall">Copiar todas las listas</button><button id="copycur">Copiar «${esc(ST[UI.tab].label)}»</button></div>
+      <div class="btnrow" style="margin-top:8px"><button id="copyall">Copiar todas las listas</button>${ST[UI.tab] ? `<button id="copycur">Copiar «${esc(ST[UI.tab].label)}»</button>` : ''}</div>
       <div class="btnrow" style="margin-top:8px"><button id="trashbtn">Papelera${trashN ? ` (${trashN})` : ''}</button></div>
       <div class="hint">Tus datos se guardan en este navegador y, si activas la sincronización, también (cifrados) en tu nube. Haz copias de vez en cuando: al borrar los datos del navegador se pierden los locales.</div>
       <div class="hint"><span>Versión ${APP_VER}</span> · <a href="#" id="newsopen">Ver novedades</a> · <a href="#" id="histopen">Historial de cambios</a></div>
@@ -2753,11 +2853,12 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
   $('#x').onclick = closeSheet;
   renderSyncPanel();
   $('#trashbtn').onclick = openTrash;
-  $('#copyall').onclick = () => copyLists(); $('#copycur').onclick = () => copyLists(UI.tab);
+  $('#copyall').onclick = () => copyLists(); if ($('#copycur')) $('#copycur').onclick = () => copyLists(UI.tab);
   $('#themeseg').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.theme = b.dataset.t; saveS(); applyTheme(); openSettings(which); document.querySelectorAll('details.acc')[2].open = true; };
   $('#langseg').onclick = e => { const b = e.target.closest('[data-l]'); if (!b || b.dataset.l === LANG) return; S.lang = b.dataset.l; saveS(); location.reload(); };
   $('#hprefseg').onclick = e => { const b = e.target.closest('[data-h]'); if (!b) return; S.hPref = b.dataset.h; saveS(); render(); openSettings('hltb'); };
   $('#hauto').onchange = e => { S.hAuto = e.target.checked; saveS(); };
+  $('#cask').onchange = e => { S.crownAsk = e.target.checked; saveS(); };
   $('#hover').onchange = e => { S.hOver = e.target.checked; saveS(); };
   $('#hbulk').onclick = async () => {
     const btn = $('#hbulk'), out = $('#hprog');
@@ -2769,6 +2870,15 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
       : `<div class="status-line ok">${r.found} con horas · ${r.none} sin coincidencia${r.stopped ? ' · cancelado' : ''}</div>`
         + (r.noneList.length ? `<details class="hnone"><summary>Ver los ${r.noneList.length} ${r.noneList.length === 1 ? 'juego' : 'juegos'} sin duración</summary><div data-notr>${r.noneList.map(id => D.games[id] ? `<button data-id="${id}">${esc(D.games[id].title)}</button>` : '').join('')}</div><div class="hint">Toca uno para buscarlo a mano o ponerle la duración. También los ves con el filtro «Sin duración».</div></details>` : '');
     out.querySelectorAll('.hnone [data-id]').forEach(b => b.onclick = () => { const g = D.games[b.dataset.id]; if (g) openDetail(g); });
+  };
+  $('#hyears').onclick = async () => {
+    const btn = $('#hyears'), out = $('#hyprog');
+    if (yearRun){ yearStop = true; return; }
+    btn.textContent = 'Cancelar';
+    const r = await hltbYears((i, n) => { if (out.isConnected) out.innerHTML = `<div class="status-line">Buscando ${i} de ${n}…</div>`; });
+    if (!out.isConnected) return; btn.textContent = 'Buscar años de lanzamiento';
+    out.innerHTML = r.aborted ? `<div class="status-line ko">${esc(r.aborted)}</div>` : !r.total ? '<div class="status-line ok">Todos los juegos tienen año.</div>'
+      : `<div class="status-line ok">${r.found} con año · ${r.none} sin coincidencia${r.stopped ? ' · cancelado' : ''}</div>`;
   };
   $('#htest').onclick = async () => {
     const out = $('#htres'); out.innerHTML = '<div class="status-line">Probando…</div>';
@@ -3185,14 +3295,20 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 40;
+const APP_VER = 41;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
-  {v:40, items:[
+  {v:41, items:[
+    'Nueva barra lateral en PC con el logo, las listas, las colecciones y las herramientas. En móvil, panel lateral deslizante (botón de menú o arrastrando desde el borde izquierdo) con el logo, las colecciones y las herramientas; la barra de abajo pasa a iconos y la activa muestra su nombre.',
+    'Colecciones fijas con su propio color: Todos (turquesa), Casual (marrón claro) y Coronados (oro). Un juego puede estar en varias y no cambia de lista.',
+    'Coronados: una corona arriba a la derecha de la miniatura marca los juegos que has completado al 100 % (el «platino»). Se pone a mano desde el detalle; al completar un juego, un aviso opcional te pregunta si también está al 100 % (se desactiva en Ajustes).',
+    'Casual: marca a mano los juegos de rato suelto; tienen su sección aparte sin salir de su lista de estado.',
+    'Porcentaje máximo por juego: si un juego llega a 112 % o 300 %, pon su máximo en el detalle y completarlo es llegar a él. También puedes poner capítulos (3 de 12) y el progreso se calcula solo.',
     'Un juego puede tener varias plataformas (p. ej. Switch y PC). La principal (★) es la que sale en la tarjeta como «Switch +1»; toca otra para cambiarla. El filtro por plataforma encuentra el juego por cualquiera de ellas.',
     'Registro de partidas: cada vez que lo juegas de nuevo se añade una partida con su fecha de inicio y fin. Tus fechas actuales pasan a ser la primera partida; puedes editarlas o quitarlas en el detalle.',
     'Año de lanzamiento: se rellena solo con HowLongToBeat (o a mano), se ve en el detalle, y puedes filtrar por década («Lanzamiento») y ordenar por lanzamiento.',
     'Importar: varias plataformas separadas por «;» y columna «lanzamiento» (CSV y JSON). Las plantillas ya la incluyen.',
+    'Al actualizar, la app busca sola el año de lanzamiento de los juegos que ya tenías (también hay un botón en Ajustes › HowLongToBeat).',
     'Antes de actualizar, exporta una copia de tus datos (Ajustes › Copias): esta versión cambia cómo se guardan plataformas y fechas.'
   ]},
   {v:39, items:[
@@ -3260,7 +3376,11 @@ function newsInit(){
   try { if (localStorage.getItem('backlog.updated')){ localStorage.removeItem('backlog.updated'); setTimeout(() => toast(`Actualizada a la versión ${APP_VER}`), 600); } } catch(_){}
   const fresh = !Object.keys(D.games).length && !S.sgdbKey && !S.syncCode;
   if (S.seenVer === undefined && fresh){ S.seenVer = APP_VER; saveS(); return; }   // instalación nueva: no hay nada que contar
+  const from = S.seenVer;
   if (S.seenVer !== APP_VER) showNews();
+  if (from < 41 && S.hAuto !== false && needYear().length) setTimeout(async () => {   // una vez, al actualizar: rellena los años de lanzamiento de los juegos que ya tenías
+    const r = await hltbYears(); if (r.found) toast(`Años de lanzamiento: ${r.found} ${r.found === 1 ? 'juego rellenado' : 'juegos rellenados'}`);
+  }, 2500);
 }
 
 /* ---------- arranque ---------- */

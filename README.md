@@ -126,10 +126,17 @@ Importar desde Steam, el resto de la hoja de ruta y, más adelante, cuentas con 
 - Plantillas de ejemplo CSV / JSON / TXT (Ajustes → Datos y copias, y en la pantalla de importar).
 - «Añadir y seguir buscando» en «Editar y añadir». Filtro de sagas traducido.
 
-## Novedades de la versión 40
+## Novedades de la versión 41
+- Barra lateral en PC (logo, listas, colecciones, herramientas). En móvil, panel lateral deslizante (botón ☰ o desde el borde izquierdo) con logo, colecciones y herramientas, y barra inferior de iconos con las 6 listas.
+- Colecciones fijas: Todos (turquesa), Casual (marrón claro) y Coronados (oro, corona en la miniatura; aviso opcional «¿Al 100 %?» al completar).
+- Porcentaje máximo por juego (112 %, 300 %) y progreso por capítulos.
+- varias plataformas por juego, registro de partidas, año de lanzamiento (se rellena solo en los juegos que ya tenías), importar con «;» y «lanzamiento».
+
+## Cambios que venían de la versión 40
 - Varias plataformas por juego (la principal ★ sale en la tarjeta como «Switch +1»; el filtro busca en todas).
 - Registro de partidas con inicio y fin; las fechas antiguas pasan a ser la primera partida; rejugar añade una nueva.
 - Año de lanzamiento (HowLongToBeat o a mano): filtro por década y orden por lanzamiento.
+- Al actualizar desde una versión anterior, la app busca sola el año de lanzamiento de los juegos que ya tenías; también hay un botón «Buscar años de lanzamiento» en Ajustes › HowLongToBeat.
 - Importar: plataformas separadas por «;» y columna «lanzamiento».
 - Las estadísticas por plataforma usan la principal; el resumen anual usa la fecha de fin de la última partida.
 
