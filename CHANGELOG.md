@@ -2,6 +2,9 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 48
+- **Recomendar por enlace**: en la selección múltiple, «Recomendar por enlace» crea un enlace con los juegos elegidos (o toda una lista o colección con «Todos»), con nombre y mensaje. Quien lo abre revisa la lista, marca lo que quiere y lo añade donde prefiera (por ejemplo a Deseados). No se sube nada a ningún servidor.
+
 ## Versión 47
 - Los juegos abandonados traen el botón **«Reintentar»** en vez de «Jugar».
 - Los juegos completados con horas jugadas muestran solo ese tiempo en la tarjeta; si no tienen, se queda el de HowLongToBeat.

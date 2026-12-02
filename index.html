@@ -273,7 +273,7 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 #selbar[hidden]{display:none}
 #selbar #selcount{grid-column:1/3;font-weight:700;font-size:14px;padding-left:4px}
 #selbar select{grid-column:1/4;min-width:0;width:100%}#selbar button{padding:9px 10px;font-size:13.5px;white-space:nowrap}
-#selbar #seltag{grid-column:1/3}#selbar #selcol{grid-column:3/5}#selbar select{grid-column:1/3}#selbar #selhl{grid-column:3}#selbar #seldel{grid-column:4}
+#selbar #seltag{grid-column:1/3}#selbar #selcol{grid-column:3/5}#selbar select{grid-column:1/3}#selbar #selhl{grid-column:3}#selbar #seldel{grid-column:4}#selbar #selshare{grid-column:1/5}
 #selbar button:disabled,#selbar select:disabled{opacity:.4}
 .dup{color:var(--warn);font-weight:600}
 .res button{flex:none;padding:7px 12px;font-size:13px}
@@ -511,7 +511,7 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
   <button class="fab" id="fab" aria-label="Añadir juego" title="Añadir juego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Añadir juego</span></button>
 </div>
 <div id="tiers" hidden></div>
-<div id="selbar" hidden><span id="selcount"></span><button id="selall">Todos</button><button id="selx">Cancelar</button><button id="seltag" title="Etiquetas y saga de los seleccionados">Etiquetas y saga</button><button id="selcol" title="Colecciones de los seleccionados">Colecciones</button><select id="selmove" aria-label="Mover a"></select><button id="selhl" title="Buscar horas en HowLongToBeat" aria-label="Buscar horas en HowLongToBeat">Horas</button><button id="seldel" class="danger">Eliminar</button></div>
+<div id="selbar" hidden><span id="selcount"></span><button id="selall">Todos</button><button id="selx">Cancelar</button><button id="seltag" title="Etiquetas y saga de los seleccionados">Etiquetas y saga</button><button id="selcol" title="Colecciones de los seleccionados">Colecciones</button><select id="selmove" aria-label="Mover a"></select><button id="selhl" title="Buscar horas en HowLongToBeat" aria-label="Buscar horas en HowLongToBeat">Horas</button><button id="seldel" class="danger">Eliminar</button><button id="selshare" title="Crear un enlace para recomendar los seleccionados">Recomendar por enlace</button></div>
 <div class="wrap" id="wrap" hidden><div class="sheet" id="sheet"></div></div>
 
 <script>
@@ -751,6 +751,16 @@ Object.assign(EN, {"Colecciones propias: crea las tuyas con nombre y color, y me
 Object.assign(EN, {'Importar desde Steam':'Import from Steam','Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.':'Type your profile name, your 17-digit ID or paste your profile link. Your profile and “Game details” must be set to Public.','Perfil de Steam':'Steam profile','Traer mi biblioteca':'Fetch my library','Leyendo tu biblioteca…':'Reading your library…','Desde un archivo o texto':'From a file or text','Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.':'Type your profile name, your 17-digit ID or your profile link.','Tu biblioteca de Steam está vacía.':'Your Steam library is empty.','Primero pon la dirección del Worker.':'First set the Worker address.','El Worker todavía no admite Steam: pega el nuevo worker.js en Cloudflare.':'The Worker does not support Steam yet: paste the new worker.js into Cloudflare.','Tu perfil o los «Detalles del juego» no están en Público: cámbialo en Steam → Privacidad.':'Your profile or “Game details” are not Public: change it in Steam → Privacy.','No he encontrado ese perfil de Steam.':'I could not find that Steam profile.','Steam no ha respondido. Prueba otra vez en un rato.':'Steam did not respond. Try again in a while.','Parece una banda sonora, demo o herramienta':'Looks like a soundtrack, demo or tool','Qué importar':'What to import','Toda la biblioteca':'Whole library','Solo los que has jugado':'Only games you have played','Solo los que no has jugado':'Only unplayed games','Quitados a mano':'Removed by hand','Cumplen una saga o etiqueta de arriba, pero los has sacado de esta colección. Toca uno para devolverlo.':'They match a saga or tag above, but you took them out of this collection. Tap one to put it back.'});
 Object.assign(EN, {'Este juego todavía no está añadido. ¿Descartar los cambios?':'This game has not been added yet. Discard the changes?','Añadir este juego ahora':'Add this game now','Retomarla':'Resume it','Descartarla':'Discard it'});
 Object.assign(EN, {'Importa tu biblioteca de Steam: en «Importar lista» escribe tu perfil (nombre, ID o enlace) y revisa los juegos antes de añadirlos, con sus horas jugadas. Puedes importar solo los jugados o solo los que no has jugado; las bandas sonoras y demos salen sin marcar. Tu perfil y los «Detalles del juego» deben estar en Público.':'Import your Steam library: in “Import list” type your profile (name, ID or link) and review the games before adding them, with their hours played. You can import only the ones you have played or only the unplayed ones; soundtracks and demos come unticked. Your profile and “Game details” must be Public.','Hace falta pegar el nuevo worker.js en Cloudflare para que Steam funcione.':'You need to paste the new worker.js into Cloudflare for Steam to work.','Colecciones por saga o etiqueta: ahora puedes quitar un juego concreto desde su detalle o desde la selección múltiple. Los quitados a mano aparecen en la colección para devolverlos.':'Collections by series or tag: you can now remove a single game from its detail or from multi-select. The ones removed by hand show up in the collection so you can put them back.','Steam: si la lectura normal no funciona, puedes usar una clave gratuita de la API de Steam (opción desplegable en «Importar lista»), y los errores ahora dicen qué ha pasado.':'Steam: if the normal read does not work, you can use a free Steam API key (collapsible option in “Import list”), and errors now say what happened.','La barra de abajo vuelve a mostrar cuántos juegos hay en cada lista.':'The bottom bar shows how many games are in each list again.','Al editar un juego antes de añadirlo, los botones «Añadir» quedan siempre visibles abajo, y «Cancelar» te pregunta antes de descartar lo que hayas cambiado.':'When you edit a game before adding it, the “Add” buttons stay visible at the bottom, and “Cancel” asks before discarding your changes.','En la revisión de una importación puedes añadir un juego concreto al momento («Añadir este juego ahora»), y si cierras la pantalla por error puedes retomar la importación donde estabas.':'In the import review you can add a single game right away (“Add this game now”), and if you close the screen by mistake you can resume the import where you left off.','Arreglado: una etiqueta o saga que ya no existe se quedaba seleccionada en el filtro y no se podía quitar.':'Fixed: a tag or series that no longer exists stayed selected in the filter and could not be removed.','Arreglado: el formulario ya no salta mientras escribes la saga.':'Fixed: the form no longer jumps while you type the series.','Arreglado: las novedades de la versión 43 salían en español con la app en inglés.':'Fixed: the version 43 news showed in Spanish with the app in English.','Si no carga: usar una clave de la API de Steam':'If it does not load: use a Steam API key','Es gratuita: entra en steamcommunity.com/dev/apikey con tu cuenta, pon cualquier nombre de dominio y copia la clave (32 caracteres). Solo se usa para leer tu biblioteca y se guarda en este dispositivo.':'It is free: go to steamcommunity.com/dev/apikey with your account, enter any domain name and copy the key (32 characters). It is only used to read your library and is stored on this device.','Clave de la API de Steam (opcional)':'Steam API key (optional)','Steam no ha aceptado esa clave de la API. Revísala o déjala en blanco.':'Steam did not accept that API key. Check it or leave it blank.','Steam no ha respondido. Prueba otra vez en un rato o usa una clave de la API (opción de abajo).':'Steam did not respond. Try again in a while or use an API key (option below).'});
+Object.assign(EN, {
+  'Nuevo «Recomendar por enlace» en la selección múltiple: elige juegos (o «Todos» en una lista o colección), pon nombre y mensaje, y copia o comparte el enlace. Quien lo abra ve la lista, marca los que quiere y los añade donde prefiera (por ejemplo a Deseados). No se sube nada a ningún sitio: el enlace lleva la lista dentro.':'New “Recommend by link” in multi-select: pick games (or “All” in a list or collection), add a name and message, and copy or share the link. Whoever opens it sees the list, ticks what they want and adds it wherever they prefer (for example to Wishlist). Nothing is uploaded anywhere: the link carries the list inside.',
+  'Recomendar por enlace':'Recommend by link',
+  'Crear un enlace para recomendar los seleccionados':'Create a link to recommend the selected games',
+  'Nombre de la lista':'List name','Mensaje (opcional)':'Message (optional)','Te van a encantar':'You will love them',
+  'Incluir mi nota (★)':'Include my rating (★)','Enlace':'Link','Copiar enlace':'Copy link','Compartir…':'Share…','Enlace copiado':'Link copied',
+  'Es un enlace muy largo: algunas apps de mensajería pueden cortarlo. Prueba con menos juegos.':'This link is very long: some messaging apps may cut it. Try fewer games.',
+  'El enlace de recomendación no es válido':'This recommendation link is not valid','Este navegador no puede abrir el enlace.':'This browser cannot open the link.',
+  'Mi lista de juegos':'My game list'
+});
 Object.assign(EN, {
   'Las tarjetas de juegos abandonados traen el botón «Reintentar» (antes «Jugar»).':'Dropped games now have a “Retry” button (it used to say “Play”).',
   'En los juegos completados con horas jugadas, la tarjeta enseña solo ese tiempo; si no tienen, se queda el de HowLongToBeat.':'On completed games with hours played, the card shows only that time; without it, the HowLongToBeat length stays.',
@@ -1447,6 +1457,55 @@ function checkSyncLink(){   // enlace «#sync=CÓDIGO» para conectar otro dispo
   $('#sl-ok').onclick = () => { S.syncCode = code; S.lastSync = 0; S.syncErr = ''; saveS(); closeSheet(); setSync('busy'); syncNow(true); };
 }
 
+
+/* ---------- recomendar una lista por enlace ---------- */
+const recBytes = b => { let bin = ''; for (let i = 0; i < b.length; i += 8192) bin += String.fromCharCode.apply(null, b.subarray(i, i + 8192)); return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+async function recPack(obj){   // JSON → texto corto para el enlace (comprimido si el navegador puede)
+  let body = new TextEncoder().encode(JSON.stringify(obj)), pre = 'p';
+  if (typeof CompressionStream === 'function'){ try { body = new Uint8Array(await new Response(new Blob([body]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); pre = 'z'; } catch(_){} }
+  return pre + recBytes(body);
+}
+async function recUnpack(str){
+  const pre = str[0], bin = atob(str.slice(1).replace(/-/g, '+').replace(/_/g, '/')); let b = Uint8Array.from(bin, c => c.charCodeAt(0));
+  if (pre === 'z'){ if (typeof DecompressionStream !== 'function') throw new Error('Este navegador no puede abrir el enlace.'); b = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); }
+  else if (pre !== 'p') throw new Error('bad');
+  return JSON.parse(new TextDecoder().decode(b));
+}
+const REC_MAX = 300;
+function recListName(){ return (ST[UI.tab] && ST[UI.tab].label) || ({all:'Todos', casual:'Casual', crown:'Coronados'})[UI.tab] || (isCust(UI.tab) && colById(UI.tab.slice(2)) ? colById(UI.tab.slice(2)).name : '') || 'Mi lista de juegos'; }
+function openRecommend(ids){
+  const gs = list().filter(g => ids.includes(g.id)).slice(0, REC_MAX), cut = ids.length > REC_MAX;
+  openSheet(`<div class="top"><h2>Recomendar por enlace</h2><button id="x">Cerrar</button></div>
+    <div class="hint">${gs.length} ${gs.length === 1 ? 'juego' : 'juegos'}${cut ? ` (el máximo por enlace es ${REC_MAX})` : ''}. El enlace lleva la lista dentro: no se sube a ningún sitio. Quien lo abra verá los juegos y podrá añadir los que quiera.</div>
+    <label>Nombre de la lista</label><input id="rn" maxlength="40" value="${esc(recListName())}" autocomplete="off">
+    <label>Mensaje (opcional)</label><input id="rm" maxlength="140" placeholder="Te van a encantar" autocomplete="off">
+    <label class="chk"><input type="checkbox" id="rr" checked> Incluir mi nota (★)</label>
+    <label>Enlace</label><textarea id="rl" readonly rows="4" style="width:100%;font-size:12px" data-notr></textarea>
+    <div class="btnrow"><button id="rcopy" class="pri">Copiar enlace</button><button id="rshare">Compartir…</button></div>
+    <div class="hint" id="rinfo"></div>`);
+  let tk = 0;
+  const gen = async () => {
+    const my = ++tk, o = {v:1, n:$('#rn').value.trim().slice(0, 40), m:$('#rm').value.trim().slice(0, 140), g:gs.map(g => { const a = [g.title, g.platform || '']; const r = $('#rr').checked && g.rating ? g.rating : 0, st = g.steam || 0; if (r || st) a.push(r, st); return a; })};
+    const url = location.origin + location.pathname + '#rec=' + await recPack(o); if (my !== tk || !$('#rl')) return;
+    $('#rl').value = url; $('#rinfo').textContent = url.length > 6000 ? 'Es un enlace muy largo: algunas apps de mensajería pueden cortarlo. Prueba con menos juegos.' : '';
+  };
+  ['rn', 'rm', 'rr'].forEach(i => $('#' + i).addEventListener('input', gen)); gen();
+  $('#x').onclick = closeSheet;
+  $('#rcopy').onclick = async () => { const t = $('#rl').value; if (!t) return; try { await navigator.clipboard.writeText(t); } catch(_){ $('#rl').select(); document.execCommand('copy'); } toast('Enlace copiado'); };
+  $('#rshare').onclick = async () => { const t = $('#rl').value; if (!t) return; if (navigator.share){ try { await navigator.share({title:$('#rn').value || 'BacklogMGR', text:$('#rm').value || undefined, url:t}); return; } catch(e){ if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(t); toast('Enlace copiado'); } catch(_){ $('#rl').select(); } };
+}
+async function checkRecLink(){   // enlace «#rec=…»: abre la lista recomendada para revisarla
+  if (!location.hash.startsWith('#rec=')) return;
+  const raw = location.hash.slice(5); history.replaceState({bm:'app'}, '', location.pathname + location.search);
+  try {
+    const o = await recUnpack(raw); if (!o || !Array.isArray(o.g)) throw new Error('bad');
+    const rows = []; for (const a of o.g.slice(0, REC_MAX)){ if (!Array.isArray(a)) continue; const r = impRow({title:a[0], platform:a[1], rating:a[2] || '', steam:a[3] || 0}); if (r) rows.push(r); }
+    if (!rows.length) throw new Error('bad');
+    const p = impPrepare(rows), nm = String(o.n || '').slice(0, 40), msg = String(o.m || '').slice(0, 140);
+    impReview({rows:p.rows, have:p.have, kind:'Recomendación', cut:false, note:`Lista recomendada${nm ? ': ' + nm : ''}${msg ? ' · «' + msg + '»' : ''}. Marca los que quieras añadir y elige en qué lista (por ejemplo «Deseados»).`}, 'rec');
+  } catch(e){ toast(e.message === 'Este navegador no puede abrir el enlace.' ? e.message : 'El enlace de recomendación no es válido'); }
+}
+
 /* ---------- render principal ---------- */
 function hue(s){ let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
 function coverHTML(g){
@@ -1661,7 +1720,7 @@ function updateSelBar(){
   if (!UI.selecting) return;
   const n = UI.sel.size;
   $('#selcount').textContent = UI.busy || (n ? `${n} seleccionado${n === 1 ? '' : 's'}` : 'Toca los juegos que quieras');
-  $('#selmove').disabled = $('#seldel').disabled = $('#selhl').disabled = $('#seltag').disabled = $('#selcol').disabled = !n;
+  $('#selmove').disabled = $('#seldel').disabled = $('#selhl').disabled = $('#selshare').disabled = $('#seltag').disabled = $('#selcol').disabled = !n;
   const m = $('#selmove'); if (!m.options.length) m.innerHTML = '<option value="">Mover a…</option>' + STATUSES.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
 }
 function endSel(){ UI.selecting = false; UI.sel.clear(); }
@@ -2239,6 +2298,7 @@ function openSelTags(){
 }
 $('#seltag').addEventListener('click', () => { if (UI.sel.size) openSelTags(); });
 $('#selcol').addEventListener('click', () => { if (UI.sel.size) openSelCols(); });
+$('#selshare').addEventListener('click', () => { if (UI.sel.size) openRecommend([...UI.sel]); });
 function openSelCols(){
   const ids = [...UI.sel].filter(id => D.games[id]), gs = () => ids.map(id => D.games[id]);
   const items = () => [{k: 'crown', label: 'Coronados', c: '#f0cf3a', has: g => !!g.crown}, {k: 'casual', label: 'Casual', c: '#c49a6c', has: g => !!g.casual}].concat(custCols().map(c => ({k: 'c:' + c.id, label: c.name, c: c.c, has: g => colHas(c, g)})));
@@ -3478,7 +3538,7 @@ function impMore(){
 function impReview(p, from){
   IM = {rows:p.rows, have:p.have, kind:p.kind, st:'', defSt:'backlog', defPl:'', cv:!!S.sgdbKey, hr:S.hAuto !== false, only:false};
   openSheet(`<div class="top"><h2>Revisar importación</h2><button id="x">Atrás</button></div>
-    <div id="isum"></div>${p.cut ? `<div class="hint">Solo se leen las primeras ${IMP_MAX} filas.</div>` : ''}
+    ${p.note ? `<div class="status-line ok" data-notr>${esc(p.note)}</div>` : ''}<div id="isum"></div>${p.cut ? `<div class="hint">Solo se leen las primeras ${IMP_MAX} filas.</div>` : ''}
     ${p.kind === 'Steam' ? `<label>Qué importar</label><select id="ifil"><option value="">Toda la biblioteca</option><option value="played">Solo los que has jugado</option><option value="unplayed">Solo los que no has jugado</option></select>` : ''}
     <label>Estado de todos los juegos</label>
     <select id="ist"><option value="">Según el archivo</option>${STATUSES.map(s => `<option value="${s.id}">${s.label}</option>`).join('')}</select>
@@ -3491,7 +3551,7 @@ function impReview(p, from){
     ${p.kind === 'Steam' ? `<div class="btnrow"><button id="iign">Ignorar para siempre los desmarcados</button></div>${p.hidden ? `<div class="hint">${p.hidden} ${p.hidden === 1 ? 'juego oculto' : 'juegos ocultos'} por tu lista de ignorados.</div>` : ''}` : ''}
     <div id="iml" style="margin-top:12px"></div>
     <div class="imbar"><button id="igo" class="pri"></button></div>`);
-  $('#x').onclick = () => from === 'steam' ? openSteam() : openImport(from);
+  $('#x').onclick = () => from === 'steam' ? openSteam() : from === 'rec' ? closeSheet() : openImport(from);
   if ($('#ifil')) $('#ifil').onchange = e => { const m = e.target.value; IM.rows.forEach(r => { r.sel = !r.dup && !r.rep && !r.odd && (!m || (m === 'played') === (r.sh > 0)); }); impDraw(); };
   $('#ist').onchange = e => { IM.st = e.target.value; $('#idefw').hidden = !!IM.st; impDraw(); };
   $('#idefst').onchange = e => { IM.defSt = e.target.value; impDraw(); };
@@ -3564,7 +3624,7 @@ function impPending(){ try { const o = JSON.parse(localStorage.getItem(IMP_STASH
 function impResume(from){
   const o = impPending(); if (!o) return;
   const sel = o.rows.map(r => !!r.sel), p = impPrepare(o.rows); p.rows.forEach((r, i) => { r.sel = sel[i]; });
-  impReview({rows:p.rows, have:p.have, kind:o.kind, cut:false}, o.kind === 'Steam' ? 'steam' : from);
+  impReview({rows:p.rows, have:p.have, kind:o.kind, cut:false}, o.kind === 'Steam' ? 'steam' : o.kind === 'Recomendación' ? 'rec' : from);
   if (o.st){ IM.st = o.st; $('#ist').value = o.st; $('#idefw').hidden = true; } if (o.defSt){ IM.defSt = o.defSt; $('#idefst').value = o.defSt; } if (o.defPl){ IM.defPl = o.defPl; $('#idefpl').value = o.defPl; }
   impDraw();
 }
@@ -3612,9 +3672,12 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 47;
+const APP_VER = 48;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:48, items:[
+    'Nuevo «Recomendar por enlace» en la selección múltiple: elige juegos (o «Todos» en una lista o colección), pon nombre y mensaje, y copia o comparte el enlace. Quien lo abra ve la lista, marca los que quiere y los añade donde prefiera (por ejemplo a Deseados). No se sube nada a ningún sitio: el enlace lleva la lista dentro.'
+  ]},
   {v:47, items:[
     'Las tarjetas de juegos abandonados traen el botón «Reintentar» (antes «Jugar»).',
     'En los juegos completados con horas jugadas, la tarjeta enseña solo ese tiempo; si no tienen, se queda el de HowLongToBeat.',
@@ -3735,8 +3798,8 @@ function newsInit(){
 render();
 if (S.syncCode) setSync(S.syncErr ? 'err' : 'ok');
 newsInit();
-checkSyncLink();
-window.addEventListener('hashchange', checkSyncLink);   // enlace pulsado con la app ya abierta
+checkSyncLink(); checkRecLink();
+window.addEventListener('hashchange', () => { checkSyncLink(); checkRecLink(); });   // enlace pulsado con la app ya abierta
 
 /* «Atrás»: cierra la ventana abierta; si no hay ninguna y no estás en el inicio, vuelve al inicio; en el inicio, sale como siempre */
 const isHome = () => UI.tab === 'playing' && !UI.q && !UI.plat && !sgOn() && !tgOn();
