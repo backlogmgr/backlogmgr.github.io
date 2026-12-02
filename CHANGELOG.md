@@ -2,6 +2,11 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 46
+- Steam: lista de **juegos ignorados**. Al revisar una importación, «Ignorar para siempre los desmarcados» los oculta en futuras importaciones; se sincroniza y se gestiona desde la pantalla de Steam.
+- Barra lateral de PC con scroll propio y logo con fondo opaco (ya no se ve el texto detrás).
+- Sincronización: se sube lo pendiente al pasar la app a segundo plano o cerrarla.
+
 ## Versión 45
 - Nuevo campo **Horas jugadas** en cada juego (a mano o desde Steam): sale en la tarjeta junto a la duración de HowLongToBeat, se puede ordenar por él y se sincroniza.
 - Steam tiene su propio botón en Ajustes → Datos y copias («Steam: biblioteca y horas»): al importar la biblioteca se guardan las horas jugadas y «Actualizar horas jugadas de mis juegos» las pone al día en los juegos de PC que ya tienes (los vincula por nombre; no baja las horas escritas a mano).

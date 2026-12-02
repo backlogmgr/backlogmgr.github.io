@@ -381,8 +381,13 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
 @media(max-width:899px){nav .nsec,nav .col,nav .tl{display:none!important}#btnMenu{display:grid}nav .lg{display:none}nav button{font-size:10px;padding-left:0;padding-right:0;padding-top:12px;padding-bottom:12px}nav button.on{padding-top:8px;padding-bottom:6px}nav button.on .sh{display:inline;white-space:nowrap}nav button.on .sh{max-width:100%;overflow:hidden;text-overflow:ellipsis}nav button svg{width:23px;height:23px}}
 @media(min-width:900px){
   #app{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
-  .brand{position:fixed;left:20px;top:16px;z-index:7;flex:none}
-  nav{position:fixed;top:0;bottom:0;left:0;right:auto;width:228px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:84px 12px 16px;gap:4px;background:var(--navbg2);overflow-y:auto}
+  .brand{position:fixed;left:0;top:0;width:228px;height:76px;box-sizing:border-box;padding:0 12px 0 20px;z-index:7;flex:none;background:var(--navbg2);border-right:1px solid var(--line)}   /* fondo propio: lo que se desplaza en la barra no se ve por detrás del logo */
+  nav{position:fixed;top:76px;bottom:0;left:0;right:auto;width:228px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:8px 12px 16px;gap:4px;background:var(--navbg2);overflow-y:auto;overscroll-behavior:contain}
+  nav::-webkit-scrollbar{width:10px}nav::-webkit-scrollbar-track{background:transparent}
+  nav::-webkit-scrollbar-thumb{background:transparent;border-radius:10px;border:3px solid transparent;background-clip:content-box;transition:background .2s}
+  nav:hover::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--mute) 38%,transparent);background-clip:content-box}
+  nav::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--mute) 70%,transparent);background-clip:content-box}
+  @supports not selector(::-webkit-scrollbar){nav{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mute) 45%,transparent) transparent}}
   nav button{flex:none;flex-direction:row;gap:12px;font-size:15px;padding:12px 14px;border-radius:12px;justify-content:flex-start}
   nav button:hover{background:#ffffff0a}
   nav button.on{background:var(--panel2)}
@@ -746,6 +751,16 @@ Object.assign(EN, {"Colecciones propias: crea las tuyas con nombre y color, y me
 Object.assign(EN, {'Importar desde Steam':'Import from Steam','Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.':'Type your profile name, your 17-digit ID or paste your profile link. Your profile and “Game details” must be set to Public.','Perfil de Steam':'Steam profile','Traer mi biblioteca':'Fetch my library','Leyendo tu biblioteca…':'Reading your library…','Desde un archivo o texto':'From a file or text','Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.':'Type your profile name, your 17-digit ID or your profile link.','Tu biblioteca de Steam está vacía.':'Your Steam library is empty.','Primero pon la dirección del Worker.':'First set the Worker address.','El Worker todavía no admite Steam: pega el nuevo worker.js en Cloudflare.':'The Worker does not support Steam yet: paste the new worker.js into Cloudflare.','Tu perfil o los «Detalles del juego» no están en Público: cámbialo en Steam → Privacidad.':'Your profile or “Game details” are not Public: change it in Steam → Privacy.','No he encontrado ese perfil de Steam.':'I could not find that Steam profile.','Steam no ha respondido. Prueba otra vez en un rato.':'Steam did not respond. Try again in a while.','Parece una banda sonora, demo o herramienta':'Looks like a soundtrack, demo or tool','Qué importar':'What to import','Toda la biblioteca':'Whole library','Solo los que has jugado':'Only games you have played','Solo los que no has jugado':'Only unplayed games','Quitados a mano':'Removed by hand','Cumplen una saga o etiqueta de arriba, pero los has sacado de esta colección. Toca uno para devolverlo.':'They match a saga or tag above, but you took them out of this collection. Tap one to put it back.'});
 Object.assign(EN, {'Este juego todavía no está añadido. ¿Descartar los cambios?':'This game has not been added yet. Discard the changes?','Añadir este juego ahora':'Add this game now','Retomarla':'Resume it','Descartarla':'Discard it'});
 Object.assign(EN, {'Importa tu biblioteca de Steam: en «Importar lista» escribe tu perfil (nombre, ID o enlace) y revisa los juegos antes de añadirlos, con sus horas jugadas. Puedes importar solo los jugados o solo los que no has jugado; las bandas sonoras y demos salen sin marcar. Tu perfil y los «Detalles del juego» deben estar en Público.':'Import your Steam library: in “Import list” type your profile (name, ID or link) and review the games before adding them, with their hours played. You can import only the ones you have played or only the unplayed ones; soundtracks and demos come unticked. Your profile and “Game details” must be Public.','Hace falta pegar el nuevo worker.js en Cloudflare para que Steam funcione.':'You need to paste the new worker.js into Cloudflare for Steam to work.','Colecciones por saga o etiqueta: ahora puedes quitar un juego concreto desde su detalle o desde la selección múltiple. Los quitados a mano aparecen en la colección para devolverlos.':'Collections by series or tag: you can now remove a single game from its detail or from multi-select. The ones removed by hand show up in the collection so you can put them back.','Steam: si la lectura normal no funciona, puedes usar una clave gratuita de la API de Steam (opción desplegable en «Importar lista»), y los errores ahora dicen qué ha pasado.':'Steam: if the normal read does not work, you can use a free Steam API key (collapsible option in “Import list”), and errors now say what happened.','La barra de abajo vuelve a mostrar cuántos juegos hay en cada lista.':'The bottom bar shows how many games are in each list again.','Al editar un juego antes de añadirlo, los botones «Añadir» quedan siempre visibles abajo, y «Cancelar» te pregunta antes de descartar lo que hayas cambiado.':'When you edit a game before adding it, the “Add” buttons stay visible at the bottom, and “Cancel” asks before discarding your changes.','En la revisión de una importación puedes añadir un juego concreto al momento («Añadir este juego ahora»), y si cierras la pantalla por error puedes retomar la importación donde estabas.':'In the import review you can add a single game right away (“Add this game now”), and if you close the screen by mistake you can resume the import where you left off.','Arreglado: una etiqueta o saga que ya no existe se quedaba seleccionada en el filtro y no se podía quitar.':'Fixed: a tag or series that no longer exists stayed selected in the filter and could not be removed.','Arreglado: el formulario ya no salta mientras escribes la saga.':'Fixed: the form no longer jumps while you type the series.','Arreglado: las novedades de la versión 43 salían en español con la app en inglés.':'Fixed: the version 43 news showed in Spanish with the app in English.','Si no carga: usar una clave de la API de Steam':'If it does not load: use a Steam API key','Es gratuita: entra en steamcommunity.com/dev/apikey con tu cuenta, pon cualquier nombre de dominio y copia la clave (32 caracteres). Solo se usa para leer tu biblioteca y se guarda en este dispositivo.':'It is free: go to steamcommunity.com/dev/apikey with your account, enter any domain name and copy the key (32 characters). It is only used to read your library and is stored on this device.','Clave de la API de Steam (opcional)':'Steam API key (optional)','Steam no ha aceptado esa clave de la API. Revísala o déjala en blanco.':'Steam did not accept that API key. Check it or leave it blank.','Steam no ha respondido. Prueba otra vez en un rato o usa una clave de la API (opción de abajo).':'Steam did not respond. Try again in a while or use an API key (option below).'});
+Object.assign(EN, {
+  'Steam: puedes ignorar juegos para siempre (botón «Ignorar para siempre los desmarcados» al revisar la importación). No volverán a salir, se sincronizan entre dispositivos y se pueden recuperar desde la pantalla de Steam.':'Steam: you can ignore games for good ("Ignorar para siempre los desmarcados" button when reviewing an import). They will not show up again, sync between devices and can be restored from the Steam screen.',
+  'Barra lateral de PC: scroll con diseño propio y el logo ya no deja ver el texto que pasa por detrás al desplazar.':'PC sidebar: custom scrollbar, and the logo no longer shows text scrolling behind it.',
+  'Sincronización: lo pendiente se sube al instante cuando sales de la app o cambias de aplicación, sin esperar los 8 segundos.':'Sync: pending changes are uploaded right away when you leave the app or switch apps, without waiting 8 seconds.',
+  'Ignorar para siempre los desmarcados':'Ignore unchecked games for good',
+  'Juegos ignorados':'Ignored games',
+  'No salen al importar tu biblioteca. Toca uno para volver a permitirlo.':'They do not appear when importing your library. Tap one to allow it again.',
+  'No hay juegos desmarcados que ignorar':'No unchecked games to ignore',
+  'Todos los juegos de tu biblioteca están en la lista de ignorados.':'Every game in your library is on the ignore list.'
+});
 Object.assign(EN, {'Nuevo campo «Horas jugadas» en cada juego: lo escribes tú o lo trae Steam. Sale en la tarjeta junto a la duración de HowLongToBeat (▶), se puede ordenar por él y se sincroniza con el resto de datos.':'New “Hours played” field on every game: you type it in or Steam fills it in. It shows on the card next to the HowLongToBeat length (▶), you can sort by it, and it syncs with the rest of your data.','Steam tiene ahora su propio botón en Ajustes → Datos y copias («Steam: biblioteca y horas»). Al importar la biblioteca se guardan las horas jugadas, y «Actualizar horas jugadas de mis juegos» las pone al día en los juegos de PC que ya tienes (los vincula por nombre y no baja las horas que hayas escrito a mano).':'Steam now has its own button in Settings → Data and backups (“Steam: library and hours”). Importing the library saves the hours played, and “Update hours played on my games” refreshes them on the PC games you already have (it links them by name and never lowers hours you typed in).','En las importaciones de CSV y JSON se entiende una columna de horas jugadas (jugadas, played…).':'CSV and JSON imports understand an hours-played column (jugadas, played…).','Steam: biblioteca y horas':'Steam: library and hours','Steam':'Steam','Trae tu biblioteca de Steam o actualiza las horas jugadas de los juegos que ya tienes. Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.':'Fetch your Steam library or update the hours played on the games you already have. Type your profile name, your 17-digit ID or paste your profile link. Your profile and “Game details” must be Public.','Añade los juegos que aún no tienes, con sus horas jugadas. Antes de añadir nada verás una pantalla para revisarlo.':'Adds the games you do not have yet, with their hours played. Before adding anything you will get a screen to review it.','Actualizar horas jugadas de mis juegos':'Update hours played on my games','Pone las horas de Steam en los juegos de PC que ya tienes y los vincula. Si ya tenías horas escritas a mano, no se bajan.':'Puts the Steam hours on the PC games you already have and links them. Hours you typed in by hand are never lowered.','Horas jugadas':'Hours played','Vinculado con Steam: se actualiza desde «Datos y copias → Steam».':'Linked to Steam: it updates from “Data and backups → Steam”.','A mano, o desde Steam.':'By hand, or from Steam.'});
 const RULES = [
   [/^Horas actualizadas en (\d+) juegos?$/, (m, n) => `Hours updated on ${n} ${n === '1' ? 'game' : 'games'}`],
@@ -1079,7 +1094,8 @@ function cleanMeta(m){
     tags:[...new Set((Array.isArray(c.tags) ? c.tags : []).map(x => String(x).trim().slice(0, 24)).filter(Boolean))].slice(0, 200),
     games:[...new Set((Array.isArray(c.games) ? c.games : []).map(x => String(x).slice(0, 64)).filter(Boolean))].slice(0, 5000),
     ex:[...new Set((Array.isArray(c.ex) ? c.ex : []).map(x => String(x).slice(0, 64)).filter(Boolean))].slice(0, 5000)}));
-  return {goals, tiers, tags, cols, updated: +(m && m.updated) || 0};
+  const sid = new Set(), steamIgnore = (Array.isArray(m && m.steamIgnore) ? m.steamIgnore : []).filter(x => x && /^\d{1,12}$/.test(String(x.id)) && !sid.has(String(x.id)) && sid.add(String(x.id))).slice(0, 3000).map(x => ({id:String(x.id), name:String(x.name || '').slice(0, 120)}));
+  return {goals, tiers, tags, cols, steamIgnore, updated: +(m && m.updated) || 0};
 }
 const metaGoal = y => +D.meta.goals[y] || 0;
 function setGoal(y, n){
@@ -1247,7 +1263,8 @@ async function syncErr(r){
 }
 let syncState = '';
 function setSync(state){ syncState = state; document.querySelectorAll('.sdot').forEach(d => d.className = 'sdot ' + (S.syncCode ? state : '')); }
-function scheduleSync(){ if (!syncReady()) return; clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), 8000); }
+let syncQueued = false;
+function scheduleSync(){ if (!syncReady()) return; syncQueued = true; clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), 8000); }
 const ymd8 = () => ymd().replace(/-/g, '');
 const fmtD8 = d => `${+d.slice(6)}/${+d.slice(4, 6)}/${d.slice(0, 4)}`;
 let snapTried = '';
@@ -1258,7 +1275,7 @@ function snapRemote(id, raw){   // copia diaria de lo que había en la nube ANTE
 }
 async function syncNow(manual){
   if (!syncReady() || syncBusy) return;
-  syncBusy = true; syncDirty = false; clearTimeout(syncTimer); setSync('busy'); renderSyncPanel();
+  syncBusy = true; syncDirty = false; syncQueued = false; clearTimeout(syncTimer); setSync('busy'); renderSyncPanel();
   try {
     const code = S.syncCode, id = await syncId(code);
     const r = await syncFetch('/sync/' + id, {cache:'no-store'});
@@ -1283,7 +1300,11 @@ async function syncNow(manual){
   }
 }
 const stale = ms => Date.now() - (S.lastSync || 0) > ms;
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && stale(10000)) syncNow(false); });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible'){ if (stale(10000)) syncNow(false); }
+  else if (syncQueued) syncNow(false);   // al enviar la app a segundo plano (cambiar de app, cerrar) se sube ya lo pendiente, sin esperar los 8 s
+});
+window.addEventListener('pagehide', () => { if (syncQueued) syncNow(false); });
 window.addEventListener('focus', () => { if (stale(10000)) syncNow(false); });
 setInterval(() => { if (document.visibilityState === 'visible' && stale(40000)) syncNow(false); }, 20000);   // mientras la app está a la vista, se mira la nube cada ~40 s
 window.addEventListener('online', () => syncNow(false));
@@ -3274,14 +3295,16 @@ async function steamFetch(u){
   }
   S.steamKey = key; return j;
 }
+const steamIgn = () => new Set((D.meta.steamIgnore || []).map(x => x.id));
 function steamRows(games){
-  const rows = [];
+  const rows = [], ign = steamIgn(); let hid = 0;
   for (const g of games){
+    if (ign.has(String(g.id))){ hid++; continue; }
     const r = impRow({title:g.name, platform:'PC'}); if (!r) continue;
     r.sh = g.h || 0; r.played = r.sh; r.steam = g.id; r.odd = STEAM_ODD.test(g.name); rows.push(r);
   }
   const p = impPrepare(rows); for (const r of p.rows) if (r.odd) r.sel = false;
-  return p;
+  p.hidden = hid; return p;
 }
 const isPcLike = g => plats(g).some(p => /^(pc|steam)/i.test(p));
 function openSteam(){
@@ -3298,7 +3321,9 @@ function openSteam(){
     <div class="hint">Añade los juegos que aún no tienes, con sus horas jugadas. Antes de añadir nada verás una pantalla para revisarlo.</div>
     <div class="btnrow"><button id="stsync">Actualizar horas jugadas de mis juegos</button></div>
     <div class="hint">Pone las horas de Steam en los juegos de PC que ya tienes y los vincula. Si ya tenías horas escritas a mano, no se bajan.</div>
+    ${(D.meta.steamIgnore || []).length ? `<label>Juegos ignorados (${D.meta.steamIgnore.length})</label><div class="hint">No salen al importar tu biblioteca. Toca uno para volver a permitirlo.</div><div id="stign">${D.meta.steamIgnore.map(x => `<button data-ign="${esc(x.id)}" data-notr>${esc(x.name || x.id)} ✕</button>`).join(' ')}</div>` : ''}
     <div id="stmsg"></div>`);
+  if ($('#stign')) $('#stign').onclick = e => { const b = e.target.closest('[data-ign]'); if (!b) return; D.meta.steamIgnore = D.meta.steamIgnore.filter(x => x.id !== b.dataset.ign); metaTouch(); openSteam(); };
   $('#x').onclick = () => openSettings('data');
   if ($('#ires')){ $('#iresgo').onclick = () => impResume('steam'); $('#iresx').onclick = () => { impUnstash(); $('#ires').remove(); }; }
   $('#stgo').onclick = () => steamImport();
@@ -3314,9 +3339,9 @@ async function steamImport(){
     const j = await steamFetch(u);
     S.steamId = u; saveS();
     const p = steamRows(j.games);
-    if (!p.rows.length){ msg('Tu biblioteca de Steam está vacía.'); return; }
+    if (!p.rows.length){ msg(p.hidden ? 'Todos los juegos de tu biblioteca están en la lista de ignorados.' : 'Tu biblioteca de Steam está vacía.'); return; }
     const cut = p.rows.length > IMP_MAX; if (cut) p.rows = p.rows.slice(0, IMP_MAX);
-    impReview({rows:p.rows, have:p.have, kind:'Steam', cut}, 'steam');
+    impReview({rows:p.rows, have:p.have, kind:'Steam', cut, hidden:p.hidden}, 'steam');
   } catch(e){ msg(e.message, e.detail); }
   finally { if (b.isConnected){ b.disabled = false; b.textContent = 'Traer mi biblioteca'; } }
 }
@@ -3403,6 +3428,7 @@ function impReview(p, from){
     <label class="chk"><input type="checkbox" id="icv" ${IM.cv ? 'checked' : ''} ${S.sgdbKey ? '' : 'disabled'}> Buscar portadas (SteamGridDB)</label>
     <label class="chk"><input type="checkbox" id="ihr" ${IM.hr ? 'checked' : ''}> Buscar horas (HowLongToBeat)</label>
     <div class="btnrow"><button id="iall">Todos</button><button id="inone">Ninguno</button><button id="iwarn">Solo avisos</button></div>
+    ${p.kind === 'Steam' ? `<div class="btnrow"><button id="iign">Ignorar para siempre los desmarcados</button></div>${p.hidden ? `<div class="hint">${p.hidden} ${p.hidden === 1 ? 'juego oculto' : 'juegos ocultos'} por tu lista de ignorados.</div>` : ''}` : ''}
     <div id="iml" style="margin-top:12px"></div>
     <div class="imbar"><button id="igo" class="pri"></button></div>`);
   $('#x').onclick = () => from === 'steam' ? openSteam() : openImport(from);
@@ -3413,6 +3439,16 @@ function impReview(p, from){
   $('#icv').onchange = e => { IM.cv = e.target.checked; }; $('#ihr').onchange = e => { IM.hr = e.target.checked; };
   $('#iall').onclick = () => { IM.rows.forEach(r => { r.sel = true; }); impDraw(); };
   $('#inone').onclick = () => { IM.rows.forEach(r => { r.sel = false; }); impDraw(); };
+  if ($('#iign')) $('#iign').onclick = () => {
+    const rs = IM.rows.filter(r => !r.sel && r.steam && !r.dup);
+    if (!rs.length){ toast('No hay juegos desmarcados que ignorar'); return; }
+    if (!confirm(`¿Ignorar ${rs.length} ${rs.length === 1 ? 'juego' : 'juegos'} para siempre? No volverán a salir al importar de Steam (puedes quitarlos de la lista en Steam).`)) return;
+    const have = new Set((D.meta.steamIgnore || []).map(x => x.id));
+    for (const r of rs) if (!have.has(String(r.steam))) (D.meta.steamIgnore = D.meta.steamIgnore || []).push({id:String(r.steam), name:r.title});
+    D.meta.steamIgnore = cleanMeta(D.meta).steamIgnore; metaTouch();
+    const gone = new Set(rs); IM.rows = IM.rows.filter(r => !gone.has(r)); IM.hid = (IM.hid || 0) + rs.length;
+    toast(`${rs.length} ${rs.length === 1 ? 'juego ignorado' : 'juegos ignorados'}`); impDraw(); impStash();
+  };
   $('#iwarn').onclick = () => { IM.only = !IM.only; $('#iwarn').classList.toggle('on', IM.only); impDraw(); };
   $('#iml').onclick = e => {
     const row = e.target.closest('.imr'); if (!row) return;
@@ -3516,9 +3552,14 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 45;
+const APP_VER = 46;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:46, items:[
+    'Steam: puedes ignorar juegos para siempre (botón «Ignorar para siempre los desmarcados» al revisar la importación). No volverán a salir, se sincronizan entre dispositivos y se pueden recuperar desde la pantalla de Steam.',
+    'Barra lateral de PC: scroll con diseño propio y el logo ya no deja ver el texto que pasa por detrás al desplazar.',
+    'Sincronización: lo pendiente se sube al instante cuando sales de la app o cambias de aplicación, sin esperar los 8 segundos.'
+  ]},
   {v:45, items:[
     'Nuevo campo «Horas jugadas» en cada juego: lo escribes tú o lo trae Steam. Sale en la tarjeta junto a la duración de HowLongToBeat (▶), se puede ordenar por él y se sincroniza con el resto de datos.',
     'Steam tiene ahora su propio botón en Ajustes → Datos y copias («Steam: biblioteca y horas»). Al importar la biblioteca se guardan las horas jugadas, y «Actualizar horas jugadas de mis juegos» las pone al día en los juegos de PC que ya tienes (los vincula por nombre y no baja las horas que hayas escrito a mano).',
