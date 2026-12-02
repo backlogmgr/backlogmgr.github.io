@@ -126,6 +126,10 @@ Importar desde Steam, el resto de la hoja de ruta y, más adelante, cuentas con 
 - Plantillas de ejemplo CSV / JSON / TXT (Ajustes → Datos y copias, y en la pantalla de importar).
 - «Añadir y seguir buscando» en «Editar y añadir». Filtro de sagas traducido.
 
+## Novedades de la versión 42
+- Colecciones propias con nombre y color: sagas, etiquetas y juegos sueltos; en el panel lateral («Mis colecciones»), con «Editar» dentro de cada una y su selector en el detalle del juego.
+- Selección múltiple: botón «Colecciones» (Coronado, Casual y las tuyas) para varios juegos a la vez.
+
 ## Novedades de la versión 41
 - Barra lateral en PC (logo, listas, colecciones, herramientas). En móvil, panel lateral deslizante (botón ☰ o desde el borde izquierdo) con logo, colecciones y herramientas, y barra inferior de iconos con las 6 listas.
 - Colecciones fijas: Todos (turquesa), Casual (marrón claro) y Coronados (oro, corona en la miniatura; aviso opcional «¿Al 100 %?» al completar).
