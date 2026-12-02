@@ -28,7 +28,7 @@ export default {
     if (url.pathname === '/sync' || url.pathname.startsWith('/sync/')) return sync(req, env, url, cors);
     if (url.pathname === '/hltb') return hltb(url, cors);
     if (url.pathname === '/img') return img(url, cors);
-    if (url.pathname === '/steam') return steam(url, cors);
+    if (url.pathname === '/steam') return steam(req, url, cors);
     return proxy(req, url, cors);
   }
 };
@@ -122,7 +122,8 @@ async function img(url, cors) {
 
 // ---------- biblioteca de Steam (perfil público) ----------
 // /steam?u=<id de 17 cifras | nombre de perfil | enlace al perfil>  → {ok, id, games:[{id, name, h}]}  (h = horas jugadas)
-// o {ok:false, error:'private' | 'notfound' | 'bad' | 'upstream'}
+// o {ok:false, error:'private' | 'notfound' | 'bad' | 'key' | 'upstream', steps:[…]}  (steps: qué respondió Steam, para diagnosticar)
+// Con cabecera «Authorization: Bearer <clave>» usa la API oficial (clave gratuita en steamcommunity.com/dev/apikey), que es lo más fiable.
 // Sin clave: lee la lista pública del perfil (XML antiguo de Steam) y, si no responde, la página de juegos del perfil.
 // El perfil y los «Detalles del juego» tienen que estar en Público.
 const STEAM = 'https://steamcommunity.com';
@@ -154,32 +155,50 @@ function steamFromHtml(h) {   // la página /games/?tab=all lleva la lista en JS
   if (!Array.isArray(list)) return [];
   return list.map(g => ({id: +(g.appid || g.appID) || 0, name: String(g.name || '').trim(), h: num(g.hours_forever != null ? g.hours_forever : g.hours)})).filter(g => g.id && g.name);
 }
-async function steam(url, cors) {
+async function steam(req, url, cors) {
   const t = steamTarget(url.searchParams.get('u'));
   if (!t) return json({ok: false, error: 'bad'}, cors);
+  const key = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  const steps = [];
+  if (key) {   // con clave de la API oficial de Steam (gratuita): es lo más fiable
+    if (!/^[A-Za-z0-9]{32}$/.test(key)) return json({ok: false, error: 'key', steps}, cors);
+    const api = async (path, q) => { const r = await fetch('https://api.steampowered.com/' + path + '?' + new URLSearchParams({key, format: 'json', ...q})); steps.push(path.split('/')[1] + ' ' + r.status); if (r.status === 401 || r.status === 403) throw 'key'; return r.ok ? r.json() : null; };
+    try {
+      let id = (t.match(/\d{17}/) || [''])[0];
+      if (!id) {
+        const v = await api('ISteamUser/ResolveVanityURL/v1/', {vanityurl: t.split('/')[2]});
+        if (!v || !v.response || v.response.success !== 1) return json({ok: false, error: v ? 'notfound' : 'upstream', steps}, cors);
+        id = v.response.steamid;
+      }
+      const o = await api('IPlayerService/GetOwnedGames/v1/', {steamid: id, include_appinfo: '1', include_played_free_games: '1'});
+      const list = o && o.response && o.response.games;
+      if (!Array.isArray(list)) return json({ok: false, error: o ? 'private' : 'upstream', steps}, cors);
+      return json({ok: true, id, games: list.filter(g => g.appid && g.name).map(g => ({id: g.appid, name: String(g.name), h: Math.round((+g.playtime_forever || 0) / 60 * 10) / 10}))}, cors);
+    } catch (e) { return json({ok: false, error: e === 'key' ? 'key' : 'upstream', steps}, cors); }
+  }
   const H = {'User-Agent': 'Mozilla/5.0 (compatible; mi-backlog-proxy)', 'Accept-Language': 'en'};
   let sawPrivate = false, sawNone = false, id = (t.match(/\d{17}/) || [''])[0], games = [];
   try {
     const r = await fetch(STEAM + t + '/games/?tab=all&xml=1', {headers: {...H, Accept: 'text/xml'}});
-    const x = await r.text();
+    const x = await r.text(); steps.push('xml ' + r.status + ' ' + x.length + 'b');
     id = id || (x.match(/<steamID64>\s*(\d{17})\s*<\/steamID64>/) || [])[1] || '';
     const err = (x.match(/<error>([\s\S]*?)<\/error>/) || [])[1];
     if (err) { if (/private/i.test(err)) sawPrivate = true; else sawNone = true; }
     games = steamFromXml(x);
-  } catch (_) {}
+  } catch (e) { steps.push('xml ' + String(e && e.message || e).slice(0, 40)); }
   if (!games.length && !sawNone) {
     try {
       const r = await fetch(STEAM + t + '/games/?tab=all', {headers: {...H, Accept: 'text/html'}});
-      const h = await r.text();
+      const h = await r.text(); steps.push('html ' + r.status + ' ' + h.length + 'b');
       games = steamFromHtml(h);
       if (!games.length) { if (/profile_private_info|This profile is private/i.test(h)) sawPrivate = true; else if (/The specified profile could not be found/i.test(h)) sawNone = true; }
-    } catch (_) {}
+    } catch (e) { steps.push('html ' + String(e && e.message || e).slice(0, 40)); }
   }
   if (games.length) {
     const seen = new Set(); games = games.filter(g => !seen.has(g.id) && seen.add(g.id));
     return json({ok: true, id, games}, cors);
   }
-  return json({ok: false, error: sawNone ? 'notfound' : sawPrivate ? 'private' : 'upstream'}, cors);
+  return json({ok: false, error: sawNone ? 'notfound' : sawPrivate ? 'private' : 'upstream', steps}, cors);
 }
 
 // ---------- proxy de SteamGridDB ----------

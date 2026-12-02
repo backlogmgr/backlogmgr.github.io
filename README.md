@@ -88,67 +88,14 @@ La app se puede servir desde una dirección propia. Como los datos locales se gu
 
 La clave se guarda solo en tu navegador. No la subas al repositorio.
 
+## Importar tu biblioteca de Steam
+En «Importar lista» escribe tu perfil de Steam (nombre, ID de 17 cifras o enlace). El perfil y los «Detalles del juego» deben estar en **Público**. Por defecto el Worker lee la lista pública del perfil, sin clave. Si Steam no responde, usa una clave gratuita de la API (steamcommunity.com/dev/apikey, vale cualquier dominio) en la opción desplegable. Requiere el `worker.js` actual en Cloudflare.
+
 ## Pendiente
 
-Importar desde Steam, el resto de la hoja de ruta y, más adelante, cuentas con inicio de sesión. La integración con tu cuenta de Backloggd queda descartada: no ofrece API ni exportación oficial.
+El resto de la hoja de ruta y, más adelante, cuentas con inicio de sesión. La integración con tu cuenta de Backloggd queda descartada: no ofrece API ni exportación oficial.
 
 - **Barra de búsqueda compacta (móvil):** 3 filas bajitas como máximo; se esconde siguiendo el dedo al bajar y vuelve al subir un poco.
 
-## Novedades de la versión 34
-- Buscador con ✕ y sin distinguir tildes.
-- Los filtros muestran cuántos juegos hay por plataforma y por tag; nuevas opciones «Sin plataforma» y «Sin tags». Las plataformas más usadas salen primero.
-- La cabecera y las pestañas cuentan lo que se ve con los filtros («3 de 20 juegos»).
-- Completados: orden por fecha de fin o de inicio (sin fecha, al final) y filtro por año.
-- Pulsación larga en una portada para empezar a seleccionar; «Horas» salta los juegos que ya tienen datos.
-- Horas a mano con ✎, las de HowLongToBeat con «~». Deseados → botón «Al backlog». Aleatorio también desde Jugando.
-
-## Novedades de la versión 35
-- Etiquetas con lista central (color, renombrar, fusionar, borrar en todos los juegos): Ajustes → Datos y copias → Gestionar etiquetas.
-- Autocompletado al escribir una etiqueta en la ficha del juego; el botón «Etiquetas» de la selección múltiple las pone o quita a varios juegos a la vez.
-- Filtro de etiquetas con incluir (✓) / excluir (✕) y modo «todas» o «cualquiera».
-- Historial de cambios por versión en Ajustes → Datos y copias. Para versiones futuras, añade una entrada al principio de `CHANGELOG` y sube `APP_VER`.
-
-## Novedades de la versión 36
-- Marcar etiquetas en el filtro o en la selección múltiple ya no devuelve la lista al principio.
-- Las etiquetas se buscan por relevancia (exacta, empieza por, palabra que empieza, contiene) y el filtro y la selección múltiple tienen buscador propio.
-
-## Novedades de la versión 37
-- «Editar y añadir»: en Añadir juego, el botón ✎ de cada resultado (o el botón junto a «sin buscar») abre la ficha completa antes de guardar; no se guarda nada hasta pulsar «Añadir».
-- Varias etiquetas a la vez en la ficha (marcar sugeridas o escribirlas separadas por comas).
-- Sagas: campo por juego, filtro, orden por saga, asignación masiva desde la selección múltiple y columna `saga` en las importaciones.
-- El filtro de duración y el orden por tiempo pueden usar un tipo de horas concreto (Historia / Extras / Completista).
-- Etiquetas en su propia sección de Ajustes.
-
-## Novedades de la versión 38
-- Ficha: etiquetas más usadas a la vista (con «Ver todas»), sugerencias de saga propias, barra de progreso rediseñada.
-- Selección múltiple: «Etiquetas y saga» (etiquetas y saga para todos los seleccionados).
-- Etiquetas: rueda de color personalizado además de los colores de la lista.
-- Plantillas de ejemplo CSV / JSON / TXT (Ajustes → Datos y copias, y en la pantalla de importar).
-- «Añadir y seguir buscando» en «Editar y añadir». Filtro de sagas traducido.
-
-## Novedades de la versión 43
-- **Importar la biblioteca de Steam**: en «Importar lista» pon tu perfil (nombre, ID de 17 cifras o enlace). Pasa por la pantalla de revisión (avisos de repetidos y de lo que ya tienes), con las horas jugadas, filtro «solo jugados / solo sin jugar» y las bandas sonoras, demos y herramientas sin marcar. El perfil y los «Detalles del juego» deben estar en **Público**.
-- **Hay que actualizar el Worker**: pega el nuevo `worker.js` en Cloudflare (ruta nueva `/steam`, sin clave de API; usa la lista pública del perfil).
-- Colecciones por saga o etiqueta: se puede quitar un juego concreto (detalle y selección múltiple); los quitados a mano se ven en la colección para devolverlos.
-
-## Novedades de la versión 42
-- Colecciones propias con nombre y color: sagas, etiquetas y juegos sueltos; en el panel lateral («Mis colecciones»), con «Editar» dentro de cada una y su selector en el detalle del juego.
-- Selección múltiple: botón «Colecciones» (Coronado, Casual y las tuyas) para varios juegos a la vez.
-
-## Novedades de la versión 41
-- Barra lateral en PC (logo, listas, colecciones, herramientas). En móvil, panel lateral deslizante (botón ☰ o desde el borde izquierdo) con logo, colecciones y herramientas, y barra inferior de iconos con las 6 listas.
-- Colecciones fijas: Todos (turquesa), Casual (marrón claro) y Coronados (oro, corona en la miniatura; aviso opcional «¿Al 100 %?» al completar).
-- Progreso con dos modos (botón en el detalle): porcentaje con máximo por juego (112 %, 300 %) o por capítulos.
-- Varias plataformas por juego, registro de partidas e importar con «;» (venía de la v40, que no llegó a publicarse).
-
-## Cambios que venían de la versión 40
-- Varias plataformas por juego (la principal ★ sale en la tarjeta como «Switch +1»; el filtro busca en todas).
-- Registro de partidas con inicio y fin; las fechas antiguas pasan a ser la primera partida; rejugar añade una nueva.
-- Importar: plataformas separadas por «;».
-- Las estadísticas por plataforma usan la principal; el resumen anual usa la fecha de fin de la última partida.
-
-## Novedades de la versión 39
-- Filtro de sagas igual que el de etiquetas (hoja con buscador, incluir ✓ / excluir ✕).
-- Selección múltiple: etiquetas y sagas más usadas a la vista con «Ver todas»; tocar una saga la aplica a todos; se ve qué saga tienen los seleccionados.
-- La flecha que despliega los filtros va junto a la de orden ↑/↓.
-- Barra de búsqueda con X propia (algunos móviles no mostraban la del navegador) y barra de selección múltiple reordenada en una cuadrícula de tres filas.
+## Historial de cambios
+Las novedades de cada versión están en [CHANGELOG.md](CHANGELOG.md).
