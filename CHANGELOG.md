@@ -3,7 +3,9 @@
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
 ## Versión 48
-- **Recomendar por enlace**: en la selección múltiple, «Recomendar por enlace» crea un enlace con los juegos elegidos (o toda una lista o colección con «Todos»), con nombre y mensaje. Quien lo abre revisa la lista, marca lo que quiere y lo añade donde prefiera (por ejemplo a Deseados). No se sube nada a ningún servidor.
+- **Recomendar por enlace**: en la selección múltiple, «Recomendar por enlace» crea un texto con un **enlace corto** y una imagen de la app para compartir (con tu mensaje al principio). Quien lo abre revisa la lista, marca lo que quiere y lo añade donde prefiera (por ejemplo a Deseados). **Hay que volver a pegar `worker.js` en Cloudflare** para que el enlace sea corto; sin eso se usa el largo.
+- **Nueva barra de selección**: en el móvil, contador y «Todos» arriba y un botón «Acciones» que abre una hoja; en el PC, un panel lateral a la derecha con las acciones agrupadas.
+- Al terminar una importación (recomendaciones, Steam, listas) puedes poner etiquetas o una saga a todos los juegos añadidos de una vez; la pantalla final es más clara.
 
 ## Versión 47
 - Los juegos abandonados traen el botón **«Reintentar»** en vez de «Jugar».

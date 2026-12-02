@@ -19,13 +19,14 @@ export default {
     const cors = {
       'Access-Control-Allow-Origin': allowed ? origin : ALLOWED_ORIGINS[0],
       'Access-Control-Allow-Headers': 'Authorization, Content-Type',
-      'Access-Control-Allow-Methods': 'GET, PUT, DELETE, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, PUT, POST, DELETE, OPTIONS',
       'Vary': 'Origin'
     };
     if (req.method === 'OPTIONS') return new Response(null, {status: 204, headers: cors});
     if (!allowed) return text('forbidden origin: ' + origin, 403, cors);
 
     if (url.pathname === '/sync' || url.pathname.startsWith('/sync/')) return sync(req, env, url, cors);
+    if (url.pathname === '/rec' || url.pathname.startsWith('/rec/')) return rec(req, env, url, cors);
     if (url.pathname === '/hltb') return hltb(url, cors);
     if (url.pathname === '/img') return img(url, cors);
     if (url.pathname === '/steam') return steam(req, url, cors);
@@ -35,6 +36,29 @@ export default {
 
 const text = (msg, status, cors) => new Response(msg, {status, headers: cors});
 const json = (obj, cors) => new Response(JSON.stringify(obj), {headers: {...cors, 'Content-Type': 'application/json'}});
+
+// ---------- enlaces cortos de recomendaciones ----------
+// POST /rec  (cuerpo: la lista ya empaquetada por la app, solo A-Z a-z 0-9 - _) → {ok, id}   (se guarda 90 días)
+// GET  /rec/<id> → el mismo texto
+const REC_TTL = 90 * 24 * 3600, REC_MAX = 30 * 1024, REC_CH = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const recId = () => { const a = new Uint8Array(8); crypto.getRandomValues(a); return [...a].map(x => REC_CH[x % REC_CH.length]).join(''); };
+async function rec(req, env, url, cors) {
+  if (!env.SYNC) return text('KV no enlazado: falta el binding SYNC', 500, cors);
+  const parts = url.pathname.split('/').filter(Boolean);      // ['rec', id?]
+  if (parts.length === 1) {
+    if (req.method !== 'POST') return text('method not allowed', 405, cors);
+    const body = await req.text();
+    if (body.length < 2 || body.length > REC_MAX || !/^[A-Za-z0-9_-]+$/.test(body)) return text('bad body', 400, cors);
+    let id = recId(); if (await env.SYNC.get('r:' + id) !== null) id = recId();
+    await env.SYNC.put('r:' + id, body, {expirationTtl: REC_TTL});
+    return json({ok: true, id}, cors);
+  }
+  if (parts.length !== 2 || !/^[A-Za-z0-9]{8}$/.test(parts[1])) return text('bad id', 400, cors);
+  if (req.method !== 'GET') return text('method not allowed', 405, cors);
+  const v = await env.SYNC.get('r:' + parts[1]);
+  if (v === null) return text('not found', 404, cors);
+  return new Response(v, {headers: {...cors, 'Content-Type': 'text/plain'}});
+}
 
 // ---------- sincronización ----------
 // /sync                      → comprobación
