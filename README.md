@@ -126,6 +126,11 @@ Importar desde Steam, el resto de la hoja de ruta y, más adelante, cuentas con 
 - Plantillas de ejemplo CSV / JSON / TXT (Ajustes → Datos y copias, y en la pantalla de importar).
 - «Añadir y seguir buscando» en «Editar y añadir». Filtro de sagas traducido.
 
+## Novedades de la versión 43
+- **Importar la biblioteca de Steam**: en «Importar lista» pon tu perfil (nombre, ID de 17 cifras o enlace). Pasa por la pantalla de revisión (avisos de repetidos y de lo que ya tienes), con las horas jugadas, filtro «solo jugados / solo sin jugar» y las bandas sonoras, demos y herramientas sin marcar. El perfil y los «Detalles del juego» deben estar en **Público**.
+- **Hay que actualizar el Worker**: pega el nuevo `worker.js` en Cloudflare (ruta nueva `/steam`, sin clave de API; usa la lista pública del perfil).
+- Colecciones por saga o etiqueta: se puede quitar un juego concreto (detalle y selección múltiple); los quitados a mano se ven en la colección para devolverlos.
+
 ## Novedades de la versión 42
 - Colecciones propias con nombre y color: sagas, etiquetas y juegos sueltos; en el panel lateral («Mis colecciones»), con «Editar» dentro de cada una y su selector en el detalle del juego.
 - Selección múltiple: botón «Colecciones» (Coronado, Casual y las tuyas) para varios juegos a la vez.

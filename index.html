@@ -540,7 +540,8 @@ const TB = Object.assign({}, ST, Object.fromEntries(COLS.map(c => [c.id, c]))); 
 const isCust = t => typeof t === 'string' && t.startsWith('c:');
 const custCols = () => D.meta.cols || [];
 const colById = id => custCols().find(c => c.id === id);
-const colHas = (c, g) => c.games.includes(g.id) || (!!g.saga && c.sagas.some(x => tlow(x) === tlow(g.saga))) || g.tags.some(t => c.tags.some(x => tlow(x) === tlow(t)));
+const colRule = (c, g) => (!!g.saga && c.sagas.some(x => tlow(x) === tlow(g.saga))) || g.tags.some(t => c.tags.some(x => tlow(x) === tlow(t)));   // entra por su saga o etiqueta
+const colHas = (c, g) => !(c.ex && c.ex.includes(g.id)) && (c.games.includes(g.id) || colRule(c, g));   // «ex» = quitados a mano aunque cumplan la regla
 const colByTab = t => isCust(t) ? colById(t.slice(2)) : null;
 const tabInfo = t => TB[t] || (colByTab(t) ? {label: colByTab(t).name, short: colByTab(t).name.slice(0, 7), c: colByTab(t).c} : TB.all);
 const isCol = t => COLS.some(c => c.id === t) || isCust(t);
@@ -740,6 +741,7 @@ Object.assign(EN, {"Un juego puede tener varias plataformas (p. ej. Switch y PC)
 Object.assign(EN, {"Nueva barra lateral en PC con el logo, las listas, las colecciones y las herramientas. En móvil, panel lateral deslizante (botón de menú o arrastrando desde el borde izquierdo) con el logo, las colecciones y las herramientas; la barra de abajo pasa a iconos y la activa muestra su nombre.": "New sidebar on desktop with the logo, lists, collections and tools. On mobile, a sliding side panel (menu button or drag from the left edge) with the logo, collections and tools; the bottom bar becomes icons and the active one shows its name.", "Colecciones fijas con su propio color: Todos (turquesa), Casual (marrón claro) y Coronados (oro). Un juego puede estar en varias y no cambia de lista.": "Fixed collections with their own colour: All (teal), Casual (light brown) and Crowned (gold). A game can be in several and keeps its list.", "Coronados: una corona arriba a la derecha de la miniatura marca los juegos que has completado al 100 % (el «platino»). Se pone a mano desde el detalle; al completar un juego, un aviso opcional te pregunta si también está al 100 % (se desactiva en Ajustes).": "Crowned: a crown at the top right of the cover marks games you completed to 100% (the “platinum”). Set it by hand from the detail view; when you complete a game an optional prompt asks if it is also at 100% (turn it off in Settings).", "Casual: marca a mano los juegos de rato suelto; tienen su sección aparte sin salir de su lista de estado.": "Casual: mark games for casual play by hand; they get their own section without leaving their status list.", "Dos modos para seguir la compleción (botón en el detalle): porcentaje, con un máximo por juego si pasa del 100 % (112 %, 300 %), o por capítulos (3 de 12), y el progreso se calcula solo.": "Two ways to track completion (button in the detail view): percentage, with a per-game maximum if it goes past 100% (112%, 300%), or by chapters (3 of 12), and progress is calculated for you.", "Listas": "Lists", "Colecciones": "Collections", "Herramientas": "Tools", "Todos": "All", "Casual": "Casual", "Coronados": "Crowned", "Estadísticas": "Statistics", "Ajustes": "Settings", "Máximo del juego": "Game maximum", "Capítulos": "Chapters", "de": "of", "Coronado (100 %)": "Crowned (100%)", "Coronado": "Crowned", "Algunos juegos pasan del 100 % (112 %, 300 %): pon su máximo y completarlo es llegar a él. Con capítulos, el progreso se calcula solo.": "Some games go past 100% (112%, 300%): set their maximum and completing it means reaching it. With chapters, progress is calculated for you.", "Al completar un juego, preguntar si también está al 100 % (corona)": "When completing a game, ask if it is also at 100% (crown)", "¿Al 100 %? 👑": "At 100%? 👑", "Corona los juegos que has completado al 100 % desde su detalle.": "Crown the games you completed to 100% from their detail view.", "Marca como casual los juegos de rato suelto desde su detalle.": "Mark games for casual play from their detail view."});
 Object.assign(EN, {"Porcentaje": "Percentage", "capítulos": "chapters", "Si el juego pasa del 100 % (112 %, 300 %), pon aquí su máximo: completarlo es llegar a él.": "If the game goes past 100% (112%, 300%), set its maximum here: completing it means reaching it.", "Pon cuántos capítulos tiene el juego y cuántos llevas: el progreso se calcula solo.": "Enter how many chapters the game has and how many you are at: progress is calculated for you."});
 Object.assign(EN, {"Colecciones propias: crea las tuyas con nombre y color, y mete sagas, etiquetas o juegos sueltos. Salen en el panel lateral, en «Mis colecciones», con su contador; edítalas o elimínalas desde la propia colección (botón «Editar»).": "Own collections: create yours with a name and colour, and put sagas, tags or individual games in them. They appear in the side panel under “My collections” with their counter; edit or delete them from the collection itself (“Edit” button).", "Desde el detalle de un juego puedes añadirlo o quitarlo de tus colecciones; si entra por su saga o etiqueta, se te avisa. Y si añades un juego estando dentro de una colección, entra directamente en ella.": "From a game's detail you can add or remove it from your collections; if it is included by its saga or tag you are told. And if you add a game while inside a collection, it goes straight into it.", "Selección múltiple: nuevo botón «Colecciones» para marcar o desmarcar Coronado, Casual y tus colecciones en todos los seleccionados a la vez.": "Multi-select: new “Collections” button to set or clear Crowned, Casual and your collections on all selected games at once.", "Mis colecciones": "My collections", "Nueva colección": "New collection", "Editar colección": "Edit collection", "Crear colección": "Create collection", "Nombre": "Name", "Color": "Color", "Entran los juegos de las sagas y etiquetas que marques, y los que añadas a mano.": "Games from the sagas and tags you pick come in, plus the ones you add by hand.", "Buscar saga o etiqueta…": "Search saga or tag…", "Sagas": "Sagas", "Juegos sueltos": "Individual games", "Ninguno. Añade juegos desde su detalle o desde la selección múltiple.": "None. Add games from their detail view or from multi-select.", "Ponle un nombre a la colección": "Give the collection a name", "Esta colección está vacía: añade sagas o etiquetas con «Editar», o juegos sueltos desde su detalle.": "This collection is empty: add sagas or tags with “Edit”, or individual games from their detail view.", "Colecciones": "Collections", "Editar": "Edit", "Deshacer": "Undo", "Toca una para añadir a todos los seleccionados; si ya los tiene a todos, la toca para quitarlos. Las colecciones por saga o etiqueta se editan en la propia colección.": "Tap one to add it to all selected games; if they all have it already, tapping removes it. Collections built from sagas or tags are edited in the collection itself.", "p. ej. Para el verano": "e.g. For the summer"});
+Object.assign(EN, {'Importar desde Steam':'Import from Steam','Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.':'Type your profile name, your 17-digit ID or paste your profile link. Your profile and “Game details” must be set to Public.','Perfil de Steam':'Steam profile','Traer mi biblioteca':'Fetch my library','Leyendo tu biblioteca…':'Reading your library…','Desde un archivo o texto':'From a file or text','Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.':'Type your profile name, your 17-digit ID or your profile link.','Tu biblioteca de Steam está vacía.':'Your Steam library is empty.','Primero pon la dirección del Worker.':'First set the Worker address.','El Worker todavía no admite Steam: pega el nuevo worker.js en Cloudflare.':'The Worker does not support Steam yet: paste the new worker.js into Cloudflare.','Tu perfil o los «Detalles del juego» no están en Público: cámbialo en Steam → Privacidad.':'Your profile or “Game details” are not Public: change it in Steam → Privacy.','No he encontrado ese perfil de Steam.':'I could not find that Steam profile.','Steam no ha respondido. Prueba otra vez en un rato.':'Steam did not respond. Try again in a while.','Parece una banda sonora, demo o herramienta':'Looks like a soundtrack, demo or tool','Qué importar':'What to import','Toda la biblioteca':'Whole library','Solo los que has jugado':'Only games you have played','Solo los que no has jugado':'Only unplayed games','Quitados a mano':'Removed by hand','Cumplen una saga o etiqueta de arriba, pero los has sacado de esta colección. Toca uno para devolverlo.':'They match a saga or tag above, but you took them out of this collection. Tap one to put it back.'});
 const RULES = [
   [/^Sagas · (\d+)$/, (m, n) => `Series · ${n}`],
   [/^Saga actual: «(.+)»\.$/, (m, t) => `Current series: “${t}”.`],
@@ -787,6 +789,7 @@ const RULES = [
   [/^quedan ~(.+)$/, (m, h) => `~${h} left`],
   [/^Ver los (\d+) juegos? sin duración$/, (m, n) => `Show the ${n} ${n === '1' ? 'game' : 'games'} without a length`],
   [/^Elegido entre (\d+) juegos?\.$/, (m, n) => `Picked from ${n} ${n === '1' ? 'game' : 'games'}.`],
+  [/^(.+ h) en Steam$/, (m, h) => `${h} on Steam`],
   [/^Pulsa \+ para añadir un juego a «(.+)»\.$/, (m, l) => `Tap + to add a game to “${EN[l] || l}”.`],
   [/^(\d+(?:\.5)?) de 5$/, (m, n) => `${n} of 5`],
   [/^(\d+) de (\d+)$/, (m, a, b) => `${a} of ${b}`],
@@ -1063,7 +1066,8 @@ function cleanMeta(m){
     id:c.id.slice(0, 64), name:String(c.name || '').trim().slice(0, 30) || 'Colección', c:/^#[0-9a-f]{6}$/i.test(c.c) ? c.c.toLowerCase() : '#7c6cff',
     sagas:[...new Set((Array.isArray(c.sagas) ? c.sagas : []).map(x => String(x).trim().slice(0, 60)).filter(Boolean))].slice(0, 200),
     tags:[...new Set((Array.isArray(c.tags) ? c.tags : []).map(x => String(x).trim().slice(0, 24)).filter(Boolean))].slice(0, 200),
-    games:[...new Set((Array.isArray(c.games) ? c.games : []).map(x => String(x).slice(0, 64)).filter(Boolean))].slice(0, 5000)}));
+    games:[...new Set((Array.isArray(c.games) ? c.games : []).map(x => String(x).slice(0, 64)).filter(Boolean))].slice(0, 5000),
+    ex:[...new Set((Array.isArray(c.ex) ? c.ex : []).map(x => String(x).slice(0, 64)).filter(Boolean))].slice(0, 5000)}));
   return {goals, tiers, tags, cols, updated: +(m && m.updated) || 0};
 }
 const metaGoal = y => +D.meta.goals[y] || 0;
@@ -1914,10 +1918,14 @@ function openAdd(prefill){
 const NOTE_LABEL = {done:'Opinión final', dropped:'Motivo del abandono', hold:'Motivo de la pausa'};
 /* ---------- Colecciones propias ---------- */
 const COL_COLORS = ['#7c6cff', '#4fb7ff', '#2dd4bf', '#3ecf8e', '#a3e635', '#ffb454', '#ff8f5a', '#ff6b81', '#f472b6', '#c77dff', '#9aa3c7', '#e11d48'];
-function colToggleGame(c, id, on){ const has = c.games.includes(id); if (on && !has) c.games.push(id); else if (!on && has) c.games = c.games.filter(x => x !== id); }
+function colToggleGame(c, id, on){   // añade o quita un juego; si entraba por saga/etiqueta, «quitar» lo deja anotado en c.ex
+  const g = D.games[id], viaRule = !!g && colRule(c, g); c.ex = c.ex || [];
+  if (on){ c.ex = c.ex.filter(x => x !== id); if (!viaRule && !c.games.includes(id)) c.games.push(id); }
+  else { c.games = c.games.filter(x => x !== id); if (viaRule && !c.ex.includes(id)) c.ex.push(id); }
+}
 function openColEditor(id){
   const old = id ? colById(id) : null;
-  const c = old ? JSON.parse(JSON.stringify(old)) : {id: uid(), name: '', c: COL_COLORS[custCols().length % COL_COLORS.length], sagas: [], tags: [], games: []};
+  const c = old ? JSON.parse(JSON.stringify(old)) : {id: uid(), name: '', c: COL_COLORS[custCols().length % COL_COLORS.length], sagas: [], tags: [], games: [], ex: []};
   const sagas = [...new Set(list().map(g => g.saga).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es')), tags = allTags();
   let term = '';
   const n = () => list().filter(g => colHas(c, g)).length;
@@ -1927,6 +1935,8 @@ function openColEditor(id){
     $('#cn').textContent = `${n()} ${n() === 1 ? 'juego' : 'juegos'} en esta colección`;
     $('#csw').innerHTML = COL_COLORS.map(x => `<button type="button" class="csw${x === c.c ? ' on' : ''}" data-c="${x}" style="background:${x}" aria-label="${x}"></button>`).join('');
     $('#cgm').innerHTML = c.games.map(gid => D.games[gid]).filter(g => g && !g.deleted).map(g => `<button type="button" data-g="${esc(g.id)}">${esc(g.title)} ✕</button>`).join('') || '<span class="hint" style="margin:0">Ninguno. Añade juegos desde su detalle o desde la selección múltiple.</span>';
+    const ex = (c.ex || []).map(gid => D.games[gid]).filter(g => g && !g.deleted && colRule(c, g)); $('#cexw').hidden = !ex.length;
+    $('#cex').innerHTML = ex.map(g => `<button type="button" data-x="${esc(g.id)}">${esc(g.title)} ↺</button>`).join('');
   };
   openSheet(`<div class="top"><h2>${old ? 'Editar colección' : 'Nueva colección'}</h2><button id="x">Cerrar</button></div>
     <label style="margin-top:0">Nombre</label><input id="cnm" maxlength="30" placeholder="p. ej. Para el verano" value="${esc(c.name)}" autocomplete="off">
@@ -1936,6 +1946,7 @@ function openColEditor(id){
     <label style="margin-top:0">Sagas</label><div class="tags" id="csg"></div>
     <label>Etiquetas</label><div class="tags" id="ctg"></div>
     <label>Juegos sueltos</label><div class="tags" id="cgm"></div>
+    <div id="cexw"><label>Quitados a mano</label><div class="hint" style="margin-top:0">Cumplen una saga o etiqueta de arriba, pero los has sacado de esta colección. Toca uno para devolverlo.</div><div class="tags" id="cex"></div></div>
     <div class="hint" id="cn" style="margin-top:12px"></div>
     <div class="btnrow"><button id="csave" class="primary">${old ? 'Guardar' : 'Crear colección'}</button>${old ? '<button id="cdel" class="danger">Eliminar</button>' : ''}</div>`);
   paint();
@@ -1945,6 +1956,7 @@ function openColEditor(id){
   $('#csw').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; c.c = b.dataset.c; paint(); };
   const pick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const a = c[b.dataset.k], i = a.findIndex(y => tlow(y) === tlow(b.dataset.v)); if (i >= 0) a.splice(i, 1); else a.push(b.dataset.v); paint(); };
   $('#csg').onclick = pick; $('#ctg').onclick = pick;
+  $('#cex').onclick = e => { const b = e.target.closest('[data-x]'); if (b){ c.ex = (c.ex || []).filter(x => x !== b.dataset.x); paint(); } };
   $('#cgm').onclick = e => { const g = e.target.closest('[data-g]'); if (g){ c.games = c.games.filter(x => x !== g.dataset.g); paint(); } };
   $('#csave').onclick = () => {
     c.name = c.name.trim().slice(0, 30); if (!c.name){ $('#cnm').focus(); toast('Ponle un nombre a la colección'); return; }
@@ -2170,11 +2182,11 @@ $('#seltag').addEventListener('click', () => { if (UI.sel.size) openSelTags(); }
 $('#selcol').addEventListener('click', () => { if (UI.sel.size) openSelCols(); });
 function openSelCols(){
   const ids = [...UI.sel].filter(id => D.games[id]), gs = () => ids.map(id => D.games[id]);
-  const items = () => [{k: 'crown', label: 'Coronados', c: '#f0cf3a', has: g => !!g.crown}, {k: 'casual', label: 'Casual', c: '#c49a6c', has: g => !!g.casual}].concat(custCols().map(c => ({k: 'c:' + c.id, label: c.name, c: c.c, has: g => c.games.includes(g.id), rule: g => !c.games.includes(g.id) && colHas(c, g)})));
+  const items = () => [{k: 'crown', label: 'Coronados', c: '#f0cf3a', has: g => !!g.crown}, {k: 'casual', label: 'Casual', c: '#c49a6c', has: g => !!g.casual}].concat(custCols().map(c => ({k: 'c:' + c.id, label: c.name, c: c.c, has: g => colHas(c, g)})));
   const paint = () => { $('#scl').innerHTML = items().map(it => { const n = gs().filter(it.has).length, all = n === ids.length, some = n > 0 && !all;
     return `<button type="button" data-k="${esc(it.k)}" class="${all ? 'on' : some ? 'half' : ''}" style="--c:${it.c}">${esc(it.label)} <small>${n}/${ids.length}</small></button>`; }).join(''); };
   openSheet(`<div class="top"><h2>Colecciones</h2><button id="x">Listo</button></div>
-    <div class="hint">Toca una para añadir a todos los seleccionados; si ya los tiene a todos, la toca para quitarlos. Las colecciones por saga o etiqueta se editan en la propia colección.</div>
+    <div class="hint">Toca una para añadir a todos los seleccionados; si ya los tiene a todos, la toca para quitarlos.</div>
     <div class="tags" id="scl"></div>`);
   paint(); $('#x').onclick = closeSheet;
   $('#scl').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const it = items().find(x => x.k === b.dataset.k); if (!it) return;
@@ -2263,7 +2275,7 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
       $('#dch').onchange = chap; $('#dct').onchange = chap;
     }
     if ($('#dcols')) $('#dcols').onclick = e => { const b = e.target.closest('[data-cid]'); if (!b) return; const c = colById(b.dataset.cid); if (!c) return;
-      if (c.games.includes(g.id)) colToggleGame(c, g.id, false); else if (colHas(c, g)){ toast(`Ya entra por su saga o etiqueta: edita «${c.name}» para cambiarlo`); return; } else colToggleGame(c, g.id, true);
+      colToggleGame(c, g.id, !colHas(c, g));
       metaTouch(); draw(); };
     $('#dfl').onclick = e => { const b = e.target.closest('[data-flag]'); if (!b) return; g[b.dataset.flag] = !g[b.dataset.flag]; touch(g); draw(); };
     $('#dstars').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; const r = b.getBoundingClientRect(), v = +b.dataset.r - (e.clientX - r.left < r.width * 0.45 ? 0.5 : 0); g.rating = g.rating === v ? 0 : v; touch(g); draw(); };
@@ -3200,7 +3212,13 @@ function bindTpl(root){
 function openImport(from){
   openSheet(`<div class="top"><h2>Importar lista</h2><button id="x">Atrás</button></div>
     <div class="hint">Un juego por línea (txt), una tabla (CSV) o una lista (JSON). Antes de añadir nada verás una pantalla para revisarlo.</div>
-    <div class="btnrow" style="margin-top:12px"><button id="ifile" class="pri">Elegir archivo</button></div>
+    <label>Importar desde Steam</label>
+    <div class="hint">Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.</div>
+    <input id="stu" value="${esc(S.steamId || '')}" placeholder="Perfil de Steam" autocomplete="off" spellcheck="false">
+    <div class="btnrow"><button id="stgo">Traer mi biblioteca</button></div>
+    <div id="stmsg"></div>
+    <label>Desde un archivo o texto</label>
+    <div class="btnrow"><button id="ifile" class="pri">Elegir archivo</button></div>
     <input id="ifin" type="file" accept=".txt,.csv,.tsv,.json,.md,text/*,application/json" hidden>
     <label>O pega aquí tu lista</label>
     <textarea id="itxt" rows="8" placeholder="Hades — Nintendo Switch — ★★★★½&#10;Celeste&#10;Hollow Knight (PC)" spellcheck="false"></textarea>
@@ -3219,24 +3237,62 @@ function openImport(from){
     if (!p.rows.length){ toast('No he encontrado juegos en ese texto'); return; }
     impReview(p, from);
   };
+  $('#stgo').onclick = () => steamImport(from);
+  $('#stu').onkeydown = e => { if (e.key === 'Enter') steamImport(from); };
   $('#ifile').onclick = () => $('#ifin').click();
   $('#ifin').onchange = async e => { const f = e.target.files[0]; if (!f) return; let t; try { t = await impRead(f); } catch(_){ toast('No he podido leer ese archivo'); return; } run(t, f.name); };
   $('#irev').onclick = () => run($('#itxt').value, '');
+}
+
+/* --- biblioteca de Steam (a través del Worker; el perfil debe ser público) --- */
+const STEAM_ODD = /\b(soundtrack|original score|ost|dedicated server|demo|playtest|sdk|redistributables?|benchmark|beta)\b|^(steamworks|source filmmaker|wallpaper engine|steam linux runtime|proton )/i;
+async function steamFetch(u){
+  const base = syncBase(); if (!base) throw new Error('Primero pon la dirección del Worker.');
+  let r; try { r = await fetch(base + '/steam?u=' + encodeURIComponent(u)); } catch(_){ throw new Error('No se pudo conectar con el Worker de sincronización.'); }
+  const j = await r.json().catch(() => null);
+  if (!j) throw new Error('El Worker todavía no admite Steam: pega el nuevo worker.js en Cloudflare.');
+  if (!j.ok) throw new Error(j.error === 'private' ? 'Tu perfil o los «Detalles del juego» no están en Público: cámbialo en Steam → Privacidad.' : j.error === 'notfound' ? 'No he encontrado ese perfil de Steam.' : j.error === 'bad' ? 'Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.' : 'Steam no ha respondido. Prueba otra vez en un rato.');
+  return j;
+}
+function steamRows(games){
+  const rows = [];
+  for (const g of games){
+    const r = impRow({title:g.name, platform:'PC'}); if (!r) continue;
+    r.sh = g.h || 0; r.odd = STEAM_ODD.test(g.name); rows.push(r);
+  }
+  const p = impPrepare(rows); for (const r of p.rows) if (r.odd) r.sel = false;
+  return p;
+}
+async function steamImport(from){
+  const u = $('#stu').value.trim(), msg = t => { const el = $('#stmsg'); if (el && el.isConnected) el.innerHTML = t ? `<div class="status-line ko">${esc(t)}</div>` : ''; };
+  if (!u){ msg('Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.'); return; }
+  const b = $('#stgo'); b.disabled = true; b.textContent = 'Leyendo tu biblioteca…'; msg('');
+  try {
+    const j = await steamFetch(u);
+    S.steamId = u; saveS();
+    const p = steamRows(j.games);
+    if (!p.rows.length){ msg('Tu biblioteca de Steam está vacía.'); return; }
+    const cut = p.rows.length > IMP_MAX; if (cut) p.rows = p.rows.slice(0, IMP_MAX);
+    impReview({rows:p.rows, have:p.have, kind:'Steam', cut}, from);
+  } catch(e){ msg(e.message); }
+  finally { if (b.isConnected){ b.disabled = false; b.textContent = 'Traer mi biblioteca'; } }
 }
 
 /* --- pantalla de revisión (staging) --- */
 let IM = null, impStop = false;
 const impEffSt = r => IM.st || r.status || (r.progress >= 100 ? 'done' : IM.defSt);
 const impEffPl = r => r.noPl ? '' : (r.platform || IM.defPl);
-const impWarn = r => !!(r.dup || r.rep || !r.platOk || r.stBad);
+const impWarn = r => !!(r.dup || r.rep || !r.platOk || r.stBad || r.odd);
 function impRowHTML(r, i){
   const st = impEffSt(r), pl = impEffPl(r), bits = [ST[st].label, pl || 'Sin plataforma'];
   if (r.rating) bits.push('★'.repeat(Math.floor(r.rating)) + (r.rating % 1 ? '½' : ''));
   if (st !== 'done' && r.progress > 0 && r.progress < 100) bits.push(r.progress + ' %');
   if (r.est) bits.push(fmtH(r.est));
+  if (r.sh) bits.push(fmtH(r.sh) + ' en Steam');
   const fl = [];
   if (r.dup) fl.push(`Ya lo tienes en ${ST[r.dup.status].label}${r.dup.platform ? ' (' + r.dup.platform + ')' : ''}`);
   if (r.rep) fl.push('Repetido en la lista');
+  if (r.odd) fl.push('Parece una banda sonora, demo o herramienta');
   if (!r.platOk) fl.push(`Plataforma «${r.platform}» sin reconocer`);
   if (r.stBad) fl.push(`Estado «${r.stBad}» sin reconocer`);
   let box = '';
@@ -3271,6 +3327,7 @@ function impReview(p, from){
   IM = {rows:p.rows, have:p.have, kind:p.kind, st:'', defSt:'backlog', defPl:'', cv:!!S.sgdbKey, hr:S.hAuto !== false, only:false};
   openSheet(`<div class="top"><h2>Revisar importación</h2><button id="x">Atrás</button></div>
     <div id="isum"></div>${p.cut ? `<div class="hint">Solo se leen las primeras ${IMP_MAX} filas.</div>` : ''}
+    ${p.kind === 'Steam' ? `<label>Qué importar</label><select id="ifil"><option value="">Toda la biblioteca</option><option value="played">Solo los que has jugado</option><option value="unplayed">Solo los que no has jugado</option></select>` : ''}
     <label>Estado de todos los juegos</label>
     <select id="ist"><option value="">Según el archivo</option>${STATUSES.map(s => `<option value="${s.id}">${s.label}</option>`).join('')}</select>
     <div id="idefw"><label>Si el archivo no lo dice</label><select id="idefst">${STATUSES.map(s => `<option value="${s.id}"${s.id === 'backlog' ? ' selected' : ''}>${s.label}</option>`).join('')}</select></div>
@@ -3282,6 +3339,7 @@ function impReview(p, from){
     <div id="iml" style="margin-top:12px"></div>
     <div class="imbar"><button id="igo" class="pri"></button></div>`);
   $('#x').onclick = () => openImport(from);
+  if ($('#ifil')) $('#ifil').onchange = e => { const m = e.target.value; IM.rows.forEach(r => { r.sel = !r.dup && !r.rep && !r.odd && (!m || (m === 'played') === (r.sh > 0)); }); impDraw(); };
   $('#ist').onchange = e => { IM.st = e.target.value; $('#idefw').hidden = !!IM.st; impDraw(); };
   $('#idefst').onchange = e => { IM.defSt = e.target.value; impDraw(); };
   $('#idefpl').onchange = e => { IM.defPl = e.target.value; impDraw(); };
@@ -3362,9 +3420,14 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 42;
+const APP_VER = 43;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:43, items:[
+    'Importa tu biblioteca de Steam: en «Importar lista» escribe tu perfil (nombre, ID o enlace) y revisa los juegos antes de añadirlos, con sus horas jugadas. Puedes importar solo los jugados o solo los que no has jugado; las bandas sonoras y demos salen sin marcar. Tu perfil y los «Detalles del juego» deben estar en Público.',
+    'Hace falta pegar el nuevo worker.js en Cloudflare para que Steam funcione.',
+    'Colecciones por saga o etiqueta: ahora puedes quitar un juego concreto desde su detalle o desde la selección múltiple. Los quitados a mano aparecen en la colección para devolverlos.'
+  ]},
   {v:42, items:[
     'Colecciones propias: crea las tuyas con nombre y color, y mete sagas, etiquetas o juegos sueltos. Salen en el panel lateral, en «Mis colecciones», con su contador; edítalas o elimínalas desde la propia colección (botón «Editar»).',
     'Desde el detalle de un juego puedes añadirlo o quitarlo de tus colecciones; si entra por su saga o etiqueta, se te avisa. Y si añades un juego estando dentro de una colección, entra directamente en ella.',
