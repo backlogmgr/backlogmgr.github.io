@@ -2,6 +2,9 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 49
+- **Lista de deseados de Steam**: en Ajustes → Steam, «Traer mi lista de deseados» trae tu wishlist (debe estar en Público) a «Deseados», con la misma pantalla de revisión que la biblioteca. **Hay que pegar el nuevo `worker.js` en Cloudflare.**
+
 ## Versión 48
 - **Recomendar por enlace**: en la selección múltiple, «Recomendar por enlace» crea un texto con un **enlace corto** y una imagen de la app para compartir (con tu mensaje al principio). Quien lo abre revisa la lista, marca lo que quiere y lo añade donde prefiera (por ejemplo a Deseados). **Hay que volver a pegar `worker.js` en Cloudflare** para que el enlace sea corto; sin eso se usa el largo.
 - **Nueva barra de selección**: en el móvil, contador y «Todos» arriba y un botón «Acciones» que abre una hoja; en el PC, un panel lateral a la derecha con las acciones agrupadas.

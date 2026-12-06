@@ -30,6 +30,7 @@ export default {
     if (url.pathname === '/hltb') return hltb(url, cors);
     if (url.pathname === '/img') return img(url, cors);
     if (url.pathname === '/steam') return steam(req, url, cors);
+    if (url.pathname === '/steamnames') return steamNames(url, cors);
     return proxy(req, url, cors);
   }
 };
@@ -194,6 +195,12 @@ async function steam(req, url, cors) {
         if (!v || !v.response || v.response.success !== 1) return json({ok: false, error: v ? 'notfound' : 'upstream', steps}, cors);
         id = v.response.steamid;
       }
+      if (url.searchParams.get('list') === 'wish') {   // lista de deseados (pública): {ok, id, items:[{id, p, t}]}  p = prioridad, t = fecha en que se añadió (s)
+        const w = await api('IWishlistService/GetWishlist/v1/', {steamid: id});
+        if (!w || !w.response) return json({ok: false, error: 'upstream', steps}, cors);
+        const items = Array.isArray(w.response.items) ? w.response.items : [];
+        return json({ok: true, id, items: items.filter(x => x && x.appid).map(x => ({id: x.appid, p: +x.priority || 0, t: +x.date_added || 0}))}, cors);
+      }
       const o = await api('IPlayerService/GetOwnedGames/v1/', {steamid: id, include_appinfo: '1', include_played_free_games: '1'});
       const list = o && o.response && o.response.games;
       if (!Array.isArray(list)) return json({ok: false, error: o ? 'private' : 'upstream', steps}, cors);
@@ -223,6 +230,19 @@ async function steam(req, url, cors) {
     return json({ok: true, id, games}, cors);
   }
   return json({ok: false, error: sawNone ? 'notfound' : sawPrivate ? 'private' : 'upstream', steps}, cors);
+}
+
+// /steamnames?ids=1,2,3 (hasta 40)  → {ok, apps:[{id, name, type}]}  Nombres y tipo de cada appid, de la tienda pública de Steam. Los que ya no existen no salen.
+async function steamNames(url, cors) {
+  const ids = [...new Set(String(url.searchParams.get('ids') || '').split(',').filter(x => /^\d{1,10}$/.test(x)))].slice(0, 40);
+  const apps = await Promise.all(ids.map(async id => {
+    try {
+      const r = await fetch('https://store.steampowered.com/api/appdetails?appids=' + id + '&filters=basic&l=english', {headers: {'User-Agent': 'Mozilla/5.0 (compatible; mi-backlog-proxy)'}});
+      const j = await r.json(), d = j && j[id];
+      return d && d.success && d.data && d.data.name ? {id: +id, name: String(d.data.name), type: String(d.data.type || '')} : null;
+    } catch (e) { return null; }
+  }));
+  return json({ok: true, apps: apps.filter(Boolean)}, cors);
 }
 
 // ---------- proxy de SteamGridDB ----------
