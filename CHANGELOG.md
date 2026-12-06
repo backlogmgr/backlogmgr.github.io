@@ -2,6 +2,14 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 50
+- Las copias de seguridad ahora guardan todo (juegos con todos sus datos, etiquetas, sagas, colecciones, tier lists y ajustes) y «Restaurar la copia completa» deja la app tal cual estaba; «Volver a esta versión» de la nube también devuelve etiquetas y colecciones.
+- Etiquetas en el detalle del juego: se añaden al tocarlas, el teclado ya no se cierra, la búsqueda entiende abreviaturas («puz, acti, horr»), «Ver todas» va por orden alfabético y una saga se quita volviendo a pulsarla.
+- El teclado ya no se cierra al pasar de un campo a otro en la ficha del juego, y la X de la búsqueda no lo vuelve a abrir.
+- Orden por progreso en Todos: completados, jugando, en espera, abandonados, deseados y backlog, y dentro de cada uno por progreso. Nuevo botón «Quitar filtros».
+- Progreso por capítulos: al completar se llenan todos los capítulos y la miniatura muestra «14/33 caps». Tocar sin querer la barra al 100 % ahora pide confirmación, y el aviso de «¿Al 100 %?» ya no se corta en el móvil.
+- **Compras de la wishlist**: si compras en Steam un juego que tenías en Deseados, la app lo detecta (al vincular con Steam, o al abrirla, una vez al día) y te propone pasarlo a Backlog. Se activa o desactiva en Ajustes → Steam, donde también hay «Comprobar ahora».
+
 ## Versión 49
 - **Lista de deseados de Steam**: en Ajustes → Steam, «Traer mi lista de deseados» trae tu wishlist (debe estar en Público) a «Deseados», con la misma pantalla de revisión que la biblioteca. **Hay que pegar el nuevo `worker.js` en Cloudflare.**
 

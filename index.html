@@ -226,7 +226,7 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 .covers img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;cursor:pointer;background:var(--panel2);border:2px solid transparent;transition:transform .12s,border-color .12s}
 .covers img:hover{border-color:var(--accent);transform:scale(1.03)}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#14162a;border:1px solid #ffffff22;color:#fff;padding:11px 18px;border-radius:14px;z-index:30;max-width:90%;font-size:14px;font-weight:500;text-align:center;box-shadow:0 10px 30px #000a;animation:up .2s ease}
-.toast{display:flex;align-items:center;gap:12px}
+.toast{display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}.toast>span{min-width:0;overflow-wrap:anywhere}
 .toast button{flex:none;padding:5px 11px;font-size:13px;font-weight:700;background:#ffffff1f;border:0;color:#fff}
 .acc{border:1px solid var(--line);border-radius:14px;margin:12px 0 0;background:color-mix(in srgb,var(--panel2) 55%,transparent)}
 .acc>summary{display:flex;align-items:center;gap:8px;padding:14px;font-weight:700;cursor:pointer;list-style:none}
@@ -526,7 +526,7 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
     <div class="trow" id="tbx"><select id="fYear" aria-label="Año de fin" hidden></select><button id="fSaga" class="fsel" type="button" aria-label="Saga" hidden></button><button id="fTag" class="fsel" type="button" aria-label="Etiquetas" hidden></button><select id="fDur" aria-label="Duración">
       <option value="">Cualquier duración</option><option value="u5">Menos de 5 h</option><option value="u15">5–15 h</option><option value="u40">15–40 h</option><option value="o40">Más de 40 h</option><option value="none">Sin duración</option>
     </select><select id="fHty" aria-label="Tipo de horas" hidden><option value="">Horas: tu preferencia</option><option value="main">Solo Historia</option><option value="plus">Solo Extras</option><option value="full">Solo Completista</option></select><select id="qSc" aria-label="Buscar en" hidden></select></div>
-  </div><div class="sec" id="sec"><h2 id="title"></h2><span id="count"></span><button class="tbtn" id="colEdit" hidden>Editar</button><button class="tbtn" id="btnSel" hidden>Seleccionar</button></div><div class="grid" id="grid"></div><div id="empty"></div><div id="more"></div></main>
+  </div><div class="sec" id="sec"><h2 id="title"></h2><span id="count"></span><button class="tbtn" id="colEdit" hidden>Editar</button><button class="tbtn" id="fClr" hidden>Quitar filtros</button><button class="tbtn" id="btnSel" hidden>Seleccionar</button></div><div class="grid" id="grid"></div><div id="empty"></div><div id="more"></div></main>
   <nav id="nav"></nav>
   <div id="drawer" aria-hidden="true"><div class="dwb"></div><aside class="dwp" id="dwp" role="dialog" aria-label="Menú"></aside></div>
   <button class="fab" id="fab" aria-label="Añadir juego" title="Añadir juego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Añadir juego</span></button>
@@ -575,6 +575,7 @@ const colByTab = t => isCust(t) ? colById(t.slice(2)) : null;
 const tabInfo = t => TB[t] || (colByTab(t) ? {label: colByTab(t).name, short: colByTab(t).name.slice(0, 7), c: colByTab(t).c} : TB.all);
 const isCol = t => COLS.some(c => c.id === t) || isCust(t);
 const inTab = (g, t) => t === 'all' ? true : t === 'casual' ? !!g.casual : t === 'crown' ? !!g.crown : isCust(t) ? (colByTab(t) ? colHas(colByTab(t), g) : false) : g.status === t;
+const progTxt = (g, sp = '') => g.pmode === 'chap' && g.cht ? `${g.chd}/${g.cht} caps` : rawPct(g) + sp + '%';   // por capítulos: «14/33 caps» (la barra sigue siendo el porcentaje)
 const rawPct = g => Math.round(g.progress * (g.pmax || 100) / 100);   // lo que ves: 56 de 112 %
 const CROWN_IC = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><rect x="5" y="20" width="14" height="1.8" rx=".9"/></svg>';
 IC.all = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>';
@@ -771,6 +772,8 @@ Object.assign(EN, {"Nueva barra lateral en PC con el logo, las listas, las colec
 Object.assign(EN, {"Porcentaje": "Percentage", "capítulos": "chapters", "Si el juego pasa del 100 % (112 %, 300 %), pon aquí su máximo: completarlo es llegar a él.": "If the game goes past 100% (112%, 300%), set its maximum here: completing it means reaching it.", "Pon cuántos capítulos tiene el juego y cuántos llevas: el progreso se calcula solo.": "Enter how many chapters the game has and how many you are at: progress is calculated for you."});
 Object.assign(EN, {"Colecciones propias: crea las tuyas con nombre y color, y mete sagas, etiquetas o juegos sueltos. Salen en el panel lateral, en «Mis colecciones», con su contador; edítalas o elimínalas desde la propia colección (botón «Editar»).": "Own collections: create yours with a name and colour, and put sagas, tags or individual games in them. They appear in the side panel under “My collections” with their counter; edit or delete them from the collection itself (“Edit” button).", "Desde el detalle de un juego puedes añadirlo o quitarlo de tus colecciones; si entra por su saga o etiqueta, se te avisa. Y si añades un juego estando dentro de una colección, entra directamente en ella.": "From a game's detail you can add or remove it from your collections; if it is included by its saga or tag you are told. And if you add a game while inside a collection, it goes straight into it.", "Selección múltiple: nuevo botón «Colecciones» para marcar o desmarcar Coronado, Casual y tus colecciones en todos los seleccionados a la vez.": "Multi-select: new “Collections” button to set or clear Crowned, Casual and your collections on all selected games at once.", "Mis colecciones": "My collections", "Nueva colección": "New collection", "Editar colección": "Edit collection", "Crear colección": "Create collection", "Nombre": "Name", "Color": "Color", "Entran los juegos de las sagas y etiquetas que marques, y los que añadas a mano.": "Games from the sagas and tags you pick come in, plus the ones you add by hand.", "Buscar saga o etiqueta…": "Search saga or tag…", "Sagas": "Sagas", "Juegos sueltos": "Individual games", "Ninguno. Añade juegos desde su detalle o desde la selección múltiple.": "None. Add games from their detail view or from multi-select.", "Ponle un nombre a la colección": "Give the collection a name", "Esta colección está vacía: añade sagas o etiquetas con «Editar», o juegos sueltos desde su detalle.": "This collection is empty: add sagas or tags with “Edit”, or individual games from their detail view.", "Colecciones": "Collections", "Editar": "Edit", "Deshacer": "Undo", "Toca una para añadir a todos los seleccionados; si ya los tiene a todos, la toca para quitarlos. Las colecciones por saga o etiqueta se editan en la propia colección.": "Tap one to add it to all selected games; if they all have it already, tapping removes it. Collections built from sagas or tags are edited in the collection itself.", "p. ej. Para el verano": "e.g. For the summer"});
 Object.assign(EN, {'Nuevo en Ajustes → Steam: «Traer mi lista de deseados». Trae tu wishlist de Steam (tiene que estar en Público) a «Deseados», con la misma pantalla de revisión que la biblioteca. Hace falta pegar el nuevo worker.js en Cloudflare.':'New in Settings → Steam: “Fetch my wishlist”. It brings your Steam wishlist (it must be Public) into “Wishlist”, with the same review screen as the library. You need to paste the new worker.js into Cloudflare.','Traer mi lista de deseados':'Fetch my wishlist','Añade a «Deseados» los juegos de tu wishlist de Steam que aún no tienes. Tu lista de deseados tiene que estar en Público. Antes de añadir nada verás la pantalla de revisión.':'Adds the games from your Steam wishlist that you do not own yet to “Wishlist”. Your wishlist must be Public. You will see a review screen before anything is added.','Wishlist de Steam':'Steam wishlist'});
+Object.assign(EN, {'Las copias de seguridad ahora guardan todo (juegos con todos sus datos, etiquetas, sagas, colecciones, tier lists y ajustes) y «Restaurar la copia completa» deja la app tal cual estaba; «Volver a esta versión» de la nube también devuelve etiquetas y colecciones.':'Backups now save everything (games with all their data, tags, sagas, collections, tier lists and settings) and “Restore the full backup” leaves the app exactly as it was; “Go back to this version” from the cloud also brings back tags and collections.','Etiquetas en el detalle del juego: se añaden al tocarlas, el teclado ya no se cierra, la búsqueda entiende abreviaturas («puz, acti, horr»), «Ver todas» va por orden alfabético y una saga se quita volviendo a pulsarla.':'Tags in the game detail: tap to add, the keyboard no longer closes, search understands abbreviations (“puz, acti, horr”), “Show all” is alphabetical and a saga is removed by tapping it again.','El teclado ya no se cierra al pasar de un campo a otro en la ficha del juego, y la X de la búsqueda no lo vuelve a abrir.':'The keyboard no longer closes when moving between fields in the game sheet, and the search X does not reopen it.','Orden por progreso en Todos: completados, jugando, en espera, abandonados, deseados y backlog, y dentro de cada uno por progreso. Nuevo botón «Quitar filtros».':'Sort by progress in All: completed, playing, on hold, dropped, wishlist and backlog, and by progress within each one. New “Clear filters” button.','Progreso por capítulos: al completar se llenan todos los capítulos y la miniatura muestra «14/33 caps». Tocar sin querer la barra al 100 % ahora pide confirmación, y el aviso de «¿Al 100 %?» ya no se corta en el móvil.':'Progress by chapters: completing fills all the chapters and the card shows “14/33 caps”. Accidentally tapping the bar at 100% now asks for confirmation, and the “At 100%?” notice is no longer cut off on mobile.','Quitar filtros':'Clear filters','Restaurar la copia completa':'Restore the full backup','Solo combinar':'Merge only','Importar copia':'Import backup','Cancelar':'Cancel','Deja la app exactamente como estaba en la copia: juegos con todos sus datos, etiquetas, sagas, colecciones, tier lists y ajustes. Los juegos que tengas ahora y no estén en la copia van a la papelera, de donde se pueden recuperar.':'Leaves the app exactly as it was in the backup: games with all their data, tags, sagas, collections, tier lists and settings. Games you have now that are not in the backup go to the trash, where you can recover them.','Añade los juegos que faltan y se queda con la versión más reciente de cada uno. No toca las etiquetas, colecciones ni ajustes que ya tienes.':'Adds the missing games and keeps the most recent version of each one. It does not touch the tags, collections or settings you already have.','Ese archivo no parece una copia válida':'That file does not look like a valid backup'});
+Object.assign(EN, {'Compras de la wishlist: si compras en Steam un juego que tenías en Deseados, la app lo detecta (al vincular con Steam, o al abrirla, una vez al día) y te propone pasarlo a Backlog. Se activa o desactiva en Ajustes → Steam, donde también hay «Comprobar ahora».':'Wishlist purchases: if you buy a game on Steam that was on your Wishlist, the app detects it (when linking with Steam, or when you open it, once a day) and offers to move it to Backlog. You can turn it on or off in Settings → Steam, where there is also “Check now”.','Comprado: pasa de Deseados a Backlog':'Bought: moves from Wishlist to Backlog','Avisarme de juegos de Deseados que ya he comprado':'Notify me about wishlist games I have already bought','Al abrir la app, como mucho una vez al día, mira tu biblioteca de Steam y te avisa si algún juego de Deseados ya es tuyo, para pasarlo a Backlog.':'When you open the app, at most once a day, it checks your Steam library and tells you if a game on your wishlist is already yours, so you can move it to Backlog.','Comprobar ahora':'Check now','Comprobando…':'Checking…'});
 Object.assign(EN, {'Importar desde Steam':'Import from Steam','Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.':'Type your profile name, your 17-digit ID or paste your profile link. Your profile and “Game details” must be set to Public.','Perfil de Steam':'Steam profile','Traer mi biblioteca':'Fetch my library','Leyendo tu biblioteca…':'Reading your library…','Desde un archivo o texto':'From a file or text','Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.':'Type your profile name, your 17-digit ID or your profile link.','Tu biblioteca de Steam está vacía.':'Your Steam library is empty.','Primero pon la dirección del Worker.':'First set the Worker address.','El Worker todavía no admite Steam: pega el nuevo worker.js en Cloudflare.':'The Worker does not support Steam yet: paste the new worker.js into Cloudflare.','Tu perfil o los «Detalles del juego» no están en Público: cámbialo en Steam → Privacidad.':'Your profile or “Game details” are not Public: change it in Steam → Privacy.','No he encontrado ese perfil de Steam.':'I could not find that Steam profile.','Steam no ha respondido. Prueba otra vez en un rato.':'Steam did not respond. Try again in a while.','Parece una banda sonora, demo o herramienta':'Looks like a soundtrack, demo or tool','Qué importar':'What to import','Toda la biblioteca':'Whole library','Solo los que has jugado':'Only games you have played','Solo los que no has jugado':'Only unplayed games','Quitados a mano':'Removed by hand','Cumplen una saga o etiqueta de arriba, pero los has sacado de esta colección. Toca uno para devolverlo.':'They match a saga or tag above, but you took them out of this collection. Tap one to put it back.'});
 Object.assign(EN, {'Este juego todavía no está añadido. ¿Descartar los cambios?':'This game has not been added yet. Discard the changes?','Añadir este juego ahora':'Add this game now','Retomarla':'Resume it','Descartarla':'Discard it'});
 Object.assign(EN, {'Importa tu biblioteca de Steam: en «Importar lista» escribe tu perfil (nombre, ID o enlace) y revisa los juegos antes de añadirlos, con sus horas jugadas. Puedes importar solo los jugados o solo los que no has jugado; las bandas sonoras y demos salen sin marcar. Tu perfil y los «Detalles del juego» deben estar en Público.':'Import your Steam library: in “Import list” type your profile (name, ID or link) and review the games before adding them, with their hours played. You can import only the ones you have played or only the unplayed ones; soundtracks and demos come unticked. Your profile and “Game details” must be Public.','Hace falta pegar el nuevo worker.js en Cloudflare para que Steam funcione.':'You need to paste the new worker.js into Cloudflare for Steam to work.','Colecciones por saga o etiqueta: ahora puedes quitar un juego concreto desde su detalle o desde la selección múltiple. Los quitados a mano aparecen en la colección para devolverlos.':'Collections by series or tag: you can now remove a single game from its detail or from multi-select. The ones removed by hand show up in the collection so you can put them back.','Steam: si la lectura normal no funciona, puedes usar una clave gratuita de la API de Steam (opción desplegable en «Importar lista»), y los errores ahora dicen qué ha pasado.':'Steam: if the normal read does not work, you can use a free Steam API key (collapsible option in “Import list”), and errors now say what happened.','La barra de abajo vuelve a mostrar cuántos juegos hay en cada lista.':'The bottom bar shows how many games are in each list again.','Al editar un juego antes de añadirlo, los botones «Añadir» quedan siempre visibles abajo, y «Cancelar» te pregunta antes de descartar lo que hayas cambiado.':'When you edit a game before adding it, the “Add” buttons stay visible at the bottom, and “Cancel” asks before discarding your changes.','En la revisión de una importación puedes añadir un juego concreto al momento («Añadir este juego ahora»), y si cierras la pantalla por error puedes retomar la importación donde estabas.':'In the import review you can add a single game right away (“Add this game now”), and if you close the screen by mistake you can resume the import where you left off.','Arreglado: una etiqueta o saga que ya no existe se quedaba seleccionada en el filtro y no se podía quitar.':'Fixed: a tag or series that no longer exists stayed selected in the filter and could not be removed.','Arreglado: el formulario ya no salta mientras escribes la saga.':'Fixed: the form no longer jumps while you type the series.','Arreglado: las novedades de la versión 43 salían en español con la app en inglés.':'Fixed: the version 43 news showed in Spanish with the app in English.','Si no carga: usar una clave de la API de Steam':'If it does not load: use a Steam API key','Es gratuita: entra en steamcommunity.com/dev/apikey con tu cuenta, pon cualquier nombre de dominio y copia la clave (32 caracteres). Solo se usa para leer tu biblioteca y se guarda en este dispositivo.':'It is free: go to steamcommunity.com/dev/apikey with your account, enter any domain name and copy the key (32 characters). It is only used to read your library and is stored on this device.','Clave de la API de Steam (opcional)':'Steam API key (optional)','Steam no ha aceptado esa clave de la API. Revísala o déjala en blanco.':'Steam did not accept that API key. Check it or leave it blank.','Steam no ha respondido. Prueba otra vez en un rato o usa una clave de la API (opción de abajo).':'Steam did not respond. Try again in a while or use an API key (option below).'});
@@ -827,6 +830,8 @@ Object.assign(EN, {
 });
 Object.assign(EN, {'Nuevo campo «Horas jugadas» en cada juego: lo escribes tú o lo trae Steam. Sale en la tarjeta junto a la duración de HowLongToBeat (▶), se puede ordenar por él y se sincroniza con el resto de datos.':'New “Hours played” field on every game: you type it in or Steam fills it in. It shows on the card next to the HowLongToBeat length (▶), you can sort by it, and it syncs with the rest of your data.','Steam tiene ahora su propio botón en Ajustes → Datos y copias («Steam: biblioteca y horas»). Al importar la biblioteca se guardan las horas jugadas, y «Actualizar horas jugadas de mis juegos» las pone al día en los juegos de PC que ya tienes (los vincula por nombre y no baja las horas que hayas escrito a mano).':'Steam now has its own button in Settings → Data and backups (“Steam: library and hours”). Importing the library saves the hours played, and “Update hours played on my games” refreshes them on the PC games you already have (it links them by name and never lowers hours you typed in).','En las importaciones de CSV y JSON se entiende una columna de horas jugadas (jugadas, played…).':'CSV and JSON imports understand an hours-played column (jugadas, played…).','Steam: biblioteca y horas':'Steam: library and hours','Steam':'Steam','Trae tu biblioteca de Steam o actualiza las horas jugadas de los juegos que ya tienes. Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.':'Fetch your Steam library or update the hours played on the games you already have. Type your profile name, your 17-digit ID or paste your profile link. Your profile and “Game details” must be Public.','Añade los juegos que aún no tienes, con sus horas jugadas. Antes de añadir nada verás una pantalla para revisarlo.':'Adds the games you do not have yet, with their hours played. Before adding anything you will get a screen to review it.','Actualizar horas jugadas de mis juegos':'Update hours played on my games','Pone las horas de Steam en los juegos de PC que ya tienes y los vincula. Si ya tenías horas escritas a mano, no se bajan.':'Puts the Steam hours on the PC games you already have and links them. Hours you typed in by hand are never lowered.','Horas jugadas':'Hours played','Vinculado con Steam: se actualiza desde «Ajustes → Steam».':'Linked to Steam: it updates from “Settings → Steam”.','A mano, o desde Steam.':'By hand, or from Steam.'});
 const RULES = [
+  [/^(\d+) pasados? a Backlog$/, (m, n) => `${n} moved to Backlog`],
+  [/^(\d+)\/(\d+) caps$/, (m, a, b) => `${a}/${b} ch.`],
   [/^Horas actualizadas en (\d+) juegos?$/, (m, n) => `Hours updated on ${n} ${n === '1' ? 'game' : 'games'}`],
   [/^(\d+) vinculados? con Steam$/, (m, n) => `${n} linked to Steam`],
   [/^(\d+) ya no están en tu biblioteca$/, (m, n) => `${n} no longer in your library`],
@@ -1022,12 +1027,12 @@ function applyStatus(g, s){   // cambia de lista y mantiene partidas, progreso y
   if (!Array.isArray(g.runs)) g.runs = [];
   const cur = () => g.runs[g.runs.length - 1];
   if (s === 'playing'){
-    if (prev === 'done'){ g.progress = 0; g.runs.push({s: today, f: ''}); }   // rejugar: nueva partida (la anterior se conserva)
+    if (prev === 'done'){ g.progress = 0; g.chd = 0; g.runs.push({s: today, f: ''}); }   // rejugar: nueva partida (la anterior se conserva)
     else if (!cur()) g.runs.push({s: today, f: ''});
     else if (!cur().s) cur().s = today;
-    if (g.progress >= 100) g.progress = 0;
+    if (g.progress >= 100){ g.progress = 0; g.chd = 0; }
   } else if (s === 'done'){
-    g.progress = 100;
+    g.progress = 100; if (g.cht) g.chd = g.cht;   // por capítulos: todos hechos
     if (!cur()) g.runs.push({s: today, f: today}); else { if (!cur().s) cur().s = today; cur().f = today; }
     if (prev !== 'done') g.plays = (g.plays || 0) + 1;
   }
@@ -1473,6 +1478,7 @@ async function openVersion(d){
       const now = Date.now();
       old.forEach(g => { g.updated = now; D.games[g.id] = g; });
       extra.forEach(g => { g.deleted = true; g.updated = now; });
+      if (snap.meta){ D.meta = cleanMeta(snap.meta); D.meta.updated = now; }   // etiquetas, colecciones, tier lists… también vuelven
       save(); render(); toast('Lista restaurada a la versión del ' + fmtD8(d)); closeSheet();
     };
   } catch(e){ $('#vb').innerHTML = `<div class="status-line ko">${esc(e.message)}</div>`; }
@@ -1603,7 +1609,7 @@ function cardHTML(g, showSt){
     <div class="cover" data-act="open">${coverHTML(g)}<span class="ck"></span>${g.crown ? `<span class="crown" title="Coronado" aria-label="Coronado">${CROWN_IC}</span>` : ''}${showSt ? `<span class="badge">${st.label}</span>` : ''}${g.rating ? `<span class="rate">★ ${g.rating}</span>` : ''}${chipHTML(g)}</div>
     <div class="meta">
       <h3 data-act="open">${esc(g.title)}</h3>
-      <div class="pg"><div class="bar" role="slider" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.progress}"><i style="width:${g.progress}%"></i></div><span class="pct">${rawPct(g)}%</span></div>
+      <div class="pg"><div class="bar" role="slider" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.progress}"><i style="width:${g.progress}%"></i></div><span class="pct">${progTxt(g)}</span></div>
       <div class="row">
         <button class="go" data-act="move" data-to="${act[0]}">${act[2]}${act[1]}</button>
         <button class="more" data-act="open" aria-label="Detalles">⋯</button></div>
@@ -1611,7 +1617,7 @@ function cardHTML(g, showSt){
 }
 function rowHTML(g, i, showSt){   // vista compacta de «Mi orden»
   const st = ST[g.status], act = actOf(g), next = i === 0 && g.status === 'backlog';
-  const sub = [showSt ? st.label : '', platTxt(g), hrsChip(g), g.progress ? rawPct(g) + ' %' : ''].filter(Boolean).join(' · ');
+  const sub = [showSt ? st.label : '', platTxt(g), hrsChip(g), g.progress ? progTxt(g, ' ') : ''].filter(Boolean).join(' · ');
   return `<div class="row2" data-id="${g.id}" style="--c:${st.c}">
     <span class="pos">${i + 1}</span>
     <div class="rth" data-act="open">${coverHTML(g)}</div>
@@ -1622,11 +1628,12 @@ function rowHTML(g, i, showSt){   // vista compacta de «Mi orden»
 }
 
 const okey = g => Number.isFinite(g.order) ? g.order : g.added;   // sin orden propio, manda la fecha de alta
+const PRG_ST = {done:0, playing:1, hold:2, dropped:3, wish:4, backlog:5};
 const SORTS = {
   updated:  (a, b) => b.updated - a.updated,
   added:    (a, b) => b.added - a.added,
   title:    (a, b) => a.title.localeCompare(b.title, 'es', {sensitivity:'base'}),
-  progress: (a, b) => b.progress - a.progress,
+  progress: (a, b) => (PRG_ST[a.status] ?? 9) - (PRG_ST[b.status] ?? 9) || b.progress - a.progress,   // primero por estado (completados → … → backlog) y dentro de cada uno por progreso
   rating:   (a, b) => b.rating - a.rating || b.updated - a.updated,
   time:     (a, b) => { const x = hSel(a), y = hSel(b); return !x && !y ? 0 : !x ? 1 : !y ? -1 : x - y; },       // más corto primero; sin dato al final
   timeDesc: (a, b) => { const x = hoursOf(a), y = hoursOf(b); return !x && !y ? 0 : !x ? 1 : !y ? -1 : y - x; },
@@ -1731,6 +1738,7 @@ function render(){
   const tot = q ? 0 : list().filter(g => inTab(g, UI.tab)).length, fl = !q && items.length !== tot;
   $('#count').textContent = (fl ? items.length + ' de ' + tot : items.length) + (items.length === 1 && !fl ? ' juego' : ' juegos');
   $('#sec').style.setProperty('--c', q ? 'var(--accent)' : tabInfo(UI.tab).c);
+  $('#fClr').hidden = !(UI.plat || tgOn() || sgOn() || UI.dur || (UI.year && UI.tab === 'done'));
   const bs = $('#btnSel'); bs.hidden = listMode || !items.length; bs.textContent = UI.selecting ? 'Listo' : 'Seleccionar';
   updateSelBar(); scheduleMore();
   $('#empty').innerHTML = items.length ? '' : (q
@@ -1880,11 +1888,13 @@ $('#more').addEventListener('click', e => {
 });
 $('#tbMore').addEventListener('click', () => { S.tbx = !S.tbx; saveS(); render(); });
 $('#qSc').addEventListener('change', e => { endSel(); S.qSc = e.target.value; saveS(); render(); });
-$('#qx').addEventListener('click', () => { const q = $('#q'); q.value = ''; q.dispatchEvent(new Event('input')); q.focus(); });
+$('#qx').addEventListener('pointerdown', e => e.preventDefault());   // pulsar la X no mueve el foco: el teclado ni se abre ni se cierra
+$('#qx').addEventListener('click', () => { const q = $('#q'); q.value = ''; q.dispatchEvent(new Event('input')); });
 $('#q').addEventListener('input', e => { endSel(); UI.q = e.target.value; render(); });
 $('#fPlat').addEventListener('change', e => { UI.plat = e.target.value; render(); });
 $('#fSort').addEventListener('change', e => { endSel(); S.sorts[UI.tab] = e.target.value; delete S.rev[UI.tab]; saveS(); render(); });
 $('#fDur').addEventListener('change', e => { UI.dur = e.target.value; render(); });
+$('#fClr').addEventListener('click', () => { UI.plat = ''; UI.dur = ''; UI.year = ''; UI.hty = ''; UI.sg = {inc:[], exc:[]}; UI.tg = {inc:[], exc:[], or:false}; render(); });   // quita todos los filtros de golpe (la búsqueda se borra con su X)
 $('#fYear').addEventListener('change', e => { UI.year = e.target.value; render(); });
 $('#fSaga').addEventListener('click', () => openSagaFilter());
 $('#fHty').addEventListener('change', e => { UI.hty = e.target.value; render(); });
@@ -2249,7 +2259,7 @@ function tagDelete(name){
   ['inc', 'exc'].forEach(k => UI.tg[k] = UI.tg[k].filter(t => t !== name)); metaTouch();
 }
 function tagSetColor(name, c){ const r = tagReg(name); if (r) r.c = c; else D.meta.tags.push({name, c}); metaTouch(); }
-const tagChip = (t, cls = '', extra = '') => `<button type="button" data-t="${esc(t)}" class="${cls}" style="${tagStyle(t)}">${esc(t)}${extra}</button>`;
+const tagChip = (t, cls = '', extra = '', attrs = '') => `<button type="button" data-t="${esc(t)}"${attrs} class="${cls}" style="${tagStyle(t)}">${esc(t)}${extra}</button>`;
 
 /* gestor de etiquetas (Ajustes) */
 function openTags(back){
@@ -2472,6 +2482,7 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     <div class="hint">Los juegos eliminados van a la papelera (Ajustes → Datos y copias) y se guardan 30 días.</div>`}`);
     $('#sheet').scrollTop = keep; bind();
   };
+  const lazyDraw = src => setTimeout(() => { if (!$('#dtn') || $('#wrap').hidden) return; const a = document.activeElement; if (!a || a === src || !/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || !$('#sheet').contains(a)) draw(); }, 80);   // si pasas a otro campo, no se redibuja la ficha (así el teclado no se cierra)
   const bind = () => {
     $('#x').onclick = draft ? () => { if (JSON.stringify(g) !== snap && !confirm('Este juego todavía no está añadido. ¿Descartar los cambios?')) return; DRAFTS.delete(g); draft.back(); } : closeSheet;
     const commit = again => {
@@ -2488,18 +2499,19 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
       else if (m && m.dataset.pm !== plats(g)[0]) setPlats([m.dataset.pm, ...plats(g).filter(p => p !== m.dataset.pm)]);
     };
     const setSg = v => { v = String(v).trim().slice(0, 60); const ex = list().map(x => x.saga).find(x => x && x.toLowerCase() === v.toLowerCase()); g.saga = ex || v; $('#dsg').value = g.saga; touch(g); };
-    $('#dsg').onchange = e => setSg(e.target.value); sagaBox($('#dsg'), $('#dsgs'), setSg);
+    $('#dsg').onchange = e => setSg(e.target.value); sagaBox($('#dsg'), $('#dsgs'), v => setSg(tlow(g.saga) === tlow(v) ? '' : v));   // pulsar otra vez la saga puesta la quita
     $('#dno').onchange = e => { g.notes = e.target.value; touch(g); };
     $('#dst').onclick = e => { const b = e.target.closest('[data-s]'); if (b){ setStatus(g, b.dataset.s, true); draw(); } };
     $('#pmode').onclick = e => { const b = e.target.closest('[data-m]'); if (!b || b.dataset.m === g.pmode) return; g.pmode = b.dataset.m; touch(g); draw(); };
     if (g.pmode === 'pct'){
       const r = $('#dr'), n = $('#dn');
       r.oninput = () => { n.value = r.value; r.style.setProperty('--p', (+r.value / g.pmax * 100) + '%'); };
-      r.onchange = () => { setProgress(g, +r.value / g.pmax * 100); draw(); };
-      n.onchange = () => { setProgress(g, clamp(+n.value || 0, 0, g.pmax) / g.pmax * 100); draw(); };
-      $('#dpm').onchange = e => { const raw = rawPct(g); g.pmax = clamp(Math.round(+e.target.value || 100), 100, 1000); g.progress = clamp(Math.round(raw / g.pmax * 100), 0, 100); touch(g); draw(); };   // el número que ves se mantiene
+      const sure = pct => pct < 100 || g.status === 'done' || confirm(L('¿Has terminado el juego? Se moverá a Completados.', 'Did you finish the game? It will move to Completed.'));   // un toque suelto en la barra no completa el juego sin avisar
+      r.onchange = () => { const pct = +r.value / g.pmax * 100; if (!sure(pct)){ draw(); return; } setProgress(g, pct); draw(); };
+      n.onchange = () => { const pct = clamp(+n.value || 0, 0, g.pmax) / g.pmax * 100; if (!sure(pct)){ lazyDraw(n); return; } setProgress(g, pct); lazyDraw(n); };
+      $('#dpm').onchange = e => { const raw = rawPct(g); g.pmax = clamp(Math.round(+e.target.value || 100), 100, 1000); g.progress = clamp(Math.round(raw / g.pmax * 100), 0, 100); touch(g); lazyDraw(e.target); };   // el número que ves se mantiene
     } else {
-      const chap = () => { g.cht = clamp(Math.round(+$('#dct').value || 0), 0, 999); g.chd = clamp(Math.round(+$('#dch').value || 0), 0, g.cht); if (g.cht) setProgress(g, g.chd / g.cht * 100); else touch(g); draw(); };
+      const chap = e => { g.cht = clamp(Math.round(+$('#dct').value || 0), 0, 999); g.chd = clamp(Math.round(+$('#dch').value || 0), 0, g.cht); if (g.cht){ if (g.chd >= g.cht && g.status !== 'done' && !confirm(L('¿Has terminado el juego? Se moverá a Completados.', 'Did you finish the game? It will move to Completed.'))){ g.chd = Math.max(0, g.cht - 1); } setProgress(g, g.chd / g.cht * 100); } else touch(g); lazyDraw(e && e.target); };
       $('#dch').onchange = chap; $('#dct').onchange = chap;
     }
     if ($('#dcols')) $('#dcols').onclick = e => { const b = e.target.closest('[data-cid]'); if (!b) return; const c = colById(b.dataset.cid); if (!c) return;
@@ -2511,8 +2523,8 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     $('#dra').onclick = e => { e.preventDefault(); g.runs.push({s: ymd(), f: ''}); runsChanged(true); };
     $('#druns').onchange = e => { const inp = e.target.closest('input[data-k]'), row = inp && inp.closest('.run'); if (!inp) return; g.runs[+row.dataset.i][inp.dataset.k] = inp.value; runsChanged(!inp.value); };
     $('#druns').onclick = e => { const b = e.target.closest('[data-rx]'); if (!b) return; g.runs.splice(+b.dataset.rx, 1); runsChanged(true); };
-    $('#dpy').onchange = e => { g.played = Math.min(99999, Math.max(0, Math.round((+e.target.value || 0) * 10) / 10)); touch(g); draw(); };
-    $('#de').onchange = e => { g.est = Math.max(0, +e.target.value || 0); touch(g); draw(); };
+    $('#dpy').onchange = e => { g.played = Math.min(99999, Math.max(0, Math.round((+e.target.value || 0) * 10) / 10)); touch(g); lazyDraw(e.target); };
+    $('#de').onchange = e => { g.est = Math.max(0, +e.target.value || 0); touch(g); lazyDraw(e.target); };
     $('#dhs').onclick = async () => {
       const box = $('#dhr'); box.innerHTML = '<div class="hint">Buscando…</div>';
       try {
@@ -2526,29 +2538,38 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     };
     if ($('#dhx')) $('#dhx').onclick = () => { g.hm = g.hp = g.hf = g.hid = 0; touch(g); draw(); };
     $('#dpl').onchange = e => { g.plays = Math.max(0, Math.round(+e.target.value || 0)); touch(g); };
-    // varias etiquetas a la vez: se marcan las sugeridas (o se escriben separadas por comas) y se añaden de golpe
-    const pend = new Set(); let showAll = false;
-    const addMany = names => { let n = 0; names.forEach(x => { const t = tagCreate(x); if (t && !g.tags.some(y => tlow(y) === tlow(t))){ g.tags = [...g.tags, t]; n++; } }); if (n) touch(g); draw(); };
-    const typed = () => $('#dtn').value.split(',').map(x => x.trim()).filter(Boolean);
-    const sugg = () => {   // autocompletado: las que ya existen y coinciden (la última parte tras la coma), más «Crear»
-      const parts = $('#dtn').value.split(','), raw = parts[parts.length - 1].trim(), cnt = tagCounts(), have = new Set(g.tags.map(tlow));
-      const pool = tagRank(allTags().filter(t => !have.has(tlow(t))), raw, cnt, true), lim = raw ? 12 : showAll ? 999 : 5, ms = pool.slice(0, lim), more = !raw && pool.length > 5;
-      const ex = allTags().some(t => tlow(t) === tlow(raw)) || pend.has(raw);
-      const extra = [...pend].filter(t => !ms.includes(t));
-      $('#dsug').innerHTML = [...extra, ...ms].map(t => tagChip(t, pend.has(t) ? 'inc' : '')).join('') + (raw && !ex ? `<button type="button" class="new" data-new="1">Crear «${esc(raw)}»</button>` : '')
-        + (more ? `<button type="button" class="new" data-more="1">${showAll ? 'Ver menos' : 'Ver todas (' + pool.length + ')'}</button>` : '')
-        + (pend.size + typed().length > 1 || pend.size ? `<button type="button" class="new" data-all="1" style="border-style:solid;color:var(--text)">Añadir ${pend.size + typed().length} etiquetas</button>` : '');
+    // etiquetas: al tocar una sugerencia se añade directamente; se pueden escribir varias separadas por comas («puz, acti, horr») y cada trozo busca la etiqueta más parecida
+    let showAll = false;
+    const dtn = $('#dtn'), parts = () => dtn.value.split(',').map(x => x.trim());
+    const paintTags = () => { $('#dtags').innerHTML = g.tags.map(t => tagChip(t, 'on', ' ✕')).join('') || '<span class="hint" style="margin:0">Sin etiquetas</span>'; };
+    const add = names => { let n = 0; names.forEach(x => { const t = tagCreate(x); if (t && !g.tags.some(y => tlow(y) === tlow(t))){ g.tags = [...g.tags, t]; n++; } }); if (n) touch(g); paintTags(); return n; };
+    const best = raw => { const v = nrmT(raw); if (!v) return ''; const have = new Set(g.tags.map(tlow)); const m = tagRank(allTags().filter(t => !have.has(tlow(t))), raw, tagCounts(), true)[0]; return m && (nrmT(m) === v || nrmT(m).startsWith(v)) ? m : ''; };   // la más parecida solo si exacta o empieza igual
+    const sugg = () => {
+      const ps = parts(), cnt = tagCounts(), have = new Set(g.tags.map(tlow)), all = allTags(), seen = new Set(), chips = [], news = [];
+      const typedAny = ps.some(Boolean);
+      if (!typedAny){
+        const pool = tagRank(all.filter(t => !have.has(tlow(t))), '', cnt, !showAll);   // sin escribir: las más usadas; con «Ver todas»: alfabético
+        const ms = showAll ? pool : pool.slice(0, 5);
+        ms.forEach(t => chips.push(tagChip(t, '', '', ' data-pi="-1"')));
+        if (pool.length > 5) news.push(`<button type="button" class="new" data-more="1">${showAll ? 'Ver menos' : 'Ver todas (' + pool.length + ')'}</button>`);
+      } else ps.forEach((raw, i) => {
+        if (!raw) return;
+        tagRank(all.filter(t => !have.has(tlow(t))), raw, cnt, true).slice(0, ps.length > 2 ? 3 : 6).forEach(t => { if (!seen.has(t)){ seen.add(t); chips.push(tagChip(t, '', '', ` data-pi="${i}"`)); } });
+        if (!all.some(t => tlow(t) === tlow(raw))) news.push(`<button type="button" class="new" data-new="${i}">Crear «${esc(raw)}»</button>`);
+      });
+      $('#dsug').innerHTML = chips.join('') + news.join('');
     };
-    $('#dtags').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; const t = b.dataset.t; g.tags = g.tags.filter(x => x !== t); touch(g); draw(); };
+    const dropPart = i => { const ps = parts(); if (i >= 0 && i < ps.length) ps.splice(i, 1); dtn.value = ps.filter(Boolean).join(', ') + (ps.filter(Boolean).length ? ', ' : ''); };
+    $('#dtags').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; const t = b.dataset.t; g.tags = g.tags.filter(x => x !== t); touch(g); paintTags(); sugg(); };
+    $('#dsug').addEventListener('pointerdown', e => { if (document.activeElement === dtn) e.preventDefault(); });   // el campo no pierde el foco: el teclado se queda abierto
     $('#dsug').onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.all) return addMany([...pend, ...typed()]);
       if (b.dataset.more){ showAll = !showAll; return sugg(); }
-      if (b.dataset.new){ const parts = $('#dtn').value.split(','), raw = parts.pop().trim(); if (raw) pend.add(tagCreate(raw)); $('#dtn').value = parts.length ? parts.join(', ') + ', ' : ''; return sugg(); }
-      const t = b.dataset.t; pend.has(t) ? pend.delete(t) : pend.add(t); sugg();
+      if (b.dataset.new != null){ const raw = parts()[+b.dataset.new]; if (raw) add([raw]); dropPart(+b.dataset.new); return sugg(); }
+      const i = +b.dataset.pi; add([b.dataset.t]); if (i >= 0) dropPart(i); sugg();
     };
-    $('#dtn').oninput = sugg; sugg();   // las más usadas ya se ven sin tocar el buscador
-    $('#dtn').onkeydown = e => { if (e.key !== 'Enter') return; e.preventDefault(); const all = [...pend, ...typed()]; if (all.length) addMany(all); };
+    dtn.oninput = sugg; sugg();   // las más usadas ya se ven sin tocar el buscador
+    dtn.onkeydown = e => { if (e.key !== 'Enter') return; e.preventDefault(); const ps = parts().filter(Boolean); if (!ps.length) return; add(ps.map(x => best(x) || x)); dtn.value = ''; sugg(); };
     if (!draft) $('#ddel').onclick = () => {
       if ($('#ddel').dataset.sure){ removeGame(g); closeSheet(); toast(`«${g.title}» movido a la papelera`, {label:'Deshacer', fn:() => restoreGame(g)}); }
       else { $('#ddel').dataset.sure = 1; $('#ddel').textContent = 'Pulsa otra vez para confirmar'; }
@@ -3202,8 +3223,8 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
     try { const r = await sgdb('/search/autocomplete/zelda'); out.innerHTML = `<div class="status-line ok">Conexión correcta (${(r || []).length} resultados de prueba).</div>`; }
     catch(e){ out.innerHTML = `<div class="status-line ko">${esc(e.message)}</div>`; }
   };
-  $('#exp').onclick = () => {
-    const blob = new Blob([JSON.stringify({app:'backlog', version:3, games:Object.fromEntries(Object.entries(D.games).filter(([, g]) => !g.deleted)), meta:D.meta}, null, 1)], {type:'application/json'});
+  $('#exp').onclick = () => {   // copia COMPLETA: juegos, etiquetas, sagas, colecciones, tier lists, objetivos, juegos de Steam ignorados y ajustes (sin claves ni códigos)
+    const blob = new Blob([JSON.stringify({app:'backlog', version:4, exported:Date.now(), games:Object.fromEntries(Object.entries(D.games).filter(([, g]) => !g.deleted)), meta:D.meta, settings:bkSettings()}, null, 1)], {type:'application/json'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = 'backlog-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -3217,20 +3238,48 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
   $('#histopen').onclick = e => { e.preventDefault(); openHistory(() => openSettings('data')); };
   $('#newsopen').onclick = e => { e.preventDefault(); closeSheet(); $('#main').scrollTop = 0; showNews(); };
   $('#impf').onchange = async e => {
-    const f = e.target.files[0]; if (!f) return;
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     try {
       const j = JSON.parse(await f.text());
       if (!j || typeof j.games !== 'object') throw 0;
-      let n = 0;
-      for (const [id, g] of Object.entries(j.games)){
-        const r = adopt(id, g && {...g, updated:g.updated || Date.now()}); if (!r) continue;
-        const cur = D.games[id];
-        if (!cur || cur.deleted || r.updated > (cur.updated || 0)){ if (cur && cur.deleted) r.updated = Date.now(); D.games[id] = r; n++; }
-      }
-      if (j.meta){ const rm = cleanMeta(j.meta); if (rm.updated > D.meta.updated) D.meta = rm; }
-      save(); render(); toast(`${n} juegos importados`); closeSheet();
+      bkAsk(j);
     } catch(_){ toast('Ese archivo no parece una copia válida'); }
   };
+}
+
+/* --- copias de seguridad: exportar / restaurar todo --- */
+const BK_SKIP = new Set(['proxy', 'sgdbKey', 'steamKey', 'syncCode', 'lastSync', 'syncErr', 'lastSnap', 'seenVer']);   // claves y códigos nunca viajan en un archivo
+const bkSettings = () => { const o = {}; for (const [k, v] of Object.entries(S)) if (!BK_SKIP.has(k) && v !== undefined && typeof v !== 'function') o[k] = v; return o; };
+function bkAsk(j){
+  const games = Object.entries(j.games).map(([id, g]) => adopt(id, g && {...g, updated:g.updated || Date.now()})).filter(r => r && !r.deleted).length;
+  const m = cleanMeta(j.meta || {}), bits = [`${games} ${games === 1 ? 'juego' : 'juegos'}`];
+  if (m.tags && m.tags.length) bits.push(`${m.tags.length} etiquetas`); if (m.cols && m.cols.length) bits.push(`${m.cols.length} colecciones`); if (m.tiers && m.tiers.length) bits.push(`${m.tiers.length} tier lists`); if (j.settings) bits.push('ajustes');
+  openSheet(`<div class="top"><h2>Importar copia</h2><button id="x">Cancelar</button></div>
+    <div class="status-line" data-notr>${esc(bits.join(' · '))}</div>
+    <div class="btnrow"><button id="bkfull" class="pri">Restaurar la copia completa</button></div>
+    <div class="hint">Deja la app exactamente como estaba en la copia: juegos con todos sus datos, etiquetas, sagas, colecciones, tier lists y ajustes. Los juegos que tengas ahora y no estén en la copia van a la papelera, de donde se pueden recuperar.</div>
+    <div class="btnrow" style="margin-top:8px"><button id="bkmerge">Solo combinar</button></div>
+    <div class="hint">Añade los juegos que faltan y se queda con la versión más reciente de cada uno. No toca las etiquetas, colecciones ni ajustes que ya tienes.</div>`);
+  $('#x').onclick = closeSheet;
+  $('#bkfull').onclick = () => bkApply(j, true);
+  $('#bkmerge').onclick = () => bkApply(j, false);
+}
+function bkApply(j, full){
+  const now = Date.now(); let n = 0; const keep = new Set();
+  for (const [id, g] of Object.entries(j.games)){
+    const r = adopt(id, g && {...g, updated:g.updated || now}); if (!r || r.deleted) continue; keep.add(id);
+    const cur = D.games[id];
+    if (full){ r.updated = now; if (cur){ for (const k of Object.keys(cur)) delete cur[k]; Object.assign(cur, r); } else D.games[id] = r; n++; }
+    else if (!cur || cur.deleted || r.updated > (cur.updated || 0)){ if (cur && cur.deleted) r.updated = now; D.games[id] = r; n++; }
+  }
+  if (full){
+    for (const g of Object.values(D.games)) if (!g.deleted && !keep.has(g.id)){ g.deleted = true; g.updated = now; }
+    if (j.meta){ D.meta = cleanMeta(j.meta); D.meta.updated = now; }
+    if (j.settings && typeof j.settings === 'object'){ for (const [k, v] of Object.entries(j.settings)) if (!BK_SKIP.has(k)) S[k] = v; saveS(); applyTheme(); }
+  } else if (j.meta){ const rm = cleanMeta(j.meta); if (rm.updated > D.meta.updated) D.meta = rm; }
+  save(); render(); closeSheet();
+  toast(full ? `Copia restaurada: ${n} ${n === 1 ? 'juego' : 'juegos'}` : `${n} juegos importados`);
+  if (full && j.settings && (j.settings.lang === 'en' ? 'en' : 'es') !== LANG) setTimeout(() => location.reload(), 1200);
 }
 
 /* ---------- importar una lista (txt, CSV o JSON) ---------- */
@@ -3511,6 +3560,9 @@ const steamHTML = () => `
     <div class="hint">Añade a «Deseados» los juegos de tu wishlist de Steam que aún no tienes. Tu lista de deseados tiene que estar en Público. Antes de añadir nada verás la pantalla de revisión.</div>
     <div class="btnrow"><button id="stsync">Vincular mis juegos y traer horas</button></div>
     <div class="hint">Busca en tu biblioteca los juegos que ya tienes en la app (de cualquier plataforma), los vincula con Steam y les pone las horas jugadas. Antes de aplicar nada verás la lista para revisarla. Si ya tenías horas escritas a mano, no se bajan.</div>
+    <label class="chk"><input type="checkbox" id="stauto" ${S.steamAuto !== false ? 'checked' : ''}> Avisarme de juegos de Deseados que ya he comprado</label>
+    <div class="hint">Al abrir la app, como mucho una vez al día, mira tu biblioteca de Steam y te avisa si algún juego de Deseados ya es tuyo, para pasarlo a Backlog.</div>
+    <div class="btnrow"><button id="stchk">Comprobar ahora</button></div>
     ${(D.meta.steamIgnore || []).length ? `<label>Juegos ignorados (${D.meta.steamIgnore.length})</label><div class="hint">No salen al importar tu biblioteca. Toca uno para volver a permitirlo.</div><div id="stign">${D.meta.steamIgnore.map(x => `<button data-ign="${esc(x.id)}" data-notr>${esc(x.name || x.id)} ✕</button>`).join(' ')}</div>` : ''}
     <div id="stmsg"></div>`;
 function steamBind(){
@@ -3519,6 +3571,14 @@ function steamBind(){
   $('#stgo').onclick = () => steamImport();
   $('#stsync').onclick = () => steamSync();
   $('#stwish').onclick = () => steamWish();
+  $('#stauto').onchange = e => { S.steamAuto = e.target.checked; saveS(); };
+  $('#stchk').onclick = async () => {
+    const u = $('#stu').value.trim(); if (!u){ steamMsg(L('Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.', 'Enter your profile name, your 17-digit ID or your profile link.')); return; }
+    S.steamId = u; saveS(); const b = $('#stchk'), t0 = b.textContent; b.disabled = true; b.textContent = L('Comprobando…', 'Checking…'); steamMsg('');
+    try { const rows = await steamBuyCheck(true); if (!rows.length) steamMsg(L('No hay juegos de Deseados que ya sean tuyos en Steam.', 'No wishlist games are in your Steam library yet.'), '', 'ok'); else steamLinkReview({rows, none:[], ok:0}); }
+    catch(e){ steamMsg(e.message, e.detail); }
+    finally { if (b.isConnected){ b.disabled = false; b.textContent = t0; } }
+  };
   $('#stu').onkeydown = e => { if (e.key === 'Enter') steamImport(); };
 }
 const openSteam = () => openSettings('steam');
@@ -3567,6 +3627,27 @@ async function steamWish(){   // importa la lista de deseados de Steam (a «Dese
   } catch(e){ steamMsg(e.message, e.detail); }
   finally { if (b.isConnected){ b.disabled = false; b.textContent = t0; } }
 }
+/* --- compras de la wishlist: al abrir la app (como mucho una vez al día) mira si algún juego de Deseados ya está en tu biblioteca --- */
+async function steamBuyCheck(force){
+  if (!force && (S.steamAuto === false || !S.steamKey || !S.steamId || Date.now() - (S.steamChk || 0) < 24 * 3600 * 1000 || !syncBase())) return null;
+  if (!list().some(g => g.status === 'wish' && (g.steam || isPcLike(g)))){ if (!force){ S.steamChk = Date.now(); saveS(); } return []; }
+  try { const j = await steamFetch(S.steamId); S.steamChk = Date.now(); saveS(); return steamMatches(j.games).rows.filter(r => r.buy); }
+  catch(e){ if (force) throw e; return null; }
+}
+function showBuy(rows){
+  const old = document.getElementById('buyban'); if (old) old.remove();
+  const el = document.createElement('div'); el.id = 'buyban'; el.className = 'news';
+  const n = rows.length;
+  el.innerHTML = `<button class="nx" aria-label="Cerrar">✕</button><b>${esc(L('Lista de deseados', 'Wishlist'))}</b><div style="margin:6px 0 10px">${esc(L(`${n} ${n === 1 ? 'juego de tu lista de deseados ya está' : 'juegos de tu lista de deseados ya están'} en tu biblioteca de Steam.`, `${n} ${n === 1 ? 'game from your wishlist is' : 'games from your wishlist are'} now in your Steam library.`))}</div><button class="pri nok">${esc(L('Revisar', 'Review'))}</button>`;
+  $('#grid').before(el);
+  el.querySelector('.nx').onclick = () => el.remove();
+  el.querySelector('.nok').onclick = () => { el.remove(); steamLinkReview({rows, none:[], ok:0}); };
+}
+let buyBusy = false;
+async function steamBuyAuto(){
+  if (buyBusy || document.getElementById('buyban') || !$('#wrap').hidden) return; buyBusy = true;   // con una ventana abierta no se molesta: se mira la próxima vez
+  try { const rows = await steamBuyCheck(); if (rows && rows.length) showBuy(rows); } catch(_){} finally { buyBusy = false; }
+}
 function steamMatches(lib){   // juegos de la app (cualquier plataforma) ↔ biblioteca de Steam
   const byId = new Map(lib.map(x => [String(x.id), x])), byT = new Map(), byC = new Map(), keys = [];
   for (const x of lib){ const k = normTitle(x.name), c = normTitle(cleanTitle(x.name)); if (!byT.has(k)) byT.set(k, x); if (c && !byC.has(c)) byC.set(c, x); keys.push([k, x]); }
@@ -3583,8 +3664,9 @@ function steamMatches(lib){   // juegos de la app (cualquier plataforma) ↔ bib
     }
     if (!e){ if (!g.steam && (isPcLike(g) || !plats(g).length)) none.push(g.title); continue; }
     const link = String(g.steam || '') !== String(e.id), up = e.h > (g.played || 0);
-    if (!link && !up){ ok++; continue; }
-    out.push({id:g.id, title:g.title, sname:e.name, sid:e.id, h:e.h, link, up, how, sel:how !== 'loose'});
+    const buy = g.status === 'wish' && (!!g.steam || isPcLike(g));   // estaba en Deseados y ya está en tu biblioteca: lo compraste
+    if (!link && !up && !buy){ ok++; continue; }
+    out.push({id:g.id, title:g.title, sname:e.name, sid:e.id, h:e.h, link, up, how, buy, sel:how !== 'loose'});
   }
   return {rows:out, none, ok};
 }
@@ -3601,7 +3683,7 @@ async function steamSync(){   // vincula los juegos que ya tienes con Steam y tr
   finally { if (b.isConnected){ b.disabled = false; b.textContent = 'Vincular mis juegos y traer horas'; } }
 }
 function steamLinkReview(m){
-  const rows = m.rows, row = (r, i) => `<label class="chk" data-i="${i}" style="align-items:flex-start"><input type="checkbox" data-sel="${i}" ${r.sel ? 'checked' : ''}><span><b data-notr>${esc(r.title)}</b>${r.sname !== r.title ? ` <small data-notr>→ ${esc(r.sname)}</small>` : ''}<br><small>${r.link ? 'Se vincula con Steam' : 'Ya vinculado'} · ${r.h} h jugadas${r.how === 'loose' ? ' · <b>Dudoso: comprueba que es el mismo juego</b>' : ''}</small></span></label>`;
+  const rows = m.rows, row = (r, i) => `<label class="chk" data-i="${i}" style="align-items:flex-start"><input type="checkbox" data-sel="${i}" ${r.sel ? 'checked' : ''}><span><b data-notr>${esc(r.title)}</b>${r.sname !== r.title ? ` <small data-notr>→ ${esc(r.sname)}</small>` : ''}<br><small>${r.buy ? '<b>Comprado: pasa de Deseados a Backlog</b> · ' : ''}${r.link ? 'Se vincula con Steam' : 'Ya vinculado'} · ${r.h} h jugadas${r.how === 'loose' ? ' · <b>Dudoso: comprueba que es el mismo juego</b>' : ''}</small></span></label>`;
   openSheet(`<div class="top"><h2>Vincular con Steam</h2><button id="x">Atrás</button></div>
     <div class="hint">${rows.length} ${rows.length === 1 ? 'juego' : 'juegos'} de tu lista se pueden vincular o actualizar${m.ok ? ` (otros ${m.ok} ya están al día)` : ''}. Los dudosos vienen sin marcar.</div>
     <div class="btnrow"><button id="sla">Todos</button><button id="sln">Ninguno</button></div>
@@ -3614,13 +3696,14 @@ function steamLinkReview(m){
   $('#sla').onclick = () => { rows.forEach(r => { r.sel = true; }); document.querySelectorAll('#slist input').forEach(x => { x.checked = true; }); cnt(); };
   $('#sln').onclick = () => { rows.forEach(r => { r.sel = false; }); document.querySelectorAll('#slist input').forEach(x => { x.checked = false; }); cnt(); };
   $('#slgo').onclick = () => {
-    let upd = 0, linked = 0, now = Date.now();
+    let upd = 0, linked = 0, bought = 0, now = Date.now();
     for (const r of rows){ if (!r.sel) continue; const g = D.games[r.id]; if (!g) continue; let ch = false;
       if (String(g.steam || '') !== String(r.sid)){ g.steam = +r.sid; linked++; ch = true; }
       if (r.h > (g.played || 0)){ g.played = r.h; upd++; ch = true; }   // solo sube: nunca se pisan horas escritas a mano que sean mayores
+      if (r.buy && g.status === 'wish'){ setStatus(g, 'backlog', true); bought++; ch = false; now++; }
       if (ch) g.updated = now++; }
     save(); render(); openSteam();
-    steamMsg(`Horas actualizadas en ${upd} ${upd === 1 ? 'juego' : 'juegos'} · ${linked} ${linked === 1 ? 'vinculado' : 'vinculados'} con Steam`, '', 'ok');
+    steamMsg(`Horas actualizadas en ${upd} ${upd === 1 ? 'juego' : 'juegos'} · ${linked} ${linked === 1 ? 'vinculado' : 'vinculados'} con Steam` + (bought ? ` · ${bought} ${bought === 1 ? 'pasado' : 'pasados'} a Backlog` : ''), '', 'ok');
   };
   cnt();
 }
@@ -3812,9 +3895,17 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 49;
+const APP_VER = 50;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:50, items:[
+    'Las copias de seguridad ahora guardan todo (juegos con todos sus datos, etiquetas, sagas, colecciones, tier lists y ajustes) y «Restaurar la copia completa» deja la app tal cual estaba; «Volver a esta versión» de la nube también devuelve etiquetas y colecciones.',
+    'Etiquetas en el detalle del juego: se añaden al tocarlas, el teclado ya no se cierra, la búsqueda entiende abreviaturas («puz, acti, horr»), «Ver todas» va por orden alfabético y una saga se quita volviendo a pulsarla.',
+    'El teclado ya no se cierra al pasar de un campo a otro en la ficha del juego, y la X de la búsqueda no lo vuelve a abrir.',
+    'Orden por progreso en Todos: completados, jugando, en espera, abandonados, deseados y backlog, y dentro de cada uno por progreso. Nuevo botón «Quitar filtros».',
+    'Progreso por capítulos: al completar se llenan todos los capítulos y la miniatura muestra «14/33 caps». Tocar sin querer la barra al 100 % ahora pide confirmación, y el aviso de «¿Al 100 %?» ya no se corta en el móvil.',
+    'Compras de la wishlist: si compras en Steam un juego que tenías en Deseados, la app lo detecta (al vincular con Steam, o al abrirla, una vez al día) y te propone pasarlo a Backlog. Se activa o desactiva en Ajustes → Steam, donde también hay «Comprobar ahora».'
+  ]},
   {v:49, items:[
     'Nuevo en Ajustes → Steam: «Traer mi lista de deseados». Trae tu wishlist de Steam (tiene que estar en Público) a «Deseados», con la misma pantalla de revisión que la biblioteca. Hace falta pegar el nuevo worker.js en Cloudflare.'
   ]},
@@ -3944,6 +4035,7 @@ render();
 if (S.syncCode) setSync(S.syncErr ? 'err' : 'ok');
 newsInit();
 checkSyncLink(); checkRecLink();
+setTimeout(steamBuyAuto, 4000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(steamBuyAuto, 1500); });
 window.addEventListener('hashchange', () => { checkSyncLink(); checkRecLink(); });   // enlace pulsado con la app ya abierta
 
 /* «Atrás»: cierra la ventana abierta; si no hay ninguna y no estás en el inicio, vuelve al inicio; en el inicio, sale como siempre */
