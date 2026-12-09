@@ -2,6 +2,9 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 54
+- Logros de Steam: en el detalle de un juego de Steam hay una sección plegable «Logros de Steam» con el progreso («12 / 50»), cada logro con su icono, descripción, % de jugadores que lo tiene y fecha, y un botón «Marcar como Coronado» cuando los tienes todos. Solo se piden a Steam al desplegar la sección. Hace falta pegar el nuevo worker.js en Cloudflare.
+
 ## Versión 53
 - En «Mi orden», mantén pulsada cualquier parte de una tarjeta para arrastrarla (ya no se activa la selección múltiple); sigues pudiendo tocar el número para elegir la posición.
 - El detalle del juego ahora tiene secciones plegables (Partidas y valoración, Horas y duración, Saga etiquetas y colecciones), cerradas por defecto, para que sea menos largo.

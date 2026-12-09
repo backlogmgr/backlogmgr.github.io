@@ -33,6 +33,7 @@ export default {
     if (url.pathname === '/steamnames') return steamNames(url, cors);
     if (url.pathname === '/steamprice') return steamPrice(url, cors);
     if (url.pathname === '/steamfind') return steamFind(url, cors);
+    if (url.pathname === '/steamach') return steamAch(req, url, cors);
     return proxy(req, url, cors);
   }
 };
@@ -398,4 +399,47 @@ async function hltb(url, cors) {
     steps.push({step: 'error', note: String(e && e.message || e).slice(0, 120)});
     return fail('network');
   }
+}
+
+// /steamach?app=<appid>&u=<perfil>  (con «Authorization: Bearer <clave>»)  → {ok, total, done, items:[{n, t, d, h, a, u, i, g, p}]}
+//   n = nombre interno, t = título, d = descripción, h = oculto, a = conseguido, u = fecha (s), i / g = icono en color / gris, p = % de jugadores que lo tienen.
+//   error: key | notfound | private (el perfil o los «Detalles del juego» no son públicos) | noach (el juego no tiene logros) | upstream | bad
+const STEAM_IMG = /^https:\/\/[a-z0-9.-]+\.(steamstatic\.com|akamaihd\.net|steamcommunity\.com|steamusercontent\.com)\//i;
+async function steamAch(req, url, cors) {
+  const app = url.searchParams.get('app') || '', t = steamTarget(url.searchParams.get('u'));
+  if (!/^\d{1,10}$/.test(app) || !t) return json({ok: false, error: 'bad'}, cors);
+  const key = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  if (!/^[A-Za-z0-9]{32}$/.test(key)) return json({ok: false, error: 'key'}, cors);
+  const get = async (path, q, withKey = true) => {
+    const r = await fetch('https://api.steampowered.com/' + path + '?' + new URLSearchParams({...(withKey ? {key} : {}), format: 'json', ...q}));
+    let b = null; try { b = await r.json(); } catch (e) {}
+    return {status: r.status, body: b};
+  };
+  try {
+    let id = (t.match(/\d{17}/) || [''])[0];
+    if (!id) {
+      const v = await get('ISteamUser/ResolveVanityURL/v1/', {vanityurl: t.split('/')[2]});
+      if (v.status === 401 || v.status === 403) return json({ok: false, error: 'key'}, cors);
+      if (!v.body || !v.body.response || v.body.response.success !== 1) return json({ok: false, error: v.body ? 'notfound' : 'upstream'}, cors);
+      id = v.body.response.steamid;
+    }
+    const [sc, pl, gl] = await Promise.all([
+      get('ISteamUserStats/GetSchemaForGame/v2/', {appid: app, l: 'english'}),
+      get('ISteamUserStats/GetPlayerAchievements/v1/', {steamid: id, appid: app, l: 'english'}),
+      get('ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/', {gameid: app}, false).catch(() => ({body: null}))
+    ]);
+    if (sc.status === 401 || (sc.status === 403 && !pl.body)) return json({ok: false, error: 'key'}, cors);
+    const ps = pl.body && pl.body.playerstats;
+    if (ps && ps.success === false) return json({ok: false, error: /not public/i.test(String(ps.error)) ? 'private' : /no stats|not have/i.test(String(ps.error)) ? 'noach' : 'upstream'}, cors);
+    if (pl.status === 401) return json({ok: false, error: 'key'}, cors);
+    if (pl.status === 403) return json({ok: false, error: 'private'}, cors);
+    const schema = sc.body && sc.body.game && sc.body.game.availableGameStats && sc.body.game.availableGameStats.achievements;
+    if (!Array.isArray(schema) || !schema.length) return json({ok: false, error: sc.body ? 'noach' : 'upstream'}, cors);
+    if (!ps || !Array.isArray(ps.achievements)) return json({ok: false, error: pl.body ? 'noach' : 'upstream'}, cors);
+    const mine = new Map(ps.achievements.map(a => [a.apiname, a]));
+    const pct = new Map((((gl.body || {}).achievementpercentages || {}).achievements || []).map(a => [a.name, Math.round((+a.percent || 0) * 10) / 10]));
+    const img = u => (typeof u === 'string' && STEAM_IMG.test(u) ? u : '');
+    const items = schema.map(s => { const m = mine.get(s.name) || {}, a = m.achieved === 1; return {n: String(s.name), t: String(s.displayName || s.name), d: String(s.description || ''), h: s.hidden === 1, a, u: a ? +m.unlocktime || 0 : 0, i: img(s.icon), g: img(s.icongray), p: pct.has(s.name) ? pct.get(s.name) : -1}; });
+    return json({ok: true, total: items.length, done: items.filter(x => x.a).length, items}, cors);
+  } catch (e) { return json({ok: false, error: 'upstream'}, cors); }
 }
