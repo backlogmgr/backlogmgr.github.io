@@ -251,20 +251,13 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 .reto button{margin-top:10px}
 #gform{display:flex;gap:8px;margin-top:10px}#gform[hidden]{display:none}#gform input{flex:1;min-width:0}#gform button{margin:0}
 .sec .tbtn{margin-left:auto;align-self:center;padding:6px 14px;font-size:13px;font-weight:600;background:var(--panel)}
-.grid.list{display:flex;flex-direction:column;gap:8px}
-.row2{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:8px 8px 8px 10px;animation:pop .25s ease both}
-.row2 .pos{width:22px;text-align:center;font-weight:800;color:var(--mute);font-size:13px;flex:none}
-.row2 .rth{width:40px;aspect-ratio:2/3;border-radius:7px;overflow:hidden;flex:none;background:var(--panel2);cursor:pointer}
-.row2 .rth img,.row2 .rth .ph{width:100%;height:100%;object-fit:cover;font-size:14px}
-.row2 .rt{flex:1;min-width:0;cursor:pointer}
-.row2 .rt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:650}
-.row2 .rt small{color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row2 .nxt{display:inline-block;margin-top:3px;background:var(--grad);color:#fff;border-radius:8px;padding:1px 9px;font-size:11px;font-weight:700}
-.row2 .rb{flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center;font-size:16px;line-height:1}
-.row2 .rb svg{width:15px;height:15px}
-.row2 .hd{flex:none;width:34px;height:44px;display:grid;place-items:center;cursor:grab;touch-action:none;color:var(--mute);font-size:22px;user-select:none;-webkit-user-select:none}
-.row2.drag{position:relative;z-index:5;box-shadow:0 14px 34px var(--shadow);transition:none;cursor:grabbing}
-.row2.over{box-shadow:0 -3px 0 var(--accent)}.row2.overend{box-shadow:0 3px 0 var(--accent)}
+.card .pos{position:absolute;left:7px;top:7px;z-index:5;min-width:28px;height:28px;padding:0 7px;display:grid;place-items:center;border-radius:14px;background:var(--grad);color:#fff;font-weight:800;font-size:13px;box-shadow:0 0 0 1.5px #fff9,0 2px 6px #0006;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.card.hp .sale{top:41px}
+.selecting .card .pos{display:none}.selecting .card.hp .sale{top:7px}
+.card.drag{position:relative;z-index:8;box-shadow:0 14px 34px var(--shadow);transition:none;opacity:.92}
+.card.over{outline:3px dashed var(--accent);outline-offset:-3px}
+.ordsh .opt{display:flex;width:100%;justify-content:flex-start;margin-top:8px}
+.ordsh .go2{display:flex;gap:8px;margin-top:10px}.ordsh .go2 input{flex:1;min-width:0}
 .ck{display:none;position:absolute;right:8px;top:8px;z-index:4;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#0008;color:#fff;font-size:15px;line-height:22px;text-align:center;font-weight:800}
 .selecting .ck{display:block}.selecting .badge{display:none}
 .card.sel{outline:3px solid var(--accent);outline-offset:-3px}
@@ -778,6 +771,7 @@ Object.assign(EN, {'Compras de la wishlist: si compras en Steam un juego que ten
 Object.assign(EN, {'Ofertas de Steam (opcional, en Ajustes → Steam): los juegos de Deseados con ID de Steam muestran una etiqueta verde con el descuento, sale un aviso al abrir la app (como mucho una vez al día), hay un filtro «En oferta» y puedes elegir el país de los precios.':'Steam sales (optional, in Settings → Steam): Wishlist games with a Steam ID show a green discount tag, a notice appears when you open the app (at most once a day), there is an “On sale” filter and you can pick the price country.','Nuevo botón «Buscar en Steam mis deseados sin vincular»: propone el juego de Steam que corresponde a los deseados que no vienen de Steam para poder vigilar sus ofertas.':'New “Find my unlinked wishlist games on Steam” button: it suggests the Steam game that matches wishlist games that did not come from Steam so their sales can be tracked.','Los juegos con ID de Steam tienen un enlace «Ver en Steam» en su ficha (y el historial de precios en SteamDB si están en Deseados).':'Games with a Steam ID have a “View on Steam” link in their sheet (and the price history on SteamDB if they are on the Wishlist).','Horas jugadas de Steam: botón «Traer horas de Steam» en la ficha del juego y acción «Horas de Steam» en la selección múltiple. Hace falta pegar el nuevo worker.js en Cloudflare para las ofertas.':'Steam played hours: “Fetch Steam hours” button in the game sheet and “Steam hours” action in multi-select. You need to paste the new worker.js into Cloudflare for the sales.','En oferta':'On sale','País de los precios':'Price country','Comprobar ofertas ahora':'Check sales now','Buscar en Steam mis deseados sin vincular':'Find my unlinked wishlist games on Steam','Avisar de ofertas de mis juegos en Deseados':'Notify me about sales on my Wishlist games','Traer horas de Steam':'Fetch Steam hours','Horas de Steam':'Steam hours','Ver en Steam ↗':'View on Steam ↗','Historial de precios en SteamDB ↗':'Price history on SteamDB ↗','Traer las horas jugadas de Steam de los seleccionados':'Fetch the Steam played hours of the selected games','Mira en la tienda de Steam los precios de los juegos de Deseados que tienen ID de Steam. Los que estén rebajados llevan una etiqueta con el descuento y sale un aviso al abrir la app, como mucho una vez al día. Añade el filtro «En oferta».':'Checks the Steam store prices of the Wishlist games that have a Steam ID. Discounted ones get a tag with the discount and a notice appears when you open the app, at most once a day. Adds the “On sale” filter.','«Buscar en Steam…» propone el juego de Steam que corresponde a los deseados que no vienen de Steam (por ejemplo, añadidos a mano), para que se puedan vigilar. Tú confirmas cuáles valen.':'“Find on Steam…” suggests the Steam game that matches wishlist games that did not come from Steam (for example, added by hand) so they can be tracked. You confirm which ones are right.'});
 Object.assign(EN, {'Importar desde Steam':'Import from Steam','Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.':'Type your profile name, your 17-digit ID or paste your profile link. Your profile and “Game details” must be set to Public.','Perfil de Steam':'Steam profile','Traer mi biblioteca':'Fetch my library','Leyendo tu biblioteca…':'Reading your library…','Desde un archivo o texto':'From a file or text','Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.':'Type your profile name, your 17-digit ID or your profile link.','Tu biblioteca de Steam está vacía.':'Your Steam library is empty.','Primero pon la dirección del Worker.':'First set the Worker address.','El Worker todavía no admite Steam: pega el nuevo worker.js en Cloudflare.':'The Worker does not support Steam yet: paste the new worker.js into Cloudflare.','Tu perfil o los «Detalles del juego» no están en Público: cámbialo en Steam → Privacidad.':'Your profile or “Game details” are not Public: change it in Steam → Privacy.','No he encontrado ese perfil de Steam.':'I could not find that Steam profile.','Steam no ha respondido. Prueba otra vez en un rato.':'Steam did not respond. Try again in a while.','Parece una banda sonora, demo o herramienta':'Looks like a soundtrack, demo or tool','Qué importar':'What to import','Toda la biblioteca':'Whole library','Solo los que has jugado':'Only games you have played','Solo los que no has jugado':'Only unplayed games','Quitados a mano':'Removed by hand','Cumplen una saga o etiqueta de arriba, pero los has sacado de esta colección. Toca uno para devolverlo.':'They match a saga or tag above, but you took them out of this collection. Tap one to put it back.'});
 Object.assign(EN, {'Este juego todavía no está añadido. ¿Descartar los cambios?':'This game has not been added yet. Discard the changes?','Añadir este juego ahora':'Add this game now','Retomarla':'Resume it','Descartarla':'Discard it'});
+Object.assign(EN, {'«Mi orden» ahora se ve como una lista normal, con las mismas tarjetas. Cada juego lleva su número de posición arriba a la izquierda: tócalo para elegir «Al principio», subir, bajar, «Al final» o escribir la posición exacta, o mantenlo pulsado y arrastra la tarjeta a su sitio.':'Mi orden now looks like a normal list, with the same cards. Each game has its position number at the top left: tap it to choose “To the top”, up, down, “To the bottom” or type the exact position, or hold it and drag the card into place.','Estadísticas: los juegos con la misma fecha de inicio y de fin ya no cuentan en el año (suelen ser importaciones antiguas).':'Statistics: games with the same start and finish date no longer count towards the year (they are usually old imports).','Posición de':'Position of','Al principio':'To the top','Subir una posición':'Move up one','Bajar una posición':'Move down one','Al final':'To the bottom','Mover':'Move','Cambiar de posición':'Change position'});
 Object.assign(EN, {'Importa tu biblioteca de Steam: en «Importar lista» escribe tu perfil (nombre, ID o enlace) y revisa los juegos antes de añadirlos, con sus horas jugadas. Puedes importar solo los jugados o solo los que no has jugado; las bandas sonoras y demos salen sin marcar. Tu perfil y los «Detalles del juego» deben estar en Público.':'Import your Steam library: in “Import list” type your profile (name, ID or link) and review the games before adding them, with their hours played. You can import only the ones you have played or only the unplayed ones; soundtracks and demos come unticked. Your profile and “Game details” must be Public.','Hace falta pegar el nuevo worker.js en Cloudflare para que Steam funcione.':'You need to paste the new worker.js into Cloudflare for Steam to work.','Colecciones por saga o etiqueta: ahora puedes quitar un juego concreto desde su detalle o desde la selección múltiple. Los quitados a mano aparecen en la colección para devolverlos.':'Collections by series or tag: you can now remove a single game from its detail or from multi-select. The ones removed by hand show up in the collection so you can put them back.','Steam: si la lectura normal no funciona, puedes usar una clave gratuita de la API de Steam (opción desplegable en «Importar lista»), y los errores ahora dicen qué ha pasado.':'Steam: if the normal read does not work, you can use a free Steam API key (collapsible option in “Import list”), and errors now say what happened.','La barra de abajo vuelve a mostrar cuántos juegos hay en cada lista.':'The bottom bar shows how many games are in each list again.','Al editar un juego antes de añadirlo, los botones «Añadir» quedan siempre visibles abajo, y «Cancelar» te pregunta antes de descartar lo que hayas cambiado.':'When you edit a game before adding it, the “Add” buttons stay visible at the bottom, and “Cancel” asks before discarding your changes.','En la revisión de una importación puedes añadir un juego concreto al momento («Añadir este juego ahora»), y si cierras la pantalla por error puedes retomar la importación donde estabas.':'In the import review you can add a single game right away (“Add this game now”), and if you close the screen by mistake you can resume the import where you left off.','Arreglado: una etiqueta o saga que ya no existe se quedaba seleccionada en el filtro y no se podía quitar.':'Fixed: a tag or series that no longer exists stayed selected in the filter and could not be removed.','Arreglado: el formulario ya no salta mientras escribes la saga.':'Fixed: the form no longer jumps while you type the series.','Arreglado: las novedades de la versión 43 salían en español con la app en inglés.':'Fixed: the version 43 news showed in Spanish with the app in English.','Si no carga: usar una clave de la API de Steam':'If it does not load: use a Steam API key','Es gratuita: entra en steamcommunity.com/dev/apikey con tu cuenta, pon cualquier nombre de dominio y copia la clave (32 caracteres). Solo se usa para leer tu biblioteca y se guarda en este dispositivo.':'It is free: go to steamcommunity.com/dev/apikey with your account, enter any domain name and copy the key (32 characters). It is only used to read your library and is stored on this device.','Clave de la API de Steam (opcional)':'Steam API key (optional)','Steam no ha aceptado esa clave de la API. Revísala o déjala en blanco.':'Steam did not accept that API key. Check it or leave it blank.','Steam no ha respondido. Prueba otra vez en un rato o usa una clave de la API (opción de abajo).':'Steam did not respond. Try again in a while or use an API key (option below).'});
 Object.assign(EN, {
   'Nuevo «Recomendar por enlace» en la selección múltiple: elige juegos (o «Todos» en una lista o colección), pon nombre y mensaje, y comparte el texto con un enlace corto y una imagen de la app. Quien lo abra ve la lista, marca los que quiere y los añade donde prefiera (por ejemplo a Deseados). Hay que volver a pegar worker.js en Cloudflare para que el enlace sea corto; sin eso se usa el largo.':'New “Recommend by link” in multi-select: pick games (or “All” in a list or collection), add a name and message, and share the text with a short link and an app image. Whoever opens it sees the list, ticks what they want and adds it wherever they prefer (for example to Wishlist). You need to paste worker.js into Cloudflare again for the link to be short; without it the long one is used.',
@@ -1605,10 +1599,10 @@ function fitChips(){   // una línea si cabe; si no, la plataforma arriba (puede
 }
 window.addEventListener('resize', () => requestAnimationFrame(fitChips));
 const actOf = g => g.status === 'playing' ? ['done', 'Completar', IC.done] : g.status === 'done' ? ['playing', 'Rejugar', IC.playing] : g.status === 'dropped' ? ['playing', 'Reintentar', IC.playing] : g.status === 'wish' ? ['backlog', 'Al backlog', IC.backlog] : ['playing', 'Jugar', IC.playing];
-function cardHTML(g, showSt){
+function cardHTML(g, showSt, pos){
   const st = ST[g.status], act = actOf(g), sel = UI.selecting && UI.sel.has(g.id);
-  return `<article class="card${sel ? ' sel' : ''}${g.crown ? ' cr' : ''}" data-id="${g.id}" style="--c:${st.c}">
-    <div class="cover" data-act="open">${coverHTML(g)}<span class="ck"></span>${g.crown ? `<span class="crown" title="Coronado" aria-label="Coronado">${CROWN_IC}</span>` : ''}${(sl => sl ? `<span class="sale" data-notr title="${esc(saleTip(sl))}">−${sl.d}%</span>` : '')(saleOf(g))}${showSt ? `<span class="badge">${st.label}</span>` : ''}${g.rating ? `<span class="rate">★ ${g.rating}</span>` : ''}${chipHTML(g)}</div>
+  return `<article class="card${sel ? ' sel' : ''}${g.crown ? ' cr' : ''}${pos ? ' hp' : ''}" data-id="${g.id}" style="--c:${st.c}">
+    <div class="cover" data-act="open">${coverHTML(g)}<span class="ck"></span>${pos ? `<span class="pos" data-act="pos" data-notr title="Cambiar de posición" aria-label="Posición ${pos}">${pos}</span>` : ''}${g.crown ? `<span class="crown" title="Coronado" aria-label="Coronado">${CROWN_IC}</span>` : ''}${(sl => sl ? `<span class="sale" data-notr title="${esc(saleTip(sl))}">−${sl.d}%</span>` : '')(saleOf(g))}${showSt ? `<span class="badge">${st.label}</span>` : ''}${g.rating ? `<span class="rate">★ ${g.rating}</span>` : ''}${chipHTML(g)}</div>
     <div class="meta">
       <h3 data-act="open">${esc(g.title)}</h3>
       <div class="pg"><div class="bar" role="slider" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.progress}"><i style="width:${g.progress}%"></i></div><span class="pct">${progTxt(g)}</span></div>
@@ -1617,18 +1611,6 @@ function cardHTML(g, showSt){
         <button class="more" data-act="open" aria-label="Detalles">⋯</button></div>
     </div></article>`;
 }
-function rowHTML(g, i, showSt){   // vista compacta de «Mi orden»
-  const st = ST[g.status], act = actOf(g), next = i === 0 && g.status === 'backlog';
-  const sub = [showSt ? st.label : '', platTxt(g), hrsChip(g), g.progress ? progTxt(g, ' ') : ''].filter(Boolean).join(' · ');
-  return `<div class="row2" data-id="${g.id}" style="--c:${st.c}">
-    <span class="pos">${i + 1}</span>
-    <div class="rth" data-act="open">${coverHTML(g)}</div>
-    <div class="rt" data-act="open"><b>${esc(g.title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${next ? '<span class="nxt">Siguiente</span>' : ''}</div>
-    <button class="rb" data-act="top" aria-label="Subir al principio" title="Subir al principio">⤒</button>
-    <button class="rb" data-act="move" data-to="${act[0]}" aria-label="${act[1]}" title="${act[1]}">${act[2]}</button>
-    <span class="hd" aria-label="Arrastrar para ordenar" title="Arrastrar para ordenar">⠿</span></div>`;
-}
-
 const okey = g => Number.isFinite(g.order) ? g.order : g.added;   // sin orden propio, manda la fecha de alta
 const PRG_ST = {done:0, playing:1, hold:2, dropped:3, wish:4, backlog:5};
 const SORTS = {
@@ -1736,13 +1718,13 @@ function render(){
   // lista
   const items = viewItems(), listMode = curSort() === 'manual';
   if (UI.selecting) UI.sel = new Set([...UI.sel].filter(id => items.some(g => g.id === id)));
-  const grid = $('#grid'); grid.className = 'grid' + (listMode ? ' list' : '');
-  grid.innerHTML = items.map((g, i) => listMode ? rowHTML(g, i, !!q || isCol(UI.tab)) : cardHTML(g, !!q || isCol(UI.tab))).join(''); fitChips(); requestAnimationFrame(fitChips);
+  const grid = $('#grid'); grid.className = 'grid';
+  grid.innerHTML = items.map((g, i) => cardHTML(g, !!q || isCol(UI.tab), listMode ? i + 1 : 0)).join(''); fitChips(); requestAnimationFrame(fitChips);
   const tot = q ? 0 : list().filter(g => inTab(g, UI.tab)).length, fl = !q && items.length !== tot;
   $('#count').textContent = (fl ? items.length + ' de ' + tot : items.length) + (items.length === 1 && !fl ? ' juego' : ' juegos');
   $('#sec').style.setProperty('--c', q ? 'var(--accent)' : tabInfo(UI.tab).c);
   $('#fClr').hidden = !(UI.plat || tgOn() || sgOn() || UI.dur || UI.sale || (UI.year && UI.tab === 'done'));
-  const bs = $('#btnSel'); bs.hidden = listMode || !items.length; bs.textContent = UI.selecting ? 'Listo' : 'Seleccionar';
+  const bs = $('#btnSel'); bs.hidden = !items.length; bs.textContent = UI.selecting ? 'Listo' : 'Seleccionar';
   updateSelBar(); scheduleMore();
   $('#empty').innerHTML = items.length ? '' : (q
     ? `<div class="empty">${EMPTY_IC}<b>Sin resultados</b>No hay juegos tuyos con ese nombre.</div>`
@@ -1961,7 +1943,7 @@ $('#grid').addEventListener('click', e => {
   const el = a.closest('[data-id]'); const g = el && D.games[el.dataset.id]; if (!g) return;
   if (a.dataset.act === 'open') openDetail(g);
   else if (a.dataset.act === 'move') setStatus(g, a.dataset.to);
-  else if (a.dataset.act === 'top') moveToTop(g);
+  else if (a.dataset.act === 'pos') openOrder(g);
 });
 $('#grid').addEventListener('error', e => {   // portada rota → marcador de posición
   if (e.target.tagName !== 'IMG' || e.target.dataset.px === '1') return;   // «1»: se está reintentando por el Worker
@@ -1978,7 +1960,7 @@ $('#grid').addEventListener('error', e => {   // portada rota → marcador de po
   const lpClear = () => { clearTimeout(lp); lp = null; };
   $('#grid').addEventListener('pointerdown', e => {   // pulsación larga en una portada: entra en modo selección con ese juego marcado
     const cv = e.target.closest('.card .cover, .card h3');
-    if (!cv || UI.selecting || e.pointerType === 'mouse' || curSort() === 'manual') return;
+    if (!cv || UI.selecting || e.pointerType === 'mouse' || e.target.closest('.pos')) return;
     const id = cv.closest('.card').dataset.id; lx = e.clientX; ly = e.clientY; lpClear();
     lp = setTimeout(() => { lp = null; window.lpFired = Date.now(); try { navigator.vibrate && navigator.vibrate(15); } catch(_){} UI.selecting = true; UI.sel.add(id); render(); }, 500);
   });
@@ -1996,29 +1978,52 @@ $('#grid').addEventListener('error', e => {   // portada rota → marcador de po
   $('#grid').addEventListener('pointercancel', () => { if (!drag) return; drag = null; render(); });
 })();
 
-// arrastrar para ordenar («Mi orden»)
+// «Mi orden»: tocar el número abre el selector de posición; mantenerlo pulsado y arrastrar mueve la tarjeta
+function openOrder(g){
+  const items = viewItems(), i = items.findIndex(x => x.id === g.id), n = items.length;
+  const others = items.filter(x => x.id !== g.id), go = idx => { closeSheet(); moveOrder(g, Math.max(0, Math.min(others.length, idx)), others); render(); };
+  openSheet(`<div class="top"><h2>Posición de «${esc(g.title)}»</h2><button id="x">Cerrar</button></div><div class="ordsh"><p style="color:var(--mute);margin:4px 0 0">Ahora: ${i + 1} de ${n}</p>
+    <button class="opt" data-o="top" ${i === 0 ? 'disabled' : ''}>⤒ Al principio</button><button class="opt" data-o="up" ${i === 0 ? 'disabled' : ''}>↑ Subir una posición</button>
+    <button class="opt" data-o="down" ${i === n - 1 ? 'disabled' : ''}>↓ Bajar una posición</button><button class="opt" data-o="end" ${i === n - 1 ? 'disabled' : ''}>⤓ Al final</button>
+    <div class="go2"><input id="ordn" type="number" inputmode="numeric" min="1" max="${n}" placeholder="Posición (1–${n})"><button id="ordgo">Mover</button></div></div>`);
+  $('#x').onclick = closeSheet;
+  $('#sheet').querySelector('.ordsh').addEventListener('click', e => {
+    const b = e.target.closest('[data-o]'); if (b){ const o = b.dataset.o; go(o === 'top' ? 0 : o === 'up' ? i - 1 : o === 'down' ? i + 1 : others.length); return; }
+    if (e.target.id === 'ordgo'){ const v = parseInt($('#ordn').value, 10); if (v >= 1 && v <= n) go(v - 1); }
+  });
+}
 (function(){
-  let d = null; const grid = $('#grid'), main = $('#main');
-  const others = () => [...grid.children].filter(r => r !== d.row);
-  const target = cy => { const o = others(); let idx = 0; for (const r of o){ const b = r.getBoundingClientRect(); if (b.top + b.height / 2 < cy) idx++; } return {o, idx}; };
-  const mark = (o, idx) => { grid.querySelectorAll('.over,.overend').forEach(n => n.classList.remove('over', 'overend')); if (idx < o.length) o[idx].classList.add('over'); else if (o.length) o[o.length - 1].classList.add('overend'); };
+  let d = null, lp = 0; const grid = $('#grid'), main = $('#main');
+  const cards = () => [...grid.querySelectorAll('.card')].filter(c => c !== d.card);
+  const target = (cx, cy) => {   // índice de destino: la tarjeta cuyo centro queda más cerca del puntero
+    const o = cards(); let best = 0, bd = Infinity;
+    o.forEach((c, k) => { const r = c.getBoundingClientRect(), dd = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy); if (dd < bd){ bd = dd; best = k; } });
+    const r = o[best] && o[best].getBoundingClientRect(); const after = r && (cy > r.bottom || (cy > r.top && cx > r.left + r.width / 2));
+    return {o, idx: o.length ? best + (after ? 1 : 0) : 0};
+  };
+  const mark = (o, idx) => { grid.querySelectorAll('.over').forEach(n => n.classList.remove('over')); const t = o[Math.min(idx, o.length - 1)]; if (t) t.classList.add('over'); };
+  const start = (e, p) => { const card = p.closest('.card'); try { p.setPointerCapture(e.pointerId); } catch(_){} d = {card, x0:e.clientX, y0:e.clientY, s0:main.scrollTop, cx:e.clientX, cy:e.clientY}; card.classList.add('drag'); try { navigator.vibrate && navigator.vibrate(12); } catch(_){} };
   grid.addEventListener('pointerdown', e => {
-    const h = e.target.closest('.hd'); if (!h) return; e.preventDefault();
-    const row = h.closest('.row2'); h.setPointerCapture(e.pointerId);
-    d = {row, y0:e.clientY, s0:main.scrollTop, from:[...grid.children].indexOf(row)}; row.classList.add('drag');
+    const p = e.target.closest('.pos'); if (!p || UI.selecting) return;
+    const sx = e.clientX, sy = e.clientY; clearTimeout(lp);
+    const cancel = () => { clearTimeout(lp); p.removeEventListener('pointerup', cancel); p.removeEventListener('pointermove', mv); };
+    const mv = ev => { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) cancel(); };
+    p.addEventListener('pointerup', cancel); p.addEventListener('pointermove', mv);
+    lp = setTimeout(() => { cancel(); window.lpFired = Date.now(); start(e, p); }, 350);
   });
   grid.addEventListener('pointermove', e => {
-    if (!d) return;
+    if (!d) return; d.cx = e.clientX; d.cy = e.clientY;
     const mr = main.getBoundingClientRect(); if (e.clientY < mr.top + 70) main.scrollTop -= 14; else if (e.clientY > mr.bottom - 70) main.scrollTop += 14;
-    d.row.style.transform = `translateY(${e.clientY - d.y0 + (main.scrollTop - d.s0)}px)`;
-    const b = d.row.getBoundingClientRect(), t = target(b.top + b.height / 2); mark(t.o, t.idx);
+    d.card.style.transform = `translate(${e.clientX - d.x0}px,${e.clientY - d.y0 + (main.scrollTop - d.s0)}px)`;
+    const t = target(e.clientX, e.clientY); mark(t.o, t.idx);
   });
   const end = commit => {
     if (!d) return; const x = d; d = null;
-    const b = x.row.getBoundingClientRect(), t = (() => { d = x; const r = target(b.top + b.height / 2); d = null; return r; })();
-    x.row.classList.remove('drag'); x.row.style.transform = ''; grid.querySelectorAll('.over,.overend').forEach(n => n.classList.remove('over', 'overend'));
-    const g = D.games[x.row.dataset.id];
-    if (commit && g && t.idx !== x.from) moveOrder(g, t.idx, t.o.map(r => D.games[r.dataset.id]).filter(Boolean)); else render();
+    const t = (() => { d = x; const r = target(x.cx, x.cy); d = null; return r; })();
+    x.card.classList.remove('drag'); x.card.style.transform = ''; grid.querySelectorAll('.over').forEach(n => n.classList.remove('over'));
+    const g = D.games[x.card.dataset.id], from = [...grid.querySelectorAll('.card')].indexOf(x.card);
+    window.lpFired = Date.now();
+    if (commit && g && t.idx !== from) moveOrder(g, t.idx, t.o.map(r => D.games[r.dataset.id]).filter(Boolean)); render();
   };
   grid.addEventListener('pointerup', () => end(true));
   grid.addEventListener('pointercancel', () => end(false));
@@ -2469,9 +2474,9 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     <div class="hint" style="margin-top:4px">Toca la mitad izquierda de una estrella para media nota (p. ej. 2,5).</div>
     <label>Partidas<button class="mini" id="dra">+ Añadir partida</button></label>
     <div class="runs" id="druns">${g.runs.length ? `<div class="run hd"><span></span><span>Empezada</span><span>Terminada</span><span></span></div>` + g.runs.map((r, i) => { const last = i === g.runs.length - 1; return `<div class="run" data-i="${i}"><b>${i + 1}</b><input type="date"${last ? ' id="dd1"' : ''} data-k="s" value="${esc(r.s)}" aria-label="Empezada"><input type="date"${last ? ' id="dd2"' : ''} data-k="f" value="${esc(r.f)}" aria-label="Terminada"><button type="button" class="mini" data-rx="${i}" aria-label="Quitar partida ${i + 1}">✕</button></div>`; }).join('') : '<div class="hint" style="margin:0">Sin fechas todavía: se rellenan solas al empezar o completar el juego.</div>'}</div>
-    <div class="two">
+    <div class="two" style="align-items:flex-end">
       <div><label>Horas jugadas</label><input id="dpy" type="number" min="0" step="0.5" value="${g.played || ''}" placeholder="0"></div>
-      <div style="margin:22px 0 0"><button id="dsh" type="button">Traer horas de Steam</button></div>
+      <div><button id="dsh" type="button" style="width:100%;margin:0;padding:10px 12px;border-radius:12px">Traer horas de Steam</button></div>
     </div>
     ${(sl => sl ? `<div class="status-line ok" data-notr>${esc(L('En oferta', 'On sale'))}: ${esc(saleTip(sl))}</div>` : '')(saleOf(g))}
     ${g.steam ? `<a class="link" target="_blank" rel="noopener" href="${steamUrl(g.steam)}">Ver en Steam ↗</a>${g.status === 'wish' ? ` <a class="link" target="_blank" rel="noopener" href="https://steamdb.info/app/${g.steam}/">Historial de precios en SteamDB ↗</a>` : ''}` : ''}
@@ -2630,7 +2635,7 @@ function openRandom(skipId, keep){
 const MONTHS = LANG === 'en' ? MES_EN : ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 let statsYear = new Date().getFullYear();
 function yearStats(y){
-  const done = list().filter(g => g.status === 'done' && (g.finished || '').startsWith(String(y)));
+  const done = list().filter(g => g.status === 'done' && (g.finished || '').startsWith(String(y)) && !(g.started && g.started === g.finished));   // empezado y terminado el mismo día = casi seguro una importación antigua
   const rated = done.filter(g => g.rating);
   const byPlat = {}; done.forEach(g => { const p = g.platform || 'Sin plataforma'; byPlat[p] = (byPlat[p] || 0) + 1; });
   const topPlat = Object.entries(byPlat).sort((a, b) => b[1] - a[1])[0] || null;
@@ -4000,9 +4005,13 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 51;
+const APP_VER = 52;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:52, items:[
+    '«Mi orden» ahora se ve como una lista normal, con las mismas tarjetas. Cada juego lleva su número de posición arriba a la izquierda: tócalo para elegir «Al principio», subir, bajar, «Al final» o escribir la posición exacta, o mantenlo pulsado y arrastra la tarjeta a su sitio.',
+    'Estadísticas: los juegos con la misma fecha de inicio y de fin ya no cuentan en el año (suelen ser importaciones antiguas).'
+  ]},
   {v:51, items:[
     'Ofertas de Steam (opcional, en Ajustes → Steam): los juegos de Deseados con ID de Steam muestran una etiqueta verde con el descuento, sale un aviso al abrir la app (como mucho una vez al día), hay un filtro «En oferta» y puedes elegir el país de los precios.',
     'Nuevo botón «Buscar en Steam mis deseados sin vincular»: propone el juego de Steam que corresponde a los deseados que no vienen de Steam para poder vigilar sus ofertas.',

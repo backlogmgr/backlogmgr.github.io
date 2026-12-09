@@ -2,6 +2,10 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 52
+- «Mi orden» ahora se ve como una lista normal, con las mismas tarjetas. Cada juego lleva su número de posición arriba a la izquierda: tócalo para elegir «Al principio», subir, bajar, «Al final» o escribir la posición exacta, o mantenlo pulsado y arrastra la tarjeta a su sitio.
+- Estadísticas: los juegos con la misma fecha de inicio y de fin ya no cuentan en el año (suelen ser importaciones antiguas).
+
 ## Versión 51
 - Ofertas de Steam (opcional, en Ajustes → Steam): los juegos de Deseados con ID de Steam muestran una etiqueta verde con el descuento, sale un aviso al abrir la app (como mucho una vez al día), hay un filtro «En oferta» y puedes elegir el país de los precios.
 - Nuevo botón «Buscar en Steam mis deseados sin vincular»: propone el juego de Steam que corresponde a los deseados que no vienen de Steam para poder vigilar sus ofertas.
