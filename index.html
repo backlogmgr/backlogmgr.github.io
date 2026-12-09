@@ -251,8 +251,15 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 .reto button{margin-top:10px}
 #gform{display:flex;gap:8px;margin-top:10px}#gform[hidden]{display:none}#gform input{flex:1;min-width:0}#gform button{margin:0}
 .sec .tbtn{margin-left:auto;align-self:center;padding:6px 14px;font-size:13px;font-weight:600;background:var(--panel)}
+.strow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.strow small{color:var(--mute)}.stbt{display:flex;gap:6px}
+.abbox{margin:6px 0}.abrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.dsec{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.dsec>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.dsec>summary::-webkit-details-marker{display:none}.dsec>summary::after{content:"▾";color:var(--mute);transition:transform .2s}.dsec[open]>summary::after{transform:rotate(180deg)}
+.dsec>.dsb{padding:0 14px 14px}.dsec>.dsb>label:first-child{margin-top:0}
 .card .pos{position:absolute;left:7px;top:7px;z-index:5;min-width:28px;height:28px;padding:0 7px;display:grid;place-items:center;border-radius:14px;background:var(--grad);color:#fff;font-weight:800;font-size:13px;box-shadow:0 0 0 1.5px #fff9,0 2px 6px #0006;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 .card.hp .sale{top:41px}
+.card.hp{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .selecting .card .pos{display:none}.selecting .card.hp .sale{top:7px}
 .card.drag{position:relative;z-index:8;box-shadow:0 14px 34px var(--shadow);transition:none;opacity:.92}
 .card.over{outline:3px dashed var(--accent);outline-offset:-3px}
@@ -772,6 +779,8 @@ Object.assign(EN, {'Ofertas de Steam (opcional, en Ajustes → Steam): los juego
 Object.assign(EN, {'Importar desde Steam':'Import from Steam','Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.':'Type your profile name, your 17-digit ID or paste your profile link. Your profile and “Game details” must be set to Public.','Perfil de Steam':'Steam profile','Traer mi biblioteca':'Fetch my library','Leyendo tu biblioteca…':'Reading your library…','Desde un archivo o texto':'From a file or text','Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.':'Type your profile name, your 17-digit ID or your profile link.','Tu biblioteca de Steam está vacía.':'Your Steam library is empty.','Primero pon la dirección del Worker.':'First set the Worker address.','El Worker todavía no admite Steam: pega el nuevo worker.js en Cloudflare.':'The Worker does not support Steam yet: paste the new worker.js into Cloudflare.','Tu perfil o los «Detalles del juego» no están en Público: cámbialo en Steam → Privacidad.':'Your profile or “Game details” are not Public: change it in Steam → Privacy.','No he encontrado ese perfil de Steam.':'I could not find that Steam profile.','Steam no ha respondido. Prueba otra vez en un rato.':'Steam did not respond. Try again in a while.','Parece una banda sonora, demo o herramienta':'Looks like a soundtrack, demo or tool','Qué importar':'What to import','Toda la biblioteca':'Whole library','Solo los que has jugado':'Only games you have played','Solo los que no has jugado':'Only unplayed games','Quitados a mano':'Removed by hand','Cumplen una saga o etiqueta de arriba, pero los has sacado de esta colección. Toca uno para devolverlo.':'They match a saga or tag above, but you took them out of this collection. Tap one to put it back.'});
 Object.assign(EN, {'Este juego todavía no está añadido. ¿Descartar los cambios?':'This game has not been added yet. Discard the changes?','Añadir este juego ahora':'Add this game now','Retomarla':'Resume it','Descartarla':'Discard it'});
 Object.assign(EN, {'«Mi orden» ahora se ve como una lista normal, con las mismas tarjetas. Cada juego lleva su número de posición arriba a la izquierda: tócalo para elegir «Al principio», subir, bajar, «Al final» o escribir la posición exacta, o mantenlo pulsado y arrastra la tarjeta a su sitio.':'Mi orden now looks like a normal list, with the same cards. Each game has its position number at the top left: tap it to choose “To the top”, up, down, “To the bottom” or type the exact position, or hold it and drag the card into place.','Estadísticas: los juegos con la misma fecha de inicio y de fin ya no cuentan en el año (suelen ser importaciones antiguas).':'Statistics: games with the same start and finish date no longer count towards the year (they are usually old imports).','Posición de':'Position of','Al principio':'To the top','Subir una posición':'Move up one','Bajar una posición':'Move down one','Al final':'To the bottom','Mover':'Move','Cambiar de posición':'Change position'});
+Object.assign(EN, {'Partidas y valoración':'Runs and rating','Horas y duración':'Hours and length','Saga, etiquetas y colecciones':'Series, tags and collections','Copia automática en este dispositivo (una al día, las últimas 7)':'Automatic backup on this device (one a day, the last 7)','Avisar de los juegos de «Jugando» sin tocar en 3 semanas':'Warn about “Playing” games untouched for 3 weeks','Se guardan en este navegador: sirven para deshacer un error, pero no si borras los datos del navegador. Para eso exporta una copia a un archivo.':'They are stored in this browser: they help undo a mistake, but not if you clear the browser data. For that, export a backup to a file.','Mantén pulsada una tarjeta para moverla; toca el número para elegir su posición':'Hold a card to move it; tap the number to pick its position'});
+Object.assign(EN, {'En «Mi orden», mantén pulsada cualquier parte de una tarjeta para arrastrarla (ya no se activa la selección múltiple); sigues pudiendo tocar el número para elegir la posición.':'In “Mi orden”, hold any part of a card to drag it (multi-select no longer kicks in); you can still tap the number to pick the position.','El detalle del juego ahora tiene secciones plegables (Partidas y valoración, Horas y duración, Saga etiquetas y colecciones), cerradas por defecto, para que sea menos largo.':'The game detail now has collapsible sections (Runs and rating, Hours and length, Series tags and collections), closed by default, so it is less long.','Copia automática en el dispositivo: una al día al abrir la app (las últimas 7), con botón «Restaurar» en Ajustes → Datos y copias, y un aviso suave si llevas más de un mes sin exportar un archivo.':'Automatic backup on the device: one a day when you open the app (the last 7), with a “Restore” button in Settings → Data and backups, and a gentle reminder if it has been over a month since you exported a file.','Aviso de juegos «estancados»: los que llevan 3 semanas en «Jugando» sin tocarse, con botones para pasarlos a En espera, abandonarlos o seguir con ellos (como mucho una vez por semana; se puede desactivar).':'“Stalled” games notice: games that have been in “Playing” untouched for 3 weeks, with buttons to put them on hold, drop them or keep going (at most once a week; can be turned off).','El botón «Traer horas de Steam» queda alineado con el campo de horas jugadas.':'The “Fetch Steam hours” button is now aligned with the hours played field.'});
 Object.assign(EN, {'Importa tu biblioteca de Steam: en «Importar lista» escribe tu perfil (nombre, ID o enlace) y revisa los juegos antes de añadirlos, con sus horas jugadas. Puedes importar solo los jugados o solo los que no has jugado; las bandas sonoras y demos salen sin marcar. Tu perfil y los «Detalles del juego» deben estar en Público.':'Import your Steam library: in “Import list” type your profile (name, ID or link) and review the games before adding them, with their hours played. You can import only the ones you have played or only the unplayed ones; soundtracks and demos come unticked. Your profile and “Game details” must be Public.','Hace falta pegar el nuevo worker.js en Cloudflare para que Steam funcione.':'You need to paste the new worker.js into Cloudflare for Steam to work.','Colecciones por saga o etiqueta: ahora puedes quitar un juego concreto desde su detalle o desde la selección múltiple. Los quitados a mano aparecen en la colección para devolverlos.':'Collections by series or tag: you can now remove a single game from its detail or from multi-select. The ones removed by hand show up in the collection so you can put them back.','Steam: si la lectura normal no funciona, puedes usar una clave gratuita de la API de Steam (opción desplegable en «Importar lista»), y los errores ahora dicen qué ha pasado.':'Steam: if the normal read does not work, you can use a free Steam API key (collapsible option in “Import list”), and errors now say what happened.','La barra de abajo vuelve a mostrar cuántos juegos hay en cada lista.':'The bottom bar shows how many games are in each list again.','Al editar un juego antes de añadirlo, los botones «Añadir» quedan siempre visibles abajo, y «Cancelar» te pregunta antes de descartar lo que hayas cambiado.':'When you edit a game before adding it, the “Add” buttons stay visible at the bottom, and “Cancel” asks before discarding your changes.','En la revisión de una importación puedes añadir un juego concreto al momento («Añadir este juego ahora»), y si cierras la pantalla por error puedes retomar la importación donde estabas.':'In the import review you can add a single game right away (“Add this game now”), and if you close the screen by mistake you can resume the import where you left off.','Arreglado: una etiqueta o saga que ya no existe se quedaba seleccionada en el filtro y no se podía quitar.':'Fixed: a tag or series that no longer exists stayed selected in the filter and could not be removed.','Arreglado: el formulario ya no salta mientras escribes la saga.':'Fixed: the form no longer jumps while you type the series.','Arreglado: las novedades de la versión 43 salían en español con la app en inglés.':'Fixed: the version 43 news showed in Spanish with the app in English.','Si no carga: usar una clave de la API de Steam':'If it does not load: use a Steam API key','Es gratuita: entra en steamcommunity.com/dev/apikey con tu cuenta, pon cualquier nombre de dominio y copia la clave (32 caracteres). Solo se usa para leer tu biblioteca y se guarda en este dispositivo.':'It is free: go to steamcommunity.com/dev/apikey with your account, enter any domain name and copy the key (32 characters). It is only used to read your library and is stored on this device.','Clave de la API de Steam (opcional)':'Steam API key (optional)','Steam no ha aceptado esa clave de la API. Revísala o déjala en blanco.':'Steam did not accept that API key. Check it or leave it blank.','Steam no ha respondido. Prueba otra vez en un rato o usa una clave de la API (opción de abajo).':'Steam did not respond. Try again in a while or use an API key (option below).'});
 Object.assign(EN, {
   'Nuevo «Recomendar por enlace» en la selección múltiple: elige juegos (o «Todos» en una lista o colección), pon nombre y mensaje, y comparte el texto con un enlace corto y una imagen de la app. Quien lo abra ve la lista, marca los que quiere y los añade donde prefiera (por ejemplo a Deseados). Hay que volver a pegar worker.js en Cloudflare para que el enlace sea corto; sin eso se usa el largo.':'New “Recommend by link” in multi-select: pick games (or “All” in a list or collection), add a name and message, and share the text with a short link and an app image. Whoever opens it sees the list, ticks what they want and adds it wherever they prefer (for example to Wishlist). You need to paste worker.js into Cloudflare again for the link to be short; without it the long one is used.',
@@ -1726,6 +1735,7 @@ function render(){
   $('#fClr').hidden = !(UI.plat || tgOn() || sgOn() || UI.dur || UI.sale || (UI.year && UI.tab === 'done'));
   const bs = $('#btnSel'); bs.hidden = !items.length; bs.textContent = UI.selecting ? 'Listo' : 'Seleccionar';
   updateSelBar(); scheduleMore();
+  if (listMode && items.length > 1 && !S.ordHint){ S.ordHint = 1; saveS(); toast(L('Mantén pulsada una tarjeta para moverla; toca el número para elegir su posición', 'Hold a card to move it; tap the number to pick its position')); }
   $('#empty').innerHTML = items.length ? '' : (q
     ? `<div class="empty">${EMPTY_IC}<b>Sin resultados</b>No hay juegos tuyos con ese nombre.</div>`
     : `<div class="empty">${EMPTY_IC}<b>Aquí no hay nada todavía</b>${isCust(UI.tab) ? 'Esta colección está vacía: añade sagas o etiquetas con «Editar», o juegos sueltos desde su detalle.' : UI.tab === 'crown' ? 'Corona los juegos que has completado al 100 % desde su detalle.' : UI.tab === 'casual' ? 'Marca como casual los juegos de rato suelto desde su detalle.' : `Pulsa + para añadir un juego a «${TB[UI.tab].label}».`}</div>`);
@@ -1960,7 +1970,7 @@ $('#grid').addEventListener('error', e => {   // portada rota → marcador de po
   const lpClear = () => { clearTimeout(lp); lp = null; };
   $('#grid').addEventListener('pointerdown', e => {   // pulsación larga en una portada: entra en modo selección con ese juego marcado
     const cv = e.target.closest('.card .cover, .card h3');
-    if (!cv || UI.selecting || e.pointerType === 'mouse' || e.target.closest('.pos')) return;
+    if (!cv || UI.selecting || e.pointerType === 'mouse' || curSort() === 'manual') return;
     const id = cv.closest('.card').dataset.id; lx = e.clientX; ly = e.clientY; lpClear();
     lp = setTimeout(() => { lp = null; window.lpFired = Date.now(); try { navigator.vibrate && navigator.vibrate(15); } catch(_){} UI.selecting = true; UI.sel.add(id); render(); }, 500);
   });
@@ -2002,15 +2012,17 @@ function openOrder(g){
     return {o, idx: o.length ? best + (after ? 1 : 0) : 0};
   };
   const mark = (o, idx) => { grid.querySelectorAll('.over').forEach(n => n.classList.remove('over')); const t = o[Math.min(idx, o.length - 1)]; if (t) t.classList.add('over'); };
-  const start = (e, p) => { const card = p.closest('.card'); try { p.setPointerCapture(e.pointerId); } catch(_){} d = {card, x0:e.clientX, y0:e.clientY, s0:main.scrollTop, cx:e.clientX, cy:e.clientY}; card.classList.add('drag'); try { navigator.vibrate && navigator.vibrate(12); } catch(_){} };
+  const start = (e, p) => { const card = p; try { p.setPointerCapture(e.pointerId); } catch(_){} d = {card, x0:e.clientX, y0:e.clientY, s0:main.scrollTop, cx:e.clientX, cy:e.clientY}; card.classList.add('drag'); try { navigator.vibrate && navigator.vibrate(12); } catch(_){} };
   grid.addEventListener('pointerdown', e => {
-    const p = e.target.closest('.pos'); if (!p || UI.selecting) return;
+    if (UI.selecting || curSort() !== 'manual' || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const p = e.target.closest('.card'); if (!p || e.target.closest('.bar, button, a, input')) return;
     const sx = e.clientX, sy = e.clientY; clearTimeout(lp);
-    const cancel = () => { clearTimeout(lp); p.removeEventListener('pointerup', cancel); p.removeEventListener('pointermove', mv); };
+    const cancel = () => { clearTimeout(lp); p.removeEventListener('pointerup', cancel); p.removeEventListener('pointermove', mv); p.removeEventListener('pointercancel', cancel); };
     const mv = ev => { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) cancel(); };
-    p.addEventListener('pointerup', cancel); p.addEventListener('pointermove', mv);
-    lp = setTimeout(() => { cancel(); window.lpFired = Date.now(); start(e, p); }, 350);
+    p.addEventListener('pointerup', cancel); p.addEventListener('pointermove', mv); p.addEventListener('pointercancel', cancel);
+    lp = setTimeout(() => { cancel(); window.lpFired = Date.now(); start(e, p); }, 380);
   });
+  document.addEventListener('touchmove', e => { if (d && e.cancelable) e.preventDefault(); }, {passive:false});   // con la tarjeta agarrada, el dedo no desplaza la página
   grid.addEventListener('pointermove', e => {
     if (!d) return; d.cx = e.clientX; d.cy = e.clientY;
     const mr = main.getBoundingClientRect(); if (e.clientY < mr.top + 70) main.scrollTop -= 14; else if (e.clientY > mr.bottom - 70) main.scrollTop += 14;
@@ -2442,7 +2454,11 @@ function openSelCols(){
     else { const c = colById(it.k.slice(2)); gs().forEach(g => colToggleGame(c, g.id, on)); D.meta.updated = Date.now(); }
     save(); render(); paint(); };
 }
+/* secciones plegables del detalle: cerradas por defecto; durante la sesión se recuerda lo que abres */
+const DSEC = {};
+const DS = (k, title, html) => `<details class="dsec" data-k="${k}"${DSEC[k] || window.__DSEC === 1 ? ' open' : ''}><summary>${esc(title)}</summary><div class="dsb">${html}</div></details>`;
 function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin añadir
+  for (const k of Object.keys(DSEC)) delete DSEC[k];
   if (draft) DRAFTS.add(g);
   const snap = draft ? JSON.stringify(g) : '';   // para avisar antes de descartar un juego editado que aún no se ha añadido
   const draw = () => {
@@ -2468,13 +2484,13 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     <div class="pcfg"><input id="dch" type="number" inputmode="numeric" min="0" max="${g.cht || 999}" value="${g.chd || ''}" placeholder="0" aria-label="Capítulos hechos"><span>de</span><input id="dct" type="number" inputmode="numeric" min="0" max="999" value="${g.cht || ''}" placeholder="—" aria-label="Capítulos totales"><span>capítulos</span></div>
     <div class="hint ctr">Pon cuántos capítulos tiene el juego y cuántos llevas: el progreso se calcula solo.</div>`}
     <div class="chk2" id="dfl"><button type="button" class="cflag${g.crown ? ' on' : ''}" data-flag="crown">${CROWN_IC}Coronado</button><button type="button" class="cflag${g.casual ? ' on' : ''}" data-flag="casual">${IC.casual}Casual</button></div>
-    ${custCols().length ? `<label>Mis colecciones</label><div class="tags" id="dcols">${custCols().map(c => `<button type="button" data-cid="${esc(c.id)}" class="${colHas(c, g) ? 'on' : ''}" style="--c:${c.c}">${esc(c.name)}</button>`).join('')}</div>` : ''}
-    <label>Valoración</label>
+    ${DS('rate', 'Partidas y valoración', `<label>Valoración</label>
     <div class="stars" id="dstars">${[1, 2, 3, 4, 5].map(n => `<button data-r="${n}" class="${g.rating >= n ? 'on' : g.rating === n - 0.5 ? 'half' : ''}" aria-label="${n} de 5"><span>★</span></button>`).join('')}</div>
     <div class="hint" style="margin-top:4px">Toca la mitad izquierda de una estrella para media nota (p. ej. 2,5).</div>
     <label>Partidas<button class="mini" id="dra">+ Añadir partida</button></label>
     <div class="runs" id="druns">${g.runs.length ? `<div class="run hd"><span></span><span>Empezada</span><span>Terminada</span><span></span></div>` + g.runs.map((r, i) => { const last = i === g.runs.length - 1; return `<div class="run" data-i="${i}"><b>${i + 1}</b><input type="date"${last ? ' id="dd1"' : ''} data-k="s" value="${esc(r.s)}" aria-label="Empezada"><input type="date"${last ? ' id="dd2"' : ''} data-k="f" value="${esc(r.f)}" aria-label="Terminada"><button type="button" class="mini" data-rx="${i}" aria-label="Quitar partida ${i + 1}">✕</button></div>`; }).join('') : '<div class="hint" style="margin:0">Sin fechas todavía: se rellenan solas al empezar o completar el juego.</div>'}</div>
-    <div class="two" style="align-items:flex-end">
+    `)}
+    ${DS('hours', 'Horas y duración', `<div class="two" style="align-items:flex-end">
       <div><label>Horas jugadas</label><input id="dpy" type="number" min="0" step="0.5" value="${g.played || ''}" placeholder="0"></div>
       <div><button id="dsh" type="button" style="width:100%;margin:0;padding:10px 12px;border-radius:12px">Traer horas de Steam</button></div>
     </div>
@@ -2488,11 +2504,14 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     <div class="btnrow" style="margin-top:8px"><button id="dhs">Buscar horas en HowLongToBeat</button>${hasHltb(g) ? '<button id="dhx">Quitar horas de HowLongToBeat</button>' : ''}</div>
     <div class="hres" id="dhr"></div>
     <a class="link" target="_blank" rel="noopener" href="https://howlongtobeat.com/?q=${encodeURIComponent(g.title)}">Consultar duración en HowLongToBeat ↗</a>
+    `)}
+    ${DS('tags', 'Saga, etiquetas y colecciones', `${custCols().length ? `<label>Mis colecciones</label><div class="tags" id="dcols">${custCols().map(c => `<button type="button" data-cid="${esc(c.id)}" class="${colHas(c, g) ? 'on' : ''}" style="--c:${c.c}">${esc(c.name)}</button>`).join('')}</div>` : ''}
     <label>Saga</label><input id="dsg" maxlength="60" value="${esc(g.saga)}" placeholder="p. ej. The Legend of Zelda" autocomplete="off"><div class="tags" id="dsgs" style="margin-top:8px"></div>
     <label>Etiquetas</label>
     <div class="tags" id="dtags">${g.tags.map(t => tagChip(t, 'on', ' ✕')).join('') || '<span class="hint" style="margin:0">Sin etiquetas</span>'}</div>
     <input id="dtn" placeholder="Buscar o crear etiquetas (puedes separar varias con comas)…" maxlength="120" autocomplete="off">
     <div class="tags" id="dsug" style="margin-top:8px"></div>
+    `)}
     <label>${NOTE_LABEL[g.status] || 'Notas'}</label><textarea id="dno" rows="3" placeholder="Opcional">${esc(g.notes)}</textarea>
     ${draft ? `<div class="dbar"><button id="dadd" class="pri">Añadir a «${esc(ST[g.status].label)}»</button><button id="dadd2">Añadir y seguir buscando</button></div>` : `<div class="btnrow"><button id="ddel" class="danger">Eliminar</button></div>
     <div class="hint">Los juegos eliminados van a la papelera (Ajustes → Datos y copias) y se guardan 30 días.</div>`}`);
@@ -2500,6 +2519,7 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
   };
   const lazyDraw = src => setTimeout(() => { if (!$('#dtn') || $('#wrap').hidden) return; const a = document.activeElement; if (!a || a === src || !/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || !$('#sheet').contains(a)) draw(); }, 80);   // si pasas a otro campo, no se redibuja la ficha (así el teclado no se cierra)
   const bind = () => {
+    $('#sheet').querySelectorAll('.dsec').forEach(d => d.addEventListener('toggle', () => { DSEC[d.dataset.k] = d.open; }));
     $('#x').onclick = draft ? () => { if (JSON.stringify(g) !== snap && !confirm('Este juego todavía no está añadido. ¿Descartar los cambios?')) return; DRAFTS.delete(g); draft.back(); } : closeSheet;
     const commit = again => {
       DRAFTS.delete(g); g.updated = Date.now(); D.games[g.id] = g; save(); render(); again ? draft.back() : closeSheet(); toast(`«${g.title}» añadido`);
@@ -3202,6 +3222,10 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
     </div></details>
     <details class="acc" ${which === 'data' ? 'open' : ''}><summary>Datos y copias <small>${list().length} juegos</small></summary><div class="in">
       <div class="btnrow" style="margin-top:0"><button id="exp">Exportar copia</button><button id="imp">Importar copia</button></div>
+      <label class="chk"><input type="checkbox" id="abon" ${S.autoBk !== false ? 'checked' : ''}> Copia automática en este dispositivo (una al día, las últimas 7)</label>
+      <div id="abbox" class="abbox"></div>
+      <label class="chk"><input type="checkbox" id="stallon" ${S.stallOn !== false ? 'checked' : ''}> Avisar de los juegos de «Jugando» sin tocar en 3 semanas</label>
+      <div class="hint">Se guardan en este navegador: sirven para deshacer un error, pero no si borras los datos del navegador. Para eso exporta una copia a un archivo.</div>
       <div class="btnrow" style="margin-top:8px"><button id="impl">Importar lista (txt, CSV, JSON)</button></div>
       ${tplLinks()}
       <input id="impf" type="file" accept=".json,application/json" hidden>
@@ -3213,6 +3237,10 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
   $('#x').onclick = closeSheet;
   renderSyncPanel();
   $('#trashbtn').onclick = openTrash;
+  $('#abon').onchange = e => { S.autoBk = e.target.checked; saveS(); if (S.autoBk) abAuto().then(abPanel); };
+  $('#stallon').onchange = e => { S.stallOn = e.target.checked; saveS(); };
+  abPanel();
+  $('#abbox').onclick = async e => { const b = e.target.closest('[data-rs]'); if (!b) return; const o = (await abAll()).find(x => String(x.t) === b.dataset.rs); if (o) bkAsk(o.j); };
   $('#copyall').onclick = () => copyLists(); if ($('#copycur')) $('#copycur').onclick = () => copyLists(UI.tab);
   $('#themeseg').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.theme = b.dataset.t; saveS(); applyTheme(); openSettings(which); $('#appacc').open = true; };
   $('#langseg').onclick = e => { const b = e.target.closest('[data-l]'); if (!b || b.dataset.l === LANG) return; S.lang = b.dataset.l; saveS(); location.reload(); };
@@ -3244,7 +3272,8 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
     catch(e){ out.innerHTML = `<div class="status-line ko">${esc(e.message)}</div>`; }
   };
   $('#exp').onclick = () => {   // copia COMPLETA: juegos, etiquetas, sagas, colecciones, tier lists, objetivos, juegos de Steam ignorados y ajustes (sin claves ni códigos)
-    const blob = new Blob([JSON.stringify({app:'backlog', version:4, exported:Date.now(), games:Object.fromEntries(Object.entries(D.games).filter(([, g]) => !g.deleted)), meta:D.meta, settings:bkSettings()}, null, 1)], {type:'application/json'});
+    S.lastExport = Date.now(); saveS();
+    const blob = new Blob([JSON.stringify(bkPayload(), null, 1)], {type:'application/json'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
     a.download = 'backlog-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -3267,8 +3296,40 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
   };
 }
 
+/* --- copia automática en este dispositivo (IndexedDB): una al día al abrir la app, las últimas 7 --- */
+const AB_KEEP = 7;
+const abDb = () => new Promise((ok, ko) => { try { const r = indexedDB.open('backlog-auto', 1); r.onupgradeneeded = () => r.result.createObjectStore('b', {keyPath:'t'}); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); } catch(e){ ko(e); } });
+const abReq = (mode, fn) => abDb().then(db => new Promise((ok, ko) => { const tx = db.transaction('b', mode), st = tx.objectStore('b'), r = fn(st); tx.oncomplete = () => { db.close(); ok(r && r.result); }; tx.onerror = tx.onabort = () => { db.close(); ko(tx.error); }; }));
+const abAll = async () => ((await abReq('readonly', st => st.getAll())) || []).sort((a, b) => b.t - a.t);
+async function abAuto(force){
+  if (S.autoBk === false && !force) return null;
+  const gs = list(); if (!gs.length) return null;
+  try {
+    const all = await abAll(), u = Math.max(...gs.map(g => g.updated || 0)), last = all[0];
+    if (!force && last && (new Date(last.t).toDateString() === new Date().toDateString() || (last.u === u && last.n === gs.length))) return null;
+    const t = Date.now();
+    await abReq('readwrite', st => st.put({t, u, n: gs.length, j: JSON.parse(JSON.stringify(bkPayload()))}));
+    for (const o of all.slice(AB_KEEP - 1)) await abReq('readwrite', st => st.delete(o.t));
+    return t;
+  } catch(_){ return null; }
+}
+function abNag(){   // aviso suave: más de un mes sin exportar un archivo (como mucho una vez por semana)
+  const now = Date.now(); if (!S.firstSeen){ S.firstSeen = now; saveS(); return; }
+  if (!list().length || now - (S.lastExport || S.firstSeen) < 30 * 864e5 || now - (S.expNag || 0) < 7 * 864e5) return;
+  S.expNag = now; saveS();
+  toast(L('Hace más de un mes que no exportas una copia a un archivo', "It's been over a month since you exported a backup file"), {label: L('Exportar', 'Export'), fn: () => { openSettings('data'); setTimeout(() => $('#exp') && $('#exp').click(), 300); }});
+}
+async function abPanel(){
+  const box = $('#abbox'); if (!box) return;
+  let all = []; try { all = await abAll(); } catch(_){}
+  if (!$('#abbox')) return;
+  box.innerHTML = all.length ? all.map(o => `<div class="abrow" data-t="${o.t}"><span data-notr>${esc(new Date(o.t).toLocaleString(LANG === 'en' ? 'en-GB' : 'es-ES', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}))} · ${o.n} ${esc(L(o.n === 1 ? 'juego' : 'juegos', o.n === 1 ? 'game' : 'games'))}</span><button class="mini" data-rs="${o.t}">${esc(L('Restaurar', 'Restore'))}</button></div>`).join('')
+    : `<div class="hint" style="margin:0">${esc(L('Todavía no hay copias automáticas.', 'No automatic copies yet.'))}</div>`;
+}
+
 /* --- copias de seguridad: exportar / restaurar todo --- */
-const BK_SKIP = new Set(['proxy', 'sgdbKey', 'steamKey', 'syncCode', 'lastSync', 'syncErr', 'lastSnap', 'seenVer']);   // claves y códigos nunca viajan en un archivo
+const BK_SKIP = new Set(['proxy', 'sgdbKey', 'steamKey', 'syncCode', 'lastSync', 'syncErr', 'lastSnap', 'seenVer', 'lastExport', 'expNag', 'stallChk']);   // claves y códigos nunca viajan en un archivo
+const bkPayload = () => ({app:'backlog', version:4, exported:Date.now(), games:Object.fromEntries(Object.entries(D.games).filter(([, g]) => !g.deleted)), meta:D.meta, settings:bkSettings()});
 const bkSettings = () => { const o = {}; for (const [k, v] of Object.entries(S)) if (!BK_SKIP.has(k) && v !== undefined && typeof v !== 'function') o[k] = v; return o; };
 function bkAsk(j){
   const games = Object.entries(j.games).map(([id, g]) => adopt(id, g && {...g, updated:g.updated || Date.now()})).filter(r => r && !r.deleted).length;
@@ -3701,6 +3762,29 @@ async function steamSalesAuto(){
   try { const gs = await steamSalesCheck(); if (gs && gs.length) showSales(gs); } catch(_){} finally { saleBusy = false; }
 }
 const steamAuto = async () => { await steamBuyAuto(); await steamSalesAuto(); };
+/* --- juegos estancados: en «Jugando» sin tocarse en 3 semanas --- */
+const STALL_MS = 21 * 864e5;
+const stalled = () => list().filter(g => g.status === 'playing' && Date.now() - (g.updated || g.added || 0) > STALL_MS);
+function showStalled(gs){
+  const old = document.getElementById('stallban'); if (old) old.remove();
+  const el = document.createElement('div'); el.id = 'stallban'; el.className = 'news';
+  const days = g => Math.floor((Date.now() - (g.updated || g.added || 0)) / 864e5);
+  const rows = gs.slice(0, 5).map(g => `<div class="strow" data-id="${g.id}"><span><b data-notr>${esc(g.title)}</b> <small data-notr>${esc(L(`${days(g)} días sin tocar`, `${days(g)} days untouched`))}</small></span><span class="stbt"><button class="mini" data-to="hold">${esc(L('En espera', 'On hold'))}</button><button class="mini" data-to="dropped">${esc(L('Abandonar', 'Drop'))}</button><button class="mini" data-to="keep">${esc(L('Sigo', 'Still playing'))}</button></span></div>`).join('');
+  el.innerHTML = `<button class="nx" aria-label="Cerrar">✕</button><b>${esc(L('Juegos sin tocar hace semanas', 'Games untouched for weeks'))}</b><div class="hint" style="margin:4px 0 8px">${esc(L('Siguen en «Jugando». ¿Los dejas en espera o los abandonas?', 'They are still in “Playing”. Put them on hold or drop them?'))}</div>${rows}${gs.length > 5 ? `<div class="hint" style="margin:4px 0 0">${esc(L(`y ${gs.length - 5} más`, `and ${gs.length - 5} more`))}</div>` : ''}`;
+  $('#grid').before(el);
+  el.querySelector('.nx').onclick = () => el.remove();
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-to]'); if (!b) return; const r = b.closest('.strow'), g = D.games[r.dataset.id]; if (!g) return;
+    if (b.dataset.to === 'keep'){ touch(g); save(); } else setStatus(g, b.dataset.to);
+    r.remove(); if (!el.querySelector('.strow')) el.remove();
+  });
+}
+async function stallAuto(){
+  if (S.stallOn === false || Date.now() - (S.stallChk || 0) < 7 * 864e5 || document.getElementById('stallban') || document.getElementById('news') || document.getElementById('saleban') || !$('#wrap').hidden) return;
+  const gs = stalled(); if (!gs.length) return;
+  S.stallChk = Date.now(); saveS(); showStalled(gs);
+}
+const startAuto = async () => { await abAuto(); abNag(); await steamAuto(); await stallAuto(); };
 async function steamFindWish(){   // busca en la tienda de Steam los deseados que no tienen ID de Steam, para vincularlos (con revisión)
   const gs = list().filter(g => g.status === 'wish' && !g.steam && (isPcLike(g) || !plats(g).length)).slice(0, 80);
   const b = $('#stfind'), t0 = b.textContent; b.disabled = true; steamMsg('');
@@ -4005,9 +4089,16 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 52;
+const APP_VER = 53;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:53, items:[
+    'En «Mi orden», mantén pulsada cualquier parte de una tarjeta para arrastrarla (ya no se activa la selección múltiple); sigues pudiendo tocar el número para elegir la posición.',
+    'El detalle del juego ahora tiene secciones plegables (Partidas y valoración, Horas y duración, Saga etiquetas y colecciones), cerradas por defecto, para que sea menos largo.',
+    'Copia automática en el dispositivo: una al día al abrir la app (las últimas 7), con botón «Restaurar» en Ajustes → Datos y copias, y un aviso suave si llevas más de un mes sin exportar un archivo.',
+    'Aviso de juegos «estancados»: los que llevan 3 semanas en «Jugando» sin tocarse, con botones para pasarlos a En espera, abandonarlos o seguir con ellos (como mucho una vez por semana; se puede desactivar).',
+    'El botón «Traer horas de Steam» queda alineado con el campo de horas jugadas.'
+  ]},
   {v:52, items:[
     '«Mi orden» ahora se ve como una lista normal, con las mismas tarjetas. Cada juego lleva su número de posición arriba a la izquierda: tócalo para elegir «Al principio», subir, bajar, «Al final» o escribir la posición exacta, o mantenlo pulsado y arrastra la tarjeta a su sitio.',
     'Estadísticas: los juegos con la misma fecha de inicio y de fin ya no cuentan en el año (suelen ser importaciones antiguas).'
@@ -4155,7 +4246,7 @@ render();
 if (S.syncCode) setSync(S.syncErr ? 'err' : 'ok');
 newsInit();
 checkSyncLink(); checkRecLink();
-setTimeout(steamAuto, 4000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(steamAuto, 1500); });
+setTimeout(startAuto, 4000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(startAuto, 1500); });
 window.addEventListener('hashchange', () => { checkSyncLink(); checkRecLink(); });   // enlace pulsado con la app ya abierta
 
 /* «Atrás»: cierra la ventana abierta; si no hay ninguna y no estás en el inicio, vuelve al inicio; en el inicio, sale como siempre */

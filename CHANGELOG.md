@@ -2,6 +2,13 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 53
+- En «Mi orden», mantén pulsada cualquier parte de una tarjeta para arrastrarla (ya no se activa la selección múltiple); sigues pudiendo tocar el número para elegir la posición.
+- El detalle del juego ahora tiene secciones plegables (Partidas y valoración, Horas y duración, Saga etiquetas y colecciones), cerradas por defecto, para que sea menos largo.
+- Copia automática en el dispositivo: una al día al abrir la app (las últimas 7), con botón «Restaurar» en Ajustes → Datos y copias, y un aviso suave si llevas más de un mes sin exportar un archivo.
+- Aviso de juegos «estancados»: los que llevan 3 semanas en «Jugando» sin tocarse, con botones para pasarlos a En espera, abandonarlos o seguir con ellos (como mucho una vez por semana; se puede desactivar).
+- El botón «Traer horas de Steam» queda alineado con el campo de horas jugadas.
+
 ## Versión 52
 - «Mi orden» ahora se ve como una lista normal, con las mismas tarjetas. Cada juego lleva su número de posición arriba a la izquierda: tócalo para elegir «Al principio», subir, bajar, «Al final» o escribir la posición exacta, o mantenlo pulsado y arrastra la tarjeta a su sitio.
 - Estadísticas: los juegos con la misma fecha de inicio y de fin ya no cuentan en el año (suelen ser importaciones antiguas).
