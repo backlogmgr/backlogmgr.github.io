@@ -2,6 +2,12 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 51
+- Ofertas de Steam (opcional, en Ajustes → Steam): los juegos de Deseados con ID de Steam muestran una etiqueta verde con el descuento, sale un aviso al abrir la app (como mucho una vez al día), hay un filtro «En oferta» y puedes elegir el país de los precios.
+- Nuevo botón «Buscar en Steam mis deseados sin vincular»: propone el juego de Steam que corresponde a los deseados que no vienen de Steam para poder vigilar sus ofertas.
+- Los juegos con ID de Steam tienen un enlace «Ver en Steam» en su ficha (y el historial de precios en SteamDB si están en Deseados).
+- Horas jugadas de Steam: botón «Traer horas de Steam» en la ficha del juego y acción «Horas de Steam» en la selección múltiple. Hace falta pegar el nuevo worker.js en Cloudflare para las ofertas.
+
 ## Versión 50
 - Las copias de seguridad ahora guardan todo (juegos con todos sus datos, etiquetas, sagas, colecciones, tier lists y ajustes) y «Restaurar la copia completa» deja la app tal cual estaba; «Volver a esta versión» de la nube también devuelve etiquetas y colecciones.
 - Etiquetas en el detalle del juego: se añaden al tocarlas, el teclado ya no se cierra, la búsqueda entiende abreviaturas («puz, acti, horr»), «Ver todas» va por orden alfabético y una saga se quita volviendo a pulsarla.

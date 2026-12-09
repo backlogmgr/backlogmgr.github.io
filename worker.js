@@ -31,6 +31,8 @@ export default {
     if (url.pathname === '/img') return img(url, cors);
     if (url.pathname === '/steam') return steam(req, url, cors);
     if (url.pathname === '/steamnames') return steamNames(url, cors);
+    if (url.pathname === '/steamprice') return steamPrice(url, cors);
+    if (url.pathname === '/steamfind') return steamFind(url, cors);
     return proxy(req, url, cors);
   }
 };
@@ -243,6 +245,32 @@ async function steamNames(url, cors) {
     } catch (e) { return null; }
   }));
   return json({ok: true, apps: apps.filter(Boolean)}, cors);
+}
+
+// /steamprice?ids=1,2,3&cc=ES (hasta 40)  → {ok, prices:{id:{f, i, d, c}}}  f = precio final, i = precio sin descuento (céntimos), d = % de descuento, c = moneda.
+// Solo salen los juegos que tienen precio en esa región (los gratis o sin salir no).
+async function steamPrice(url, cors) {
+  const ids = [...new Set(String(url.searchParams.get('ids') || '').split(',').filter(x => /^\d{1,10}$/.test(x)))].slice(0, 40);
+  const cc = /^[A-Za-z]{2}$/.test(url.searchParams.get('cc') || '') ? url.searchParams.get('cc').toUpperCase() : 'ES';
+  if (!ids.length) return json({ok: true, prices: {}}, cors);
+  try {
+    const r = await fetch('https://store.steampowered.com/api/appdetails?appids=' + ids.join(',') + '&filters=price_overview&cc=' + cc, {headers: {'User-Agent': 'Mozilla/5.0 (compatible; mi-backlog-proxy)'}});
+    const j = await r.json(), prices = {};
+    for (const id of ids) { const p = j && j[id] && j[id].success && j[id].data && j[id].data.price_overview; if (p) prices[id] = {f: +p.final || 0, i: +p.initial || 0, d: +p.discount_percent || 0, c: String(p.currency || '')}; }
+    return json({ok: true, prices}, cors);
+  } catch (e) { return json({ok: false, error: 'upstream'}, cors); }
+}
+
+// /steamfind?q=título&cc=ES  → {ok, items:[{id, name}]}  Busca un título en la tienda de Steam (para vincular deseados que no vienen de Steam).
+async function steamFind(url, cors) {
+  const q = String(url.searchParams.get('q') || '').trim().slice(0, 100);
+  const cc = /^[A-Za-z]{2}$/.test(url.searchParams.get('cc') || '') ? url.searchParams.get('cc').toUpperCase() : 'ES';
+  if (!q) return json({ok: true, items: []}, cors);
+  try {
+    const r = await fetch('https://store.steampowered.com/api/storesearch/?term=' + encodeURIComponent(q) + '&l=english&cc=' + cc, {headers: {'User-Agent': 'Mozilla/5.0 (compatible; mi-backlog-proxy)'}});
+    const j = await r.json();
+    return json({ok: true, items: (j.items || []).filter(x => x && x.id && x.name && (!x.type || x.type === 'app')).slice(0, 6).map(x => ({id: +x.id, name: String(x.name)}))}, cors);
+  } catch (e) { return json({ok: false, error: 'upstream'}, cors); }
 }
 
 // ---------- proxy de SteamGridDB ----------

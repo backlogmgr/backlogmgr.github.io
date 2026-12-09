@@ -121,6 +121,7 @@ nav button.on .n{background:var(--c);color:#fff}
 nav .sh{display:none}
 nav .nsec{display:none}
 nav .tl{display:none}
+.sale{position:absolute;left:7px;top:7px;z-index:3;border-radius:8px;padding:2px 7px;font-size:12px;font-weight:800;color:#0b2a12;background:#7be08a;box-shadow:0 0 0 1.5px #1c6b2d88}
 .crown{position:absolute;right:7px;top:7px;z-index:3;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#000b;color:#f0cf3a;box-shadow:0 0 0 1.5px #f0cf3a99}.crown svg{width:16px;height:16px}
 .cr .badge{top:39px}.selecting .crown{display:none}
 .chk2{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.cflag{flex:1 1 140px;display:flex;align-items:center;gap:8px;justify-content:center;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-weight:600;color:var(--mute)}.cflag svg{width:18px;height:18px}
@@ -523,7 +524,7 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
       <option value="fin">Terminado</option>
       <option value="ini">Empezado</option>
     </select><button class="dir" id="fDir" type="button"></button><button class="tbm" id="tbMore" type="button" aria-label="Más filtros" aria-expanded="false" title="Más filtros"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg><i class="tbdot"></i></button></div></div>
-    <div class="trow" id="tbx"><select id="fYear" aria-label="Año de fin" hidden></select><button id="fSaga" class="fsel" type="button" aria-label="Saga" hidden></button><button id="fTag" class="fsel" type="button" aria-label="Etiquetas" hidden></button><select id="fDur" aria-label="Duración">
+    <div class="trow" id="tbx"><select id="fYear" aria-label="Año de fin" hidden></select><button id="fSaga" class="fsel" type="button" aria-label="Saga" hidden></button><button id="fTag" class="fsel" type="button" aria-label="Etiquetas" hidden></button><button id="fSale" class="fsel" type="button" hidden>En oferta</button><select id="fDur" aria-label="Duración">
       <option value="">Cualquier duración</option><option value="u5">Menos de 5 h</option><option value="u15">5–15 h</option><option value="u40">15–40 h</option><option value="o40">Más de 40 h</option><option value="none">Sin duración</option>
     </select><select id="fHty" aria-label="Tipo de horas" hidden><option value="">Horas: tu preferencia</option><option value="main">Solo Historia</option><option value="plus">Solo Extras</option><option value="full">Solo Completista</option></select><select id="qSc" aria-label="Buscar en" hidden></select></div>
   </div><div class="sec" id="sec"><h2 id="title"></h2><span id="count"></span><button class="tbtn" id="colEdit" hidden>Editar</button><button class="tbtn" id="fClr" hidden>Quitar filtros</button><button class="tbtn" id="btnSel" hidden>Seleccionar</button></div><div class="grid" id="grid"></div><div id="empty"></div><div id="more"></div></main>
@@ -533,7 +534,7 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
 </div>
 <div id="tiers" hidden></div>
 <div id="selui" hidden><div class="sh"><button class="xb" id="uxx" aria-label="Cancelar selección" title="Cancelar selección"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b id="uct"></b><button id="uall">Todos</button></div><div class="sa" id="usa"></div><button class="pri pill" id="upill">Acciones</button></div>
-<div id="selbar" hidden><span id="selcount"></span><button id="selall">Todos</button><button id="selx">Cancelar</button><button id="seltag" title="Etiquetas y saga de los seleccionados">Etiquetas y saga</button><button id="selcol" title="Colecciones de los seleccionados">Colecciones</button><select id="selmove" aria-label="Mover a"></select><button id="selhl" title="Buscar horas en HowLongToBeat" aria-label="Buscar horas en HowLongToBeat">Horas</button><button id="seldel" class="danger">Eliminar</button><button id="selshare" title="Crear un enlace para recomendar los seleccionados">Recomendar por enlace</button></div>
+<div id="selbar" hidden><span id="selcount"></span><button id="selall">Todos</button><button id="selx">Cancelar</button><button id="seltag" title="Etiquetas y saga de los seleccionados">Etiquetas y saga</button><button id="selcol" title="Colecciones de los seleccionados">Colecciones</button><select id="selmove" aria-label="Mover a"></select><button id="selhl" title="Buscar horas en HowLongToBeat" aria-label="Buscar horas en HowLongToBeat">Horas</button><button id="selsh" title="Traer las horas jugadas de Steam de los seleccionados">Horas de Steam</button><button id="seldel" class="danger">Eliminar</button><button id="selshare" title="Crear un enlace para recomendar los seleccionados">Recomendar por enlace</button></div>
 <div class="wrap" id="wrap" hidden><div class="sheet" id="sheet"></div></div>
 
 <script>
@@ -774,6 +775,7 @@ Object.assign(EN, {"Colecciones propias: crea las tuyas con nombre y color, y me
 Object.assign(EN, {'Nuevo en Ajustes → Steam: «Traer mi lista de deseados». Trae tu wishlist de Steam (tiene que estar en Público) a «Deseados», con la misma pantalla de revisión que la biblioteca. Hace falta pegar el nuevo worker.js en Cloudflare.':'New in Settings → Steam: “Fetch my wishlist”. It brings your Steam wishlist (it must be Public) into “Wishlist”, with the same review screen as the library. You need to paste the new worker.js into Cloudflare.','Traer mi lista de deseados':'Fetch my wishlist','Añade a «Deseados» los juegos de tu wishlist de Steam que aún no tienes. Tu lista de deseados tiene que estar en Público. Antes de añadir nada verás la pantalla de revisión.':'Adds the games from your Steam wishlist that you do not own yet to “Wishlist”. Your wishlist must be Public. You will see a review screen before anything is added.','Wishlist de Steam':'Steam wishlist'});
 Object.assign(EN, {'Las copias de seguridad ahora guardan todo (juegos con todos sus datos, etiquetas, sagas, colecciones, tier lists y ajustes) y «Restaurar la copia completa» deja la app tal cual estaba; «Volver a esta versión» de la nube también devuelve etiquetas y colecciones.':'Backups now save everything (games with all their data, tags, sagas, collections, tier lists and settings) and “Restore the full backup” leaves the app exactly as it was; “Go back to this version” from the cloud also brings back tags and collections.','Etiquetas en el detalle del juego: se añaden al tocarlas, el teclado ya no se cierra, la búsqueda entiende abreviaturas («puz, acti, horr»), «Ver todas» va por orden alfabético y una saga se quita volviendo a pulsarla.':'Tags in the game detail: tap to add, the keyboard no longer closes, search understands abbreviations (“puz, acti, horr”), “Show all” is alphabetical and a saga is removed by tapping it again.','El teclado ya no se cierra al pasar de un campo a otro en la ficha del juego, y la X de la búsqueda no lo vuelve a abrir.':'The keyboard no longer closes when moving between fields in the game sheet, and the search X does not reopen it.','Orden por progreso en Todos: completados, jugando, en espera, abandonados, deseados y backlog, y dentro de cada uno por progreso. Nuevo botón «Quitar filtros».':'Sort by progress in All: completed, playing, on hold, dropped, wishlist and backlog, and by progress within each one. New “Clear filters” button.','Progreso por capítulos: al completar se llenan todos los capítulos y la miniatura muestra «14/33 caps». Tocar sin querer la barra al 100 % ahora pide confirmación, y el aviso de «¿Al 100 %?» ya no se corta en el móvil.':'Progress by chapters: completing fills all the chapters and the card shows “14/33 caps”. Accidentally tapping the bar at 100% now asks for confirmation, and the “At 100%?” notice is no longer cut off on mobile.','Quitar filtros':'Clear filters','Restaurar la copia completa':'Restore the full backup','Solo combinar':'Merge only','Importar copia':'Import backup','Cancelar':'Cancel','Deja la app exactamente como estaba en la copia: juegos con todos sus datos, etiquetas, sagas, colecciones, tier lists y ajustes. Los juegos que tengas ahora y no estén en la copia van a la papelera, de donde se pueden recuperar.':'Leaves the app exactly as it was in the backup: games with all their data, tags, sagas, collections, tier lists and settings. Games you have now that are not in the backup go to the trash, where you can recover them.','Añade los juegos que faltan y se queda con la versión más reciente de cada uno. No toca las etiquetas, colecciones ni ajustes que ya tienes.':'Adds the missing games and keeps the most recent version of each one. It does not touch the tags, collections or settings you already have.','Ese archivo no parece una copia válida':'That file does not look like a valid backup'});
 Object.assign(EN, {'Compras de la wishlist: si compras en Steam un juego que tenías en Deseados, la app lo detecta (al vincular con Steam, o al abrirla, una vez al día) y te propone pasarlo a Backlog. Se activa o desactiva en Ajustes → Steam, donde también hay «Comprobar ahora».':'Wishlist purchases: if you buy a game on Steam that was on your Wishlist, the app detects it (when linking with Steam, or when you open it, once a day) and offers to move it to Backlog. You can turn it on or off in Settings → Steam, where there is also “Check now”.','Comprado: pasa de Deseados a Backlog':'Bought: moves from Wishlist to Backlog','Avisarme de juegos de Deseados que ya he comprado':'Notify me about wishlist games I have already bought','Al abrir la app, como mucho una vez al día, mira tu biblioteca de Steam y te avisa si algún juego de Deseados ya es tuyo, para pasarlo a Backlog.':'When you open the app, at most once a day, it checks your Steam library and tells you if a game on your wishlist is already yours, so you can move it to Backlog.','Comprobar ahora':'Check now','Comprobando…':'Checking…'});
+Object.assign(EN, {'Ofertas de Steam (opcional, en Ajustes → Steam): los juegos de Deseados con ID de Steam muestran una etiqueta verde con el descuento, sale un aviso al abrir la app (como mucho una vez al día), hay un filtro «En oferta» y puedes elegir el país de los precios.':'Steam sales (optional, in Settings → Steam): Wishlist games with a Steam ID show a green discount tag, a notice appears when you open the app (at most once a day), there is an “On sale” filter and you can pick the price country.','Nuevo botón «Buscar en Steam mis deseados sin vincular»: propone el juego de Steam que corresponde a los deseados que no vienen de Steam para poder vigilar sus ofertas.':'New “Find my unlinked wishlist games on Steam” button: it suggests the Steam game that matches wishlist games that did not come from Steam so their sales can be tracked.','Los juegos con ID de Steam tienen un enlace «Ver en Steam» en su ficha (y el historial de precios en SteamDB si están en Deseados).':'Games with a Steam ID have a “View on Steam” link in their sheet (and the price history on SteamDB if they are on the Wishlist).','Horas jugadas de Steam: botón «Traer horas de Steam» en la ficha del juego y acción «Horas de Steam» en la selección múltiple. Hace falta pegar el nuevo worker.js en Cloudflare para las ofertas.':'Steam played hours: “Fetch Steam hours” button in the game sheet and “Steam hours” action in multi-select. You need to paste the new worker.js into Cloudflare for the sales.','En oferta':'On sale','País de los precios':'Price country','Comprobar ofertas ahora':'Check sales now','Buscar en Steam mis deseados sin vincular':'Find my unlinked wishlist games on Steam','Avisar de ofertas de mis juegos en Deseados':'Notify me about sales on my Wishlist games','Traer horas de Steam':'Fetch Steam hours','Horas de Steam':'Steam hours','Ver en Steam ↗':'View on Steam ↗','Historial de precios en SteamDB ↗':'Price history on SteamDB ↗','Traer las horas jugadas de Steam de los seleccionados':'Fetch the Steam played hours of the selected games','Mira en la tienda de Steam los precios de los juegos de Deseados que tienen ID de Steam. Los que estén rebajados llevan una etiqueta con el descuento y sale un aviso al abrir la app, como mucho una vez al día. Añade el filtro «En oferta».':'Checks the Steam store prices of the Wishlist games that have a Steam ID. Discounted ones get a tag with the discount and a notice appears when you open the app, at most once a day. Adds the “On sale” filter.','«Buscar en Steam…» propone el juego de Steam que corresponde a los deseados que no vienen de Steam (por ejemplo, añadidos a mano), para que se puedan vigilar. Tú confirmas cuáles valen.':'“Find on Steam…” suggests the Steam game that matches wishlist games that did not come from Steam (for example, added by hand) so they can be tracked. You confirm which ones are right.'});
 Object.assign(EN, {'Importar desde Steam':'Import from Steam','Escribe tu nombre de perfil, tu ID de 17 cifras o pega el enlace a tu perfil. El perfil y los «Detalles del juego» tienen que estar en Público.':'Type your profile name, your 17-digit ID or paste your profile link. Your profile and “Game details” must be set to Public.','Perfil de Steam':'Steam profile','Traer mi biblioteca':'Fetch my library','Leyendo tu biblioteca…':'Reading your library…','Desde un archivo o texto':'From a file or text','Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.':'Type your profile name, your 17-digit ID or your profile link.','Tu biblioteca de Steam está vacía.':'Your Steam library is empty.','Primero pon la dirección del Worker.':'First set the Worker address.','El Worker todavía no admite Steam: pega el nuevo worker.js en Cloudflare.':'The Worker does not support Steam yet: paste the new worker.js into Cloudflare.','Tu perfil o los «Detalles del juego» no están en Público: cámbialo en Steam → Privacidad.':'Your profile or “Game details” are not Public: change it in Steam → Privacy.','No he encontrado ese perfil de Steam.':'I could not find that Steam profile.','Steam no ha respondido. Prueba otra vez en un rato.':'Steam did not respond. Try again in a while.','Parece una banda sonora, demo o herramienta':'Looks like a soundtrack, demo or tool','Qué importar':'What to import','Toda la biblioteca':'Whole library','Solo los que has jugado':'Only games you have played','Solo los que no has jugado':'Only unplayed games','Quitados a mano':'Removed by hand','Cumplen una saga o etiqueta de arriba, pero los has sacado de esta colección. Toca uno para devolverlo.':'They match a saga or tag above, but you took them out of this collection. Tap one to put it back.'});
 Object.assign(EN, {'Este juego todavía no está añadido. ¿Descartar los cambios?':'This game has not been added yet. Discard the changes?','Añadir este juego ahora':'Add this game now','Retomarla':'Resume it','Descartarla':'Discard it'});
 Object.assign(EN, {'Importa tu biblioteca de Steam: en «Importar lista» escribe tu perfil (nombre, ID o enlace) y revisa los juegos antes de añadirlos, con sus horas jugadas. Puedes importar solo los jugados o solo los que no has jugado; las bandas sonoras y demos salen sin marcar. Tu perfil y los «Detalles del juego» deben estar en Público.':'Import your Steam library: in “Import list” type your profile (name, ID or link) and review the games before adding them, with their hours played. You can import only the ones you have played or only the unplayed ones; soundtracks and demos come unticked. Your profile and “Game details” must be Public.','Hace falta pegar el nuevo worker.js en Cloudflare para que Steam funcione.':'You need to paste the new worker.js into Cloudflare for Steam to work.','Colecciones por saga o etiqueta: ahora puedes quitar un juego concreto desde su detalle o desde la selección múltiple. Los quitados a mano aparecen en la colección para devolverlos.':'Collections by series or tag: you can now remove a single game from its detail or from multi-select. The ones removed by hand show up in the collection so you can put them back.','Steam: si la lectura normal no funciona, puedes usar una clave gratuita de la API de Steam (opción desplegable en «Importar lista»), y los errores ahora dicen qué ha pasado.':'Steam: if the normal read does not work, you can use a free Steam API key (collapsible option in “Import list”), and errors now say what happened.','La barra de abajo vuelve a mostrar cuántos juegos hay en cada lista.':'The bottom bar shows how many games are in each list again.','Al editar un juego antes de añadirlo, los botones «Añadir» quedan siempre visibles abajo, y «Cancelar» te pregunta antes de descartar lo que hayas cambiado.':'When you edit a game before adding it, the “Add” buttons stay visible at the bottom, and “Cancel” asks before discarding your changes.','En la revisión de una importación puedes añadir un juego concreto al momento («Añadir este juego ahora»), y si cierras la pantalla por error puedes retomar la importación donde estabas.':'In the import review you can add a single game right away (“Add this game now”), and if you close the screen by mistake you can resume the import where you left off.','Arreglado: una etiqueta o saga que ya no existe se quedaba seleccionada en el filtro y no se podía quitar.':'Fixed: a tag or series that no longer exists stayed selected in the filter and could not be removed.','Arreglado: el formulario ya no salta mientras escribes la saga.':'Fixed: the form no longer jumps while you type the series.','Arreglado: las novedades de la versión 43 salían en español con la app en inglés.':'Fixed: the version 43 news showed in Spanish with the app in English.','Si no carga: usar una clave de la API de Steam':'If it does not load: use a Steam API key','Es gratuita: entra en steamcommunity.com/dev/apikey con tu cuenta, pon cualquier nombre de dominio y copia la clave (32 caracteres). Solo se usa para leer tu biblioteca y se guarda en este dispositivo.':'It is free: go to steamcommunity.com/dev/apikey with your account, enter any domain name and copy the key (32 characters). It is only used to read your library and is stored on this device.','Clave de la API de Steam (opcional)':'Steam API key (optional)','Steam no ha aceptado esa clave de la API. Revísala o déjala en blanco.':'Steam did not accept that API key. Check it or leave it blank.','Steam no ha respondido. Prueba otra vez en un rato o usa una clave de la API (opción de abajo).':'Steam did not respond. Try again in a while or use an API key (option below).'});
@@ -979,7 +981,7 @@ if (compactTrash()) store(KEY, D);
 let syncBusy = false, syncDirty = false, syncTimer = null;
 const save = () => { if (!store(KEY, D)) toast('No se pudo guardar: almacenamiento lleno o bloqueado'); if (syncBusy) syncDirty = true; else scheduleSync(); };
 const saveS = () => store(SKEY, S);
-const UI = {tab:'playing', q:'', sg:{inc:[], exc:[]}, hty:'', plat:'', tg:{inc:[], exc:[], or:false}, dur:'', year:'', selecting:false, sel:new Set()};
+const UI = {tab:'playing', q:'', sg:{inc:[], exc:[]}, hty:'', plat:'', tg:{inc:[], exc:[], or:false}, dur:'', year:'', sale:false, selecting:false, sel:new Set()};
 const list = () => Object.values(D.games).filter(g => !g.deleted);   // los borrados se conservan como «lápidas» para poder sincronizarlos
 
 /* ---------- toast ---------- */
@@ -1606,7 +1608,7 @@ const actOf = g => g.status === 'playing' ? ['done', 'Completar', IC.done] : g.s
 function cardHTML(g, showSt){
   const st = ST[g.status], act = actOf(g), sel = UI.selecting && UI.sel.has(g.id);
   return `<article class="card${sel ? ' sel' : ''}${g.crown ? ' cr' : ''}" data-id="${g.id}" style="--c:${st.c}">
-    <div class="cover" data-act="open">${coverHTML(g)}<span class="ck"></span>${g.crown ? `<span class="crown" title="Coronado" aria-label="Coronado">${CROWN_IC}</span>` : ''}${showSt ? `<span class="badge">${st.label}</span>` : ''}${g.rating ? `<span class="rate">★ ${g.rating}</span>` : ''}${chipHTML(g)}</div>
+    <div class="cover" data-act="open">${coverHTML(g)}<span class="ck"></span>${g.crown ? `<span class="crown" title="Coronado" aria-label="Coronado">${CROWN_IC}</span>` : ''}${(sl => sl ? `<span class="sale" data-notr title="${esc(saleTip(sl))}">−${sl.d}%</span>` : '')(saleOf(g))}${showSt ? `<span class="badge">${st.label}</span>` : ''}${g.rating ? `<span class="rate">★ ${g.rating}</span>` : ''}${chipHTML(g)}</div>
     <div class="meta">
       <h3 data-act="open">${esc(g.title)}</h3>
       <div class="pg"><div class="bar" role="slider" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.progress}"><i style="width:${g.progress}%"></i></div><span class="pct">${progTxt(g)}</span></div>
@@ -1673,12 +1675,12 @@ const yearOk = g => !UI.year || (UI.year === '__none' ? !g.finished : (g.finishe
 const inView = (g, q) => q ? nrmT(g.title).includes(q) && (qScope() === 'all' || g.status === qScope()) : inTab(g, UI.tab);   // búsqueda sin tildes ni mayúsculas
 function viewItems(){
   const q = nrmT(UI.q), yr = !q && UI.tab === 'done';
-  return list().filter(g => inView(g, q) && platOk(g) && sagaOk(g) && tagOk(g) && durOk(g, UI.dur) && (!yr || yearOk(g))).sort(curCmp());
+  return list().filter(g => inView(g, q) && platOk(g) && sagaOk(g) && tagOk(g) && durOk(g, UI.dur) && (!UI.sale || !!saleOf(g)) && (!yr || yearOk(g))).sort(curCmp());
 }
 function render(){
   const q = nrmT(UI.q);
   // navegación
-  const filt = !!(UI.plat || sgOn() || tgOn() || UI.dur), counts = {}; list().forEach(g => { if (!filt || (platOk(g) && sagaOk(g) && tagOk(g) && durOk(g, UI.dur))) counts[g.status] = (counts[g.status] || 0) + 1; });
+  const filt = !!(UI.plat || sgOn() || tgOn() || UI.dur || UI.sale), counts = {}; list().forEach(g => { if (!filt || (platOk(g) && sagaOk(g) && tagOk(g) && durOk(g, UI.dur) && (!UI.sale || !!saleOf(g)))) counts[g.status] = (counts[g.status] || 0) + 1; });
   const navBtn = (s, k) => `<button data-tab="${s.id}" class="${!q && !UI.tiers && UI.tab === s.id ? 'on' : ''}${k ? ' ' + k : ''}" style="--c:${s.c}">${IC[s.id] || IC.cust}<span class="lg">${esc(s.label)}</span><span class="sh">${s.short}</span><span class="n">${counts[s.id] || 0}</span></button>`;
   list().forEach(g => { counts.all = (counts.all || 0) + 1; if (g.casual) counts.casual = (counts.casual || 0) + 1; if (g.crown) counts.crown = (counts.crown || 0) + 1; custCols().forEach(c => { if (colHas(c, g)) counts['c:' + c.id] = (counts['c:' + c.id] || 0) + 1; }); });
   if (isCust(UI.tab) && !colByTab(UI.tab)) UI.tab = 'all';   // la colección ya no existe
@@ -1721,13 +1723,14 @@ function render(){
   if (UI.year && UI.year !== '__none' && !years.includes(UI.year)) UI.year = '';
   fy.hidden = !showY; fy.innerHTML = '<option value="">Cualquier año</option>' + years.map(y => `<option value="${y}"${y === UI.year ? ' selected' : ''}>${y}</option>`).join('') + `<option value="__none"${UI.year === '__none' ? ' selected' : ''}>Sin fecha</option>`;
   $('#fDur').value = UI.dur;
+  const fsl = $('#fSale'); fsl.hidden = !S.steamSales; fsl.classList.toggle('act', !!UI.sale);
   const fd = $('#fDir'); fd.disabled = curSort() === 'manual'; fd.textContent = curDir() === 'asc' ? '↑' : '↓';
   fd.setAttribute('aria-label', curDir() === 'asc' ? 'Orden ascendente' : 'Orden descendente'); fd.title = fd.getAttribute('aria-label');
   $('#fSort').value = curSort();
   $('#qSc').hidden = !q;
   $('#toolbar').classList.toggle('open', !!S.tbx);
   $('#tbMore').setAttribute('aria-expanded', !!S.tbx);
-  $('#tbMore').querySelector('.tbdot').classList.toggle('on', !S.tbx && !!(tgOn() || UI.dur || sgOn() || (UI.year && UI.tab === 'done') || (q && qScope() !== 'all')));
+  $('#tbMore').querySelector('.tbdot').classList.toggle('on', !S.tbx && !!(tgOn() || UI.dur || UI.sale || sgOn() || (UI.year && UI.tab === 'done') || (q && qScope() !== 'all')));
   $('#qSc').innerHTML = '<option value="all">Todas las listas</option>' + STATUSES.map(st => `<option value="${st.id}"${st.id === qScope() ? ' selected' : ''}>${st.label}</option>`).join('');
   $('#qSc').value = qScope();
   // lista
@@ -1738,7 +1741,7 @@ function render(){
   const tot = q ? 0 : list().filter(g => inTab(g, UI.tab)).length, fl = !q && items.length !== tot;
   $('#count').textContent = (fl ? items.length + ' de ' + tot : items.length) + (items.length === 1 && !fl ? ' juego' : ' juegos');
   $('#sec').style.setProperty('--c', q ? 'var(--accent)' : tabInfo(UI.tab).c);
-  $('#fClr').hidden = !(UI.plat || tgOn() || sgOn() || UI.dur || (UI.year && UI.tab === 'done'));
+  $('#fClr').hidden = !(UI.plat || tgOn() || sgOn() || UI.dur || UI.sale || (UI.year && UI.tab === 'done'));
   const bs = $('#btnSel'); bs.hidden = listMode || !items.length; bs.textContent = UI.selecting ? 'Listo' : 'Seleccionar';
   updateSelBar(); scheduleMore();
   $('#empty').innerHTML = items.length ? '' : (q
@@ -1806,10 +1809,10 @@ function updateSelBar(){
 }
 const SELIC = {
   tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1"/>', folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-  move:'<path d="M5 12h14M13 6l6 6-6 6"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  move:'<path d="M5 12h14M13 6l6 6-6 6"/>', clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', down:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'};
 const selIc = (n, sz) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SELIC[n]}</svg>`;
-const SELACT = [['tag', 'Etiquetas y saga', 'Organizar', 'seltag'], ['folder', 'Colecciones', 'Organizar', 'selcol'], ['move', 'Mover a…', 'Organizar', 'move'], ['clock', 'Buscar horas', 'Datos', 'selhl'], ['link', 'Recomendar por enlace', 'Compartir', 'selshare'], ['trash', 'Eliminar', '', 'seldel']];
+const SELACT = [['tag', 'Etiquetas y saga', 'Organizar', 'seltag'], ['folder', 'Colecciones', 'Organizar', 'selcol'], ['move', 'Mover a…', 'Organizar', 'move'], ['clock', 'Buscar horas', 'Datos', 'selhl'], ['down', 'Horas de Steam', 'Datos', 'selsh'], ['link', 'Recomendar por enlace', 'Compartir', 'selshare'], ['trash', 'Eliminar', '', 'seldel']];
 const selLabel = a => a[3] === 'selhl' && bulkRun ? 'Cancelar búsqueda' : a[1];
 function selActHTML(tile){
   let sec = '';
@@ -1894,7 +1897,8 @@ $('#q').addEventListener('input', e => { endSel(); UI.q = e.target.value; render
 $('#fPlat').addEventListener('change', e => { UI.plat = e.target.value; render(); });
 $('#fSort').addEventListener('change', e => { endSel(); S.sorts[UI.tab] = e.target.value; delete S.rev[UI.tab]; saveS(); render(); });
 $('#fDur').addEventListener('change', e => { UI.dur = e.target.value; render(); });
-$('#fClr').addEventListener('click', () => { UI.plat = ''; UI.dur = ''; UI.year = ''; UI.hty = ''; UI.sg = {inc:[], exc:[]}; UI.tg = {inc:[], exc:[], or:false}; render(); });   // quita todos los filtros de golpe (la búsqueda se borra con su X)
+$('#fSale').addEventListener('click', () => { UI.sale = !UI.sale; render(); });
+$('#fClr').addEventListener('click', () => { UI.sale = false; UI.plat = ''; UI.dur = ''; UI.year = ''; UI.hty = ''; UI.sg = {inc:[], exc:[]}; UI.tg = {inc:[], exc:[], or:false}; render(); });   // quita todos los filtros de golpe (la búsqueda se borra con su X)
 $('#fYear').addEventListener('change', e => { UI.year = e.target.value; render(); });
 $('#fSaga').addEventListener('click', () => openSagaFilter());
 $('#fHty').addEventListener('change', e => { UI.hty = e.target.value; render(); });
@@ -1937,6 +1941,11 @@ $('#selhl').addEventListener('click', async () => {
   const r = await hltbBulk((i, n) => { UI.busy = `Buscando ${i} de ${n}…`; $('#selcount').textContent = UI.busy; $('#uct').textContent = UI.busy; }, ids);
   UI.busy = ''; btn.textContent = 'Horas'; setSelecting(false);
   toast(r.aborted ? r.aborted : `${r.found} con horas · ${r.none} sin coincidencia${r.skipped ? ' · ' + r.skipped + ' ya las tenían' : ''}${r.stopped ? ' · cancelado' : ''}`);
+});
+$('#selsh').addEventListener('click', async () => {
+  const ids = [...UI.sel]; if (!ids.length) return;
+  toast(L('Buscando horas en Steam…', 'Looking up Steam hours…'));
+  try { const r = await steamHours(ids); setSelecting(false); toast(steamHoursMsg(r)); } catch(e){ toast(e.message); }
 });
 $('#seldel').addEventListener('click', () => {
   const ids = [...UI.sel], now = Date.now(); if (!ids.length) return;
@@ -2462,8 +2471,10 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     <div class="runs" id="druns">${g.runs.length ? `<div class="run hd"><span></span><span>Empezada</span><span>Terminada</span><span></span></div>` + g.runs.map((r, i) => { const last = i === g.runs.length - 1; return `<div class="run" data-i="${i}"><b>${i + 1}</b><input type="date"${last ? ' id="dd1"' : ''} data-k="s" value="${esc(r.s)}" aria-label="Empezada"><input type="date"${last ? ' id="dd2"' : ''} data-k="f" value="${esc(r.f)}" aria-label="Terminada"><button type="button" class="mini" data-rx="${i}" aria-label="Quitar partida ${i + 1}">✕</button></div>`; }).join('') : '<div class="hint" style="margin:0">Sin fechas todavía: se rellenan solas al empezar o completar el juego.</div>'}</div>
     <div class="two">
       <div><label>Horas jugadas</label><input id="dpy" type="number" min="0" step="0.5" value="${g.played || ''}" placeholder="0"></div>
-      <div class="hint" style="margin:22px 0 0">${g.steam ? 'Vinculado con Steam: se actualiza desde «Ajustes → Steam».' : 'A mano, o desde Steam.'}</div>
+      <div style="margin:22px 0 0"><button id="dsh" type="button">Traer horas de Steam</button></div>
     </div>
+    ${(sl => sl ? `<div class="status-line ok" data-notr>${esc(L('En oferta', 'On sale'))}: ${esc(saleTip(sl))}</div>` : '')(saleOf(g))}
+    ${g.steam ? `<a class="link" target="_blank" rel="noopener" href="${steamUrl(g.steam)}">Ver en Steam ↗</a>${g.status === 'wish' ? ` <a class="link" target="_blank" rel="noopener" href="https://steamdb.info/app/${g.steam}/">Historial de precios en SteamDB ↗</a>` : ''}` : ''}
     <div class="two">
       <div><label>Duración a mano (h)</label><input id="de" type="number" min="0" step="0.5" value="${g.est || ''}" placeholder="p. ej. 25"></div>
       <div><label>Veces completado</label><input id="dpl" type="number" min="0" step="1" value="${g.plays}"></div>
@@ -2523,6 +2534,10 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     $('#dra').onclick = e => { e.preventDefault(); g.runs.push({s: ymd(), f: ''}); runsChanged(true); };
     $('#druns').onchange = e => { const inp = e.target.closest('input[data-k]'), row = inp && inp.closest('.run'); if (!inp) return; g.runs[+row.dataset.i][inp.dataset.k] = inp.value; runsChanged(!inp.value); };
     $('#druns').onclick = e => { const b = e.target.closest('[data-rx]'); if (!b) return; g.runs.splice(+b.dataset.rx, 1); runsChanged(true); };
+    $('#dsh').onclick = async () => {
+      const b = $('#dsh'), t0 = b.textContent; b.disabled = true; b.textContent = L('Buscando…', 'Looking…');
+      try { const r = await steamHours([g.id]); toast(steamHoursMsg(r)); draw(); } catch(e){ toast(e.message); if (b.isConnected){ b.disabled = false; b.textContent = t0; } }
+    };
     $('#dpy').onchange = e => { g.played = Math.min(99999, Math.max(0, Math.round((+e.target.value || 0) * 10) / 10)); touch(g); lazyDraw(e.target); };
     $('#de').onchange = e => { g.est = Math.max(0, +e.target.value || 0); touch(g); lazyDraw(e.target); };
     $('#dhs').onclick = async () => {
@@ -3563,6 +3578,12 @@ const steamHTML = () => `
     <label class="chk"><input type="checkbox" id="stauto" ${S.steamAuto !== false ? 'checked' : ''}> Avisarme de juegos de Deseados que ya he comprado</label>
     <div class="hint">Al abrir la app, como mucho una vez al día, mira tu biblioteca de Steam y te avisa si algún juego de Deseados ya es tuyo, para pasarlo a Backlog.</div>
     <div class="btnrow"><button id="stchk">Comprobar ahora</button></div>
+    <label class="chk"><input type="checkbox" id="stsale" ${S.steamSales ? 'checked' : ''}> Avisar de ofertas de mis juegos en Deseados</label>
+    <div class="hint">Mira en la tienda de Steam los precios de los juegos de Deseados que tienen ID de Steam. Los que estén rebajados llevan una etiqueta con el descuento y sale un aviso al abrir la app, como mucho una vez al día. Añade el filtro «En oferta».</div>
+    <label>País de los precios</label>
+    <select id="stcc">${['ES','US','GB','DE','FR','IT','PT','MX','AR','CL','CO','BR'].map(c => `<option value="${c}"${(S.steamCc || 'ES') === c ? ' selected' : ''} data-notr>${esc((() => { try { return new Intl.DisplayNames([LANG === 'en' ? 'en' : 'es'], {type:'region'}).of(c); } catch(_){ return c; } })())}</option>`).join('')}</select>
+    <div class="btnrow"><button id="stsalechk">Comprobar ofertas ahora</button><button id="stfind">Buscar en Steam mis deseados sin vincular</button></div>
+    <div class="hint">«Buscar en Steam…» propone el juego de Steam que corresponde a los deseados que no vienen de Steam (por ejemplo, añadidos a mano), para que se puedan vigilar. Tú confirmas cuáles valen.</div>
     ${(D.meta.steamIgnore || []).length ? `<label>Juegos ignorados (${D.meta.steamIgnore.length})</label><div class="hint">No salen al importar tu biblioteca. Toca uno para volver a permitirlo.</div><div id="stign">${D.meta.steamIgnore.map(x => `<button data-ign="${esc(x.id)}" data-notr>${esc(x.name || x.id)} ✕</button>`).join(' ')}</div>` : ''}
     <div id="stmsg"></div>`;
 function steamBind(){
@@ -3572,6 +3593,16 @@ function steamBind(){
   $('#stsync').onclick = () => steamSync();
   $('#stwish').onclick = () => steamWish();
   $('#stauto').onchange = e => { S.steamAuto = e.target.checked; saveS(); };
+  $('#stsale').onchange = e => { S.steamSales = e.target.checked; S.salesChk = 0; saveS(); render(); if (S.steamSales) $('#stsalechk').click(); };
+  $('#stcc').onchange = e => { S.steamCc = e.target.value; S.sales = {}; S.salesChk = 0; saveS(); render(); if (S.steamSales) $('#stsalechk').click(); };
+  $('#stfind').onclick = () => steamFindWish();
+  $('#stsalechk').onclick = async () => {
+    const b = $('#stsalechk'), t0 = b.textContent; b.disabled = true; b.textContent = L('Comprobando…', 'Checking…'); steamMsg('');
+    try { if (!S.steamSales){ S.steamSales = true; saveS(); const c = $('#stsale'); if (c) c.checked = true; }
+      const gs = await steamSalesCheck(true); steamMsg(gs.length ? L(`${gs.length} ${gs.length === 1 ? 'juego de Deseados está en oferta' : 'juegos de Deseados están en oferta'}.`, `${gs.length} ${gs.length === 1 ? 'wishlist game is' : 'wishlist games are'} on sale.`) : L('Ahora mismo no hay ofertas en tus deseados con ID de Steam.', 'No sales on your wishlist games with a Steam ID right now.'), '', 'ok'); }
+    catch(e){ steamMsg(e.message, e.detail); }
+    finally { if (b.isConnected){ b.disabled = false; b.textContent = t0; } }
+  };
   $('#stchk').onclick = async () => {
     const u = $('#stu').value.trim(); if (!u){ steamMsg(L('Escribe tu nombre de perfil, tu ID de 17 cifras o el enlace a tu perfil.', 'Enter your profile name, your 17-digit ID or your profile link.')); return; }
     S.steamId = u; saveS(); const b = $('#stchk'), t0 = b.textContent; b.disabled = true; b.textContent = L('Comprobando…', 'Checking…'); steamMsg('');
@@ -3627,6 +3658,80 @@ async function steamWish(){   // importa la lista de deseados de Steam (a «Dese
   } catch(e){ steamMsg(e.message, e.detail); }
   finally { if (b.isConnected){ b.disabled = false; b.textContent = t0; } }
 }
+/* --- ofertas de Steam de los juegos de Deseados (opcional) --- */
+const steamUrl = id => 'https://store.steampowered.com/app/' + id;
+const saleOf = g => { if (!S.steamSales || g.status !== 'wish' || !g.steam) return null; const x = (S.sales || {})[g.steam]; return x && x.d > 0 ? x : null; };
+const money = (c, cur) => { try { return new Intl.NumberFormat(LANG === 'en' ? 'en' : 'es', {style:'currency', currency: cur || 'EUR'}).format(c / 100); } catch(_){ return (c / 100).toFixed(2); } };
+const saleTip = x => `−${x.d}% · ${money(x.f, x.c)}` + (x.i > x.f ? ` (${L('antes', 'was')} ${money(x.i, x.c)})` : '');
+async function salesFetch(ids){
+  const base = syncBase(), out = {};
+  for (let i = 0; i < ids.length; i += 40){
+    let r; try { r = await fetch(base + '/steamprice?ids=' + ids.slice(i, i + 40).join(',') + '&cc=' + encodeURIComponent(S.steamCc || 'ES')); } catch(_){ throw new Error(L('No se pudo conectar con el Worker de sincronización.', 'Could not reach the sync Worker.')); }
+    const j = await r.json().catch(() => null);
+    if (!j || !j.ok) throw new Error(L('El Worker todavía no admite ofertas: pega el nuevo worker.js en Cloudflare.', 'The Worker does not support sales yet: paste the new worker.js into Cloudflare.'));
+    Object.assign(out, j.prices);
+  }
+  return out;
+}
+async function steamSalesCheck(force){   // devuelve los juegos de Deseados que están en oferta (null = hoy no toca mirar)
+  if (!force && (!S.steamSales || Date.now() - (S.salesChk || 0) < 24 * 3600 * 1000 || !syncBase())) return null;
+  const ws = list().filter(g => g.status === 'wish' && g.steam);
+  if (!ws.length){ S.sales = {}; S.salesChk = Date.now(); saveS(); render(); return []; }
+  try { const pr = await salesFetch([...new Set(ws.map(g => String(g.steam)))]); const now = Date.now(); S.sales = {}; for (const [id, x] of Object.entries(pr)) S.sales[id] = {...x, t: now}; S.salesChk = now; saveS(); render(); }
+  catch(e){ if (force) throw e; return null; }
+  return ws.filter(g => saleOf(g)).sort((a, b) => saleOf(b).d - saleOf(a).d);
+}
+function showSales(gs){
+  const old = document.getElementById('saleban'); if (old) old.remove();
+  const el = document.createElement('div'); el.id = 'saleban'; el.className = 'news';
+  const rows = gs.slice(0, 6).map(g => { const x = saleOf(g); return `<div style="margin:4px 0"><a href="${steamUrl(g.steam)}" target="_blank" rel="noopener" data-notr>${esc(g.title)}</a> · <b data-notr>−${x.d}%</b> · <span data-notr>${esc(money(x.f, x.c))}</span></div>`; }).join('');
+  el.innerHTML = `<button class="nx" aria-label="Cerrar">✕</button><b>${esc(L('Ofertas en tu lista de deseados', 'Wishlist sales'))}</b><div style="margin:6px 0 10px">${rows}${gs.length > 6 ? `<div class="hint" style="margin:4px 0 0">${esc(L(`y ${gs.length - 6} más`, `and ${gs.length - 6} more`))}</div>` : ''}</div><button class="pri nok">${esc(L('Verlos en la lista', 'Show them in the list'))}</button>`;
+  $('#grid').before(el);
+  el.querySelector('.nx').onclick = () => el.remove();
+  el.querySelector('.nok').onclick = () => { el.remove(); UI.sale = true; UI.tab = 'wish'; render(); };
+}
+let saleBusy = false;
+async function steamSalesAuto(){
+  if (saleBusy || document.getElementById('saleban') || !$('#wrap').hidden) return; saleBusy = true;
+  try { const gs = await steamSalesCheck(); if (gs && gs.length) showSales(gs); } catch(_){} finally { saleBusy = false; }
+}
+const steamAuto = async () => { await steamBuyAuto(); await steamSalesAuto(); };
+async function steamFindWish(){   // busca en la tienda de Steam los deseados que no tienen ID de Steam, para vincularlos (con revisión)
+  const gs = list().filter(g => g.status === 'wish' && !g.steam && (isPcLike(g) || !plats(g).length)).slice(0, 80);
+  const b = $('#stfind'), t0 = b.textContent; b.disabled = true; steamMsg('');
+  const rows = [], none = [];
+  try {
+    for (let i = 0; i < gs.length; i++){
+      b.textContent = L(`Buscando ${i + 1} de ${gs.length}…`, `Searching ${i + 1} of ${gs.length}…`);
+      const g = gs[i], k = normTitle(cleanTitle(g.title)); let r;
+      try { r = await fetch(syncBase() + '/steamfind?q=' + encodeURIComponent(cleanTitle(g.title)) + '&cc=' + encodeURIComponent(S.steamCc || 'ES')); } catch(_){ throw new Error(L('No se pudo conectar con el Worker de sincronización.', 'Could not reach the sync Worker.')); }
+      const j = await r.json().catch(() => null);
+      if (!j || !j.ok) throw new Error(L('El Worker todavía no admite esta búsqueda: pega el nuevo worker.js en Cloudflare.', 'The Worker does not support this search yet: paste the new worker.js into Cloudflare.'));
+      const ex = j.items.find(x => normTitle(cleanTitle(x.name)) === k), lo = !ex && k.length >= 5 ? j.items.find(x => { const n = normTitle(cleanTitle(x.name)); return n.startsWith(k + ' ') || k.startsWith(n + ' '); }) : null, e = ex || lo;
+      if (e) rows.push({id:g.id, title:g.title, sname:e.name, sid:e.id, h:0, link:true, up:false, how: ex ? 'exact' : 'loose', buy:false, sel:!!ex}); else none.push(g.title);
+      await new Promise(res => setTimeout(res, 120));
+    }
+    if (!gs.length) steamMsg(L('No hay deseados sin vincular.', 'No unlinked wishlist games.'), '', 'ok');
+    else if (!rows.length) steamMsg(L('No he encontrado ninguno de esos juegos en Steam.', 'None of those games were found on Steam.'));
+    else steamLinkReview({rows, none, ok:0});
+  } catch(e){ steamMsg(e.message, e.detail); }
+  finally { if (b.isConnected){ b.disabled = false; b.textContent = t0; } }
+}
+/* --- horas jugadas de Steam para juegos concretos (ficha o selección) --- */
+async function steamHours(ids){
+  if (!S.steamKey || !S.steamId) throw new Error(L('Primero pon tu clave y tu perfil en Ajustes → Steam.', 'First enter your key and profile in Settings → Steam.'));
+  const j = await steamFetch(S.steamId), m = steamMatches(j.games), set = new Set(ids), res = {upd:0, linked:0, same:0, none:0, loose:0};
+  const done = new Set(); let now = Date.now();
+  for (const r of m.rows){ if (!set.has(r.id)) continue; done.add(r.id); const g = D.games[r.id]; if (!g) continue;
+    if (r.how === 'loose'){ res.loose++; continue; } let ch = false;
+    if (String(g.steam || '') !== String(r.sid)){ g.steam = +r.sid; res.linked++; ch = true; }
+    if (r.h > (g.played || 0)){ g.played = r.h; res.upd++; ch = true; } else if (!ch) res.same++;
+    if (ch) g.updated = now++; }
+  for (const id of ids) if (!done.has(id)){ if ((m.okIds || []).includes(id)) res.same++; else res.none++; }
+  save(); render(); return res;
+}
+const steamHoursMsg = r => r.upd || r.linked ? `${L('Horas de Steam', 'Steam hours')}: ${r.upd} ${L(r.upd === 1 ? 'actualizado' : 'actualizados', 'updated')}` + (r.same ? ` · ${r.same} ${L('ya al día', 'up to date')}` : '') + (r.none ? ` · ${r.none} ${L('sin coincidencia', 'no match')}` : '') + (r.loose ? ` · ${r.loose} ${L('dudoso (usa Ajustes → Steam)', 'unsure (use Settings → Steam)')}` : '') : r.same ? L('Las horas ya estaban al día', 'Hours already up to date') : r.loose ? L('Coincidencia dudosa: usa Ajustes → Steam para revisarla', 'Unsure match: use Settings → Steam to review it') : L('No he encontrado ese juego en tu biblioteca de Steam', 'Could not find that game in your Steam library');
+
 /* --- compras de la wishlist: al abrir la app (como mucho una vez al día) mira si algún juego de Deseados ya está en tu biblioteca --- */
 async function steamBuyCheck(force){
   if (!force && (S.steamAuto === false || !S.steamKey || !S.steamId || Date.now() - (S.steamChk || 0) < 24 * 3600 * 1000 || !syncBase())) return null;
@@ -3651,7 +3756,7 @@ async function steamBuyAuto(){
 function steamMatches(lib){   // juegos de la app (cualquier plataforma) ↔ biblioteca de Steam
   const byId = new Map(lib.map(x => [String(x.id), x])), byT = new Map(), byC = new Map(), keys = [];
   for (const x of lib){ const k = normTitle(x.name), c = normTitle(cleanTitle(x.name)); if (!byT.has(k)) byT.set(k, x); if (c && !byC.has(c)) byC.set(c, x); keys.push([k, x]); }
-  const out = [], none = []; let ok = 0;
+  const out = [], none = [], okIds = []; let ok = 0;
   for (const g of list()){
     const k = normTitle(g.title), c = normTitle(cleanTitle(g.title)); let e = null, how = '';
     if (g.steam && byId.has(String(g.steam))){ e = byId.get(String(g.steam)); how = 'id'; }
@@ -3665,10 +3770,10 @@ function steamMatches(lib){   // juegos de la app (cualquier plataforma) ↔ bib
     if (!e){ if (!g.steam && (isPcLike(g) || !plats(g).length)) none.push(g.title); continue; }
     const link = String(g.steam || '') !== String(e.id), up = e.h > (g.played || 0);
     const buy = g.status === 'wish' && (!!g.steam || isPcLike(g));   // estaba en Deseados y ya está en tu biblioteca: lo compraste
-    if (!link && !up && !buy){ ok++; continue; }
+    if (!link && !up && !buy){ ok++; okIds.push(g.id); continue; }
     out.push({id:g.id, title:g.title, sname:e.name, sid:e.id, h:e.h, link, up, how, buy, sel:how !== 'loose'});
   }
-  return {rows:out, none, ok};
+  return {rows:out, none, ok, okIds};
 }
 async function steamSync(){   // vincula los juegos que ya tienes con Steam y trae las horas jugadas
   const u = $('#stu').value.trim();
@@ -3683,7 +3788,7 @@ async function steamSync(){   // vincula los juegos que ya tienes con Steam y tr
   finally { if (b.isConnected){ b.disabled = false; b.textContent = 'Vincular mis juegos y traer horas'; } }
 }
 function steamLinkReview(m){
-  const rows = m.rows, row = (r, i) => `<label class="chk" data-i="${i}" style="align-items:flex-start"><input type="checkbox" data-sel="${i}" ${r.sel ? 'checked' : ''}><span><b data-notr>${esc(r.title)}</b>${r.sname !== r.title ? ` <small data-notr>→ ${esc(r.sname)}</small>` : ''}<br><small>${r.buy ? '<b>Comprado: pasa de Deseados a Backlog</b> · ' : ''}${r.link ? 'Se vincula con Steam' : 'Ya vinculado'} · ${r.h} h jugadas${r.how === 'loose' ? ' · <b>Dudoso: comprueba que es el mismo juego</b>' : ''}</small></span></label>`;
+  const rows = m.rows, row = (r, i) => `<label class="chk" data-i="${i}" style="align-items:flex-start"><input type="checkbox" data-sel="${i}" ${r.sel ? 'checked' : ''}><span><b data-notr>${esc(r.title)}</b>${r.sname !== r.title ? ` <small data-notr>→ ${esc(r.sname)}</small>` : ''}<br><small>${r.buy ? '<b>Comprado: pasa de Deseados a Backlog</b> · ' : ''}${r.link ? 'Se vincula con Steam' : 'Ya vinculado'} ${r.h ? `· ${r.h} h jugadas` : ''}${r.how === 'loose' ? ' · <b>Dudoso: comprueba que es el mismo juego</b>' : ''}</small></span></label>`;
   openSheet(`<div class="top"><h2>Vincular con Steam</h2><button id="x">Atrás</button></div>
     <div class="hint">${rows.length} ${rows.length === 1 ? 'juego' : 'juegos'} de tu lista se pueden vincular o actualizar${m.ok ? ` (otros ${m.ok} ya están al día)` : ''}. Los dudosos vienen sin marcar.</div>
     <div class="btnrow"><button id="sla">Todos</button><button id="sln">Ninguno</button></div>
@@ -3895,9 +4000,15 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 50;
+const APP_VER = 51;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:51, items:[
+    'Ofertas de Steam (opcional, en Ajustes → Steam): los juegos de Deseados con ID de Steam muestran una etiqueta verde con el descuento, sale un aviso al abrir la app (como mucho una vez al día), hay un filtro «En oferta» y puedes elegir el país de los precios.',
+    'Nuevo botón «Buscar en Steam mis deseados sin vincular»: propone el juego de Steam que corresponde a los deseados que no vienen de Steam para poder vigilar sus ofertas.',
+    'Los juegos con ID de Steam tienen un enlace «Ver en Steam» en su ficha (y el historial de precios en SteamDB si están en Deseados).',
+    'Horas jugadas de Steam: botón «Traer horas de Steam» en la ficha del juego y acción «Horas de Steam» en la selección múltiple. Hace falta pegar el nuevo worker.js en Cloudflare para las ofertas.'
+  ]},
   {v:50, items:[
     'Las copias de seguridad ahora guardan todo (juegos con todos sus datos, etiquetas, sagas, colecciones, tier lists y ajustes) y «Restaurar la copia completa» deja la app tal cual estaba; «Volver a esta versión» de la nube también devuelve etiquetas y colecciones.',
     'Etiquetas en el detalle del juego: se añaden al tocarlas, el teclado ya no se cierra, la búsqueda entiende abreviaturas («puz, acti, horr»), «Ver todas» va por orden alfabético y una saga se quita volviendo a pulsarla.',
@@ -4035,7 +4146,7 @@ render();
 if (S.syncCode) setSync(S.syncErr ? 'err' : 'ok');
 newsInit();
 checkSyncLink(); checkRecLink();
-setTimeout(steamBuyAuto, 4000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(steamBuyAuto, 1500); });
+setTimeout(steamAuto, 4000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(steamAuto, 1500); });
 window.addEventListener('hashchange', () => { checkSyncLink(); checkRecLink(); });   // enlace pulsado con la app ya abierta
 
 /* «Atrás»: cierra la ventana abierta; si no hay ninguna y no estás en el inicio, vuelve al inicio; en el inicio, sale como siempre */
