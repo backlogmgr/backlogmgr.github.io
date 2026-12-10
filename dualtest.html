@@ -2,6 +2,8 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prueba de 2 pantallas</title>
+<link rel="manifest" href="dualtest.webmanifest">
+<meta name="theme-color" content="#0f1017">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.45 system-ui,sans-serif;background:#0f1017;color:#eceef6;padding:14px}
@@ -38,6 +40,7 @@ button.pri{background:#7c6cff;border:0;font-weight:700;color:#fff}
 </div>
 
 <script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('dualtest-sw.js').catch(()=>{});
 const $=s=>document.querySelector(s);
 const ID=Math.random().toString(36).slice(2,5).toUpperCase();
 const COLS=['#7c6cff','#e8553d','#059669','#2563eb','#c026d3','#b45309'];
