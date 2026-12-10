@@ -269,7 +269,7 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 .ach img{width:46px;height:46px;border-radius:8px;flex:none;background:var(--panel);object-fit:cover}.ach b{display:block;font-size:14px}.ach small{display:block;color:var(--mute);font-size:12px;line-height:1.35}.ach .ap{color:var(--accent)}
 .steamrow{margin-top:12px}.steamrow .status-line{margin:0 0 6px}.stlinks{display:flex;flex-wrap:wrap;gap:4px 14px}
 /* v55: detalle compacto, barra de lista fija, resúmenes, modo compacto, animaciones, zonas táctiles */
-.detail-head{gap:12px;align-items:flex-start}.detail-head .th{width:64px;border-radius:10px;box-shadow:0 4px 12px #0008}
+.detail-head{gap:12px;align-items:flex-start}.detail-head .th{width:108px;border-radius:10px;box-shadow:0 4px 12px #0008}
 .detail-head .th.edit::after{content:"✎";font-size:12px;padding:3px 0}
 .detail-head .chk2{margin:8px 0 0;gap:6px}.detail-head .cflag{flex:1 1 0;padding:7px 8px;font-size:12.5px;border-radius:10px;min-height:36px}
 .sheet .dstbar{padding-top:8px}.dstbar .seg{flex-wrap:nowrap;gap:4px;margin:0;width:100%}.dstbar .seg button{flex:1 1 0;min-width:0;min-height:44px;font-size:11px;padding:0 2px;border-radius:10px}
@@ -559,7 +559,7 @@ html{background-attachment:fixed}
 :root[data-sp=gb] .bar{background:#9bbc0f;border:1px solid #0f380f}:root[data-sp=gb] .bar i{background:#0f380f;background-image:repeating-linear-gradient(90deg,transparent 0 4px,#9bbc0f 4px 5px)}
 :root[data-sp=gb] nav{border-top:2px solid #0f380f}
 :root[data-sp=gb] .sp-dz{inset:0;background:repeating-linear-gradient(0deg,#0f380f14 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#0f380f14 0 1px,transparent 1px 3px)}
-:root[data-sp=gb] .sp-gbf{inset:0;border:8px solid #c4c1b6;border-bottom-width:18px;border-radius:12px 12px 36px 12px;box-shadow:inset 0 0 0 3px #0f380f}
+:root[data-sp=gb] .sp-gbf{inset:0;border:5px solid #c4c1b6;border-radius:14px;box-shadow:inset 0 0 0 2px #0f380f}
 :root[data-sp=nes] .card{background:#c9c5b8;color:#1a1a1a;--mute:#4a4a42;border:3px solid #111;box-shadow:0 4px 0 #000}
 :root[data-sp=nes] .cover{border-bottom:3px solid #111}
 :root[data-sp=nes] .bar{background:#555}
@@ -649,6 +649,40 @@ html{background-attachment:fixed}
 :root[data-sty=n] .card{box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 12%,transparent)}
 :root[data-sty=n] .sheet{border-color:color-mix(in srgb,var(--accent) 24%,transparent)}
 .thc .spic{position:absolute;left:5px;bottom:3px;font-size:16px;line-height:1;filter:drop-shadow(0 1px 2px #0008)}
+
+/* v58: animaciones y sprites originales */
+@keyframes spwk{0%{transform:translateX(-60px)}100%{transform:translateX(calc(100vw + 60px))}}
+@keyframes sphp{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes spbb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes spcl{0%{transform:translateX(-120px)}100%{transform:translateX(calc(100vw + 120px))}}
+@keyframes spdp{0%{transform:translateY(-10px)}100%{transform:translateY(105vh)}}
+@keyframes sptw{50%{opacity:.15}}
+@keyframes spmq{0%,49%{box-shadow:0 0 0 2px #ff2bd6,4px 4px 0 #00f0ff}50%,100%{box-shadow:0 0 0 2px #00f0ff,4px 4px 0 #ff2bd6}}
+@keyframes spsh{0%{transform:translateX(-80px)}100%{transform:translateX(calc(100vw + 80px))}}
+@keyframes sppl{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-16px) rotateY(180deg)}}
+#spfx .sp-sv,#spov .sp-sv{display:block;image-rendering:pixelated}
+#spov .sp-w{position:fixed;left:0;animation:spwk 26s linear infinite;z-index:61}
+#spov .sp-bob{animation:spbb .5s steps(2) infinite}
+#spov .sp-hop{position:fixed;bottom:64px;animation:sphp 1.2s steps(6) infinite;z-index:61}
+#spfx .sp-cl{position:fixed;left:0;animation:spcl 70s linear infinite}
+#spfx .sp-tw{position:fixed;width:3px;height:3px;background:#fff;animation:sptw 1.8s steps(2) infinite}
+#spfx .sp-dp{position:fixed;top:0;width:3px;height:3px;background:#306230;animation:spdp 9s linear infinite}
+#spfx .sp-ship{position:fixed;left:0;display:flex;align-items:center;animation:spsh 14s linear infinite}
+#spfx .sp-ship i{display:block;width:60px;height:2px;background:linear-gradient(90deg,transparent,#5aa9ff);order:-1}
+#spfx .sp-poly{position:fixed;left:14px;bottom:92px;opacity:.55;animation:sppl 7s ease-in-out infinite;perspective:200px}
+:root[data-sp=arc] .grid>.card:first-child{animation:spmq .9s steps(1) infinite}
+@media(prefers-reduced-motion:reduce){#spfx *,#spov *{animation:none!important}}
+
+/* ===== v58: arreglos de temas especiales ===== */
+:root{scrollbar-width:thin;scrollbar-color:var(--sbar) transparent}
+.sheet,.drawer,.dsb,.popup{scrollbar-width:thin;scrollbar-color:var(--sbar) transparent}
+:root[data-sp]{scrollbar-color:var(--accent) var(--panel)}
+:root[data-sp] *{scrollbar-width:thin;scrollbar-color:var(--accent) var(--panel)}
+:root[data-sp=gb] nav{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+:root[data-sp=gb] .danger{color:#0f380f;background:#8bac0f;border:2px solid #0f380f}
+:root[data-sp] select{font-size:13px;letter-spacing:-.02em}
+@media(max-width:899px){:root[data-sp] nav button .n{left:auto;right:7px;top:3px;font-size:8px;padding:0 3px;min-width:12px;line-height:1.5;border-radius:var(--sr,9px)}:root[data-sp=arc] nav button .n,:root[data-sp=gb] nav button .n,:root[data-sp=nes] nav button .n{font-size:7px;padding:0 2px}}
+@media(min-width:900px){.detail-head .th{width:132px}}
 
 
 </style>
@@ -934,6 +968,31 @@ function themeCss(t){
     ['link', dark ? mix(t.ac, 85, '#fff') : mix(t.ac, 80, '#000')]
   ].map(([k, v]) => `--${k}:${v}`).join(';') + (t.v ? ';' + t.v : '');
 }
+/* v58: sprites originales en píxeles (diseños propios, sin personajes de ninguna saga) */
+const spPix = (rows, pal, px, cls, st) => `<svg class="${cls}" style="${st || ''}" width="${rows[0].length * px}" height="${rows.length * px}" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rows.map((r, y) => [...r].map((c, x) => pal[c] ? `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${pal[c]}"/>` : '').join('')).join('')}</svg>`;
+const SPR = {
+  knight: ['....KKKK....', '...KSSSSK...', '..KSSSSSSK..', '..KSVVVVSK..', '..KSSSSSSK..', '...KKKKKK...', '..RBBBBBBR..', '.RRBBBBBBRR.', '.R.BBBBBB.R.', '...BB..BB...', '...BB..BB...', '..KKK..KKK..'],
+  slime: ['...GGGG...', '..GGGGGG..', '.GWKGGWKG.', '.GGGGGGGG.', 'GGGGGGGGGG', '.DDDDDDDD.'],
+  cloud: ['...WWW....', '.WWWWWWW..', 'WWWWWWWWWW', '.WWWWWWWW.'],
+  gbmon: ['.D......D.', '.DD....DD.', '.DDDDDDDD.', 'DDLDDDDLDD', 'DDDDDDDDDD', '.DDDLLDDD.', '.DD.DD.DD.', '.D..DD..D.'],
+  robot: ['....CC....', '.....C....', '.PPPPPPPP.', 'PPYYPPYYPP', 'PPYYPPYYPP', '.PPPPPPPP.', '..PPPPPP..', '.PP.PP.PP.', '.P..PP..P.'],
+  ship: ['....B......', '...BWB.....', '.BBBWWBBB..', 'BWWWWWWWWBB', '.BBBWWBBB..', '...BWB.....', '....B......']
+};
+const SPK = {
+  K: '#000', S: '#c9c5b8', V: '#1a1a1a', R: '#d6322b', B: '#4da3ff', G: '#2eb872', D: '#0a6a3a', W: '#f0ece0'
+};
+const spWalk = (svg, dur, delay, bottom) => `<div class="sp-w" style="bottom:${bottom}px;animation-duration:${dur}s;animation-delay:${delay}s">${svg}</div>`;
+const SP_ADD = {
+  arc: {fx: () => spJ(8, 'sp-tw', i => `left:${(i * 37 + 7) % 92}%;top:${(i * 23 + 6) % 55}%;animation-delay:${(i % 5) * .4}s`),
+        ov: () => `<div class="sp-hop" style="left:10%">${spPix(SPR.robot, {C: '#00f0ff', P: '#ff2bd6', Y: '#ffe600'}, 4, 'sp-sv')}</div>`},
+  gb: {fx: () => spJ(7, 'sp-dp', i => `left:${(i * 41 + 9) % 90}%;animation-duration:${7 + (i % 4) * 2}s;animation-delay:${-i * 1.7}s`),
+       ov: () => spWalk(spPix(SPR.gbmon, {D: '#0f380f', L: '#9bbc0f'}, 3, 'sp-bob'), 26, 0, 60)},
+  nes: {fx: () => `<div class="sp-cl" style="top:16%;animation-duration:70s;opacity:.4">${spPix(SPR.cloud, {W: '#4da3ff'}, 7, 'sp-sv')}</div><div class="sp-cl" style="top:46%;animation-duration:95s;animation-delay:-40s;opacity:.5">${spPix(SPR.cloud, {W: '#4da3ff'}, 5, 'sp-sv')}</div>`,
+        ov: () => spWalk(spPix(SPR.knight, SPK, 3, 'sp-bob'), 30, 0, 64) + `<div class="sp-hop" style="right:34%">${spPix(SPR.slime, SPK, 3, 'sp-sv')}</div>`},
+  md: {fx: () => `<div class="sp-ship" style="top:34%">${spPix(SPR.ship, {B: '#1e90ff', W: '#e8e8f0'}, 3, 'sp-sv')}<i></i></div>`},
+  ps1: {fx: () => `<div class="sp-poly"><svg viewBox="0 0 60 60" width="54" height="54" aria-hidden="true"><polygon points="30,3 55,20 30,30" fill="#9aa6d6"/><polygon points="30,3 5,20 30,30" fill="#6e7bb8"/><polygon points="5,20 30,30 30,57" fill="#4b5798"/><polygon points="55,20 30,30 30,57" fill="#7783c4"/><polygon points="5,20 30,57 8,40" fill="#38427a"/></svg></div>`}
+};
+SPECIALS.forEach(t => { const a = SP_ADD[t.id]; if (!a) return; const f = t.fx, o = t.ov; if (a.fx) t.fx = () => (f ? f() : '') + a.fx(); if (a.ov) t.ov = (o || '') + a.ov(); });
 function spSetup(sp){   // capas de efectos de los temas especiales (decorativas, no se pueden tocar)
   const fx = document.getElementById('spfx'), ov = document.getElementById('spov'), id = sp ? sp.id : '';
   if (!fx || fx.dataset.id === id) return;
@@ -1103,6 +1162,7 @@ Object.assign(EN, {'Partidas y valoración':'Runs and rating','Horas y duración
 Object.assign(EN, {'En «Mi orden», mantén pulsada cualquier parte de una tarjeta para arrastrarla (ya no se activa la selección múltiple); sigues pudiendo tocar el número para elegir la posición.':'In “Mi orden”, hold any part of a card to drag it (multi-select no longer kicks in); you can still tap the number to pick the position.','El detalle del juego ahora tiene secciones plegables (Partidas y valoración, Horas y duración, Saga etiquetas y colecciones), cerradas por defecto, para que sea menos largo.':'The game detail now has collapsible sections (Runs and rating, Hours and length, Series tags and collections), closed by default, so it is less long.','Copia automática en el dispositivo: una al día al abrir la app (las últimas 7), con botón «Restaurar» en Ajustes → Datos y copias, y un aviso suave si llevas más de un mes sin exportar un archivo.':'Automatic backup on the device: one a day when you open the app (the last 7), with a “Restore” button in Settings → Data and backups, and a gentle reminder if it has been over a month since you exported a file.','Aviso de juegos «estancados»: los que llevan 3 semanas en «Jugando» sin tocarse, con botones para pasarlos a En espera, abandonarlos o seguir con ellos (como mucho una vez por semana; se puede desactivar).':'“Stalled” games notice: games that have been in “Playing” untouched for 3 weeks, with buttons to put them on hold, drop them or keep going (at most once a week; can be turned off).','El botón «Traer horas de Steam» queda alineado con el campo de horas jugadas.':'The “Fetch Steam hours” button is now aligned with the hours played field.'});
 Object.assign(EN, {'Logros de Steam: en el detalle de un juego de Steam hay una sección plegable «Logros de Steam» con el progreso («12 / 50»), cada logro con su icono, descripción, % de jugadores que lo tiene y fecha, y un botón «Marcar como Coronado» cuando los tienes todos. Solo se piden a Steam al desplegar la sección. Hace falta pegar el nuevo worker.js en Cloudflare.':'Steam achievements: in the detail of a Steam game there is a collapsible “Steam achievements” section with your progress (“12 / 50”), each achievement with its icon, description, % of players who have it and date, and a “Mark as Crowned” button once you have them all. They are only requested from Steam when you expand the section. You need to paste the new worker.js in Cloudflare.','Logros de Steam':'Steam achievements','Cargar logros':'Load achievements'});
 Object.assign(EN, {'Temas de color: 24 para elegir (12 oscuros y 12 claros) en Ajustes → Apariencia. Cambia entre Oscuro y Claro y desliza las miniaturas para ver y probar cada tema al instante.':'Color themes: 24 to choose from (12 dark and 12 light) in Settings → Appearance. Switch between Dark and Light and slide through the thumbnails to try each theme instantly.','«Automático» ahora te deja elegir un tema para el modo oscuro y otro para el claro, y la app usa el que toque según tu móvil o PC.':'“Automatic” now lets you pick one theme for dark mode and another for light mode, and the app uses whichever applies on your phone or PC.','La barra del navegador del móvil y el arranque de la app toman el color del tema, sin parpadeo.':'The phone browser bar and app launch take the theme color, with no flicker.','Se guarda solo en este dispositivo. «Automático» sigue el modo claro u oscuro de tu móvil o PC y usa el tema que elijas para cada uno.':'Saved on this device only. “Automatic” follows your phone or PC light/dark mode and uses the theme you pick for each.'});
+Object.assign(EN, {"Arreglos en los temas especiales: Game Boy con marco más fino que ya no tapa el menú de abajo, números del menú sin recortar, botón «Eliminar» legible en Game Boy, portada más grande en el detalle del juego y barras de desplazamiento con el estilo del tema.": "Special theme fixes: thinner Game Boy frame that no longer covers the bottom menu, uncropped menu numbers, readable “Delete” button on Game Boy, bigger cover in the game detail and scrollbars that match the theme.", "Al elegir un tema, la tira de temas ya no vuelve al principio: se queda donde estaba.": "Picking a theme no longer jumps the theme strip back to the start: it stays where it was.", "Animaciones nuevas en Arcade (estrellas y luces parpadeantes), Game Boy (partículas y un bicho pixelado que camina) y NES (nubes, un caballero que camina y un slime que salta).": "New animations in Arcade (twinkling stars and lights), Game Boy (particles and a walking pixel critter) and NES (clouds, a walking knight and a hopping slime).", "Personajes originales en píxeles y low-poly en NES, Game Boy, Arcade, Mega Drive y PlayStation 1 (diseños propios, sin personajes de ninguna saga).": "Original pixel and low-poly characters in NES, Game Boy, Arcade, Mega Drive and PlayStation 1 (our own designs, no characters from any franchise)."});
 Object.assign(EN, {"Nuevos temas especiales (Ajustes → Apariencia → Temas especiales): 17 con fuentes, formas, efectos y animaciones propios. Arcade, Game Boy, NES, Mega Drive, Dreamcast, PlayStation 1, Xbox 360, Steam Deck, Hoguera, Aventura, Visor HUD, Cyberpunk, Refugio (terminal) y las cuatro estaciones. La app funciona igual en todos.": "New special themes (Settings → Appearance → Special themes): 17 with their own fonts, shapes, effects and animations. Arcade, Game Boy, NES, Mega Drive, Dreamcast, PlayStation 1, Xbox 360, Steam Deck, Bonfire, Adventure, HUD Visor, Cyberpunk, Shelter (terminal) and the four seasons. The app works the same in all of them.", "Los colores de las 6 listas (Jugando, Backlog, Deseados, En espera, Abandonados y Completados) ahora cambian con el tema, también en las barras, las etiquetas y los botones.": "The colours of the 6 lists (Playing, Backlog, Wishlist, On hold, Dropped and Completed) now change with the theme, also on bars, labels and buttons.", "Estilo nuevo en 16 temas (hilos finos del color del tema, brillo suave y botones con degradado) y Realeza rediseñado en morado y oro.": "New style on 16 themes (thin lines in the theme colour, soft glow and gradient buttons) and Royalty redesigned in purple and gold.", "El logo de la cabecera y el del panel lateral son ahora idénticos y toman los colores del tema. El icono de la app en la pantalla de inicio no cambia.": "The header logo and the side-panel logo are now identical and take the theme colours. The home-screen app icon doesn't change.", "Se guarda solo en este dispositivo. «Automático» sigue el modo claro u oscuro de tu móvil o PC y usa el tema que elijas para cada uno. Los temas especiales cambian también fuentes, formas y animaciones, y tienen su propio modo claro u oscuro.": "Saved on this device only. “Automatic” follows your phone or PC light/dark mode and uses the theme you pick for each. Special themes also change fonts, shapes and animations, and have their own light or dark mode."});
 Object.assign(EN, {'Detalle del juego más claro: portada más pequeña con Coronado y Casual junto al título, enlaces y oferta de Steam encima de los desplegables, cada desplegable con un resumen de lo que contiene, y la lista (Jugando, Backlog…) en una barra fija abajo siempre a mano.':'Clearer game detail: smaller cover with Crowned and Casual next to the title, Steam links and sale above the collapsible sections, each section with a summary of its contents, and the list (Playing, Backlog…) in a fixed bar at the bottom, always at hand.','Modo compacto (Ajustes → Apariencia): una columna con más juegos por pantalla.':'Compact mode (Settings → Appearance): one column with more games per screen.','Deshacer en vez de confirmar: al mover un juego de lista o eliminarlo sale un aviso con «Deshacer» (eliminar ya no pide pulsar dos veces).':'Undo instead of confirm: moving a game to another list or deleting it shows a notice with “Undo” (deleting no longer asks you to tap twice).','Listas vacías con botones para añadir un juego o importar desde Steam, mensaje mejor en búsquedas sin resultados, botones táctiles de al menos 44 px, animación al completar un juego (la tarjeta late y vibra un instante) y respeto a «reducir movimiento».':'Empty lists with buttons to add a game or import from Steam, a better message when a search has no results, touch buttons of at least 44 px, an animation when you complete a game (the card pulses and vibrates briefly) and support for “reduce motion”.','Modo compacto: lista de una columna con más juegos por pantalla':'Compact mode: one-column list with more games per screen','Añadir juego':'Add game','Importar desde Steam':'Import from Steam'});
 Object.assign(EN, {'Importa tu biblioteca de Steam: en «Importar lista» escribe tu perfil (nombre, ID o enlace) y revisa los juegos antes de añadirlos, con sus horas jugadas. Puedes importar solo los jugados o solo los que no has jugado; las bandas sonoras y demos salen sin marcar. Tu perfil y los «Detalles del juego» deben estar en Público.':'Import your Steam library: in “Import list” type your profile (name, ID or link) and review the games before adding them, with their hours played. You can import only the ones you have played or only the unplayed ones; soundtracks and demos come unticked. Your profile and “Game details” must be Public.','Hace falta pegar el nuevo worker.js en Cloudflare para que Steam funcione.':'You need to paste the new worker.js into Cloudflare for Steam to work.','Colecciones por saga o etiqueta: ahora puedes quitar un juego concreto desde su detalle o desde la selección múltiple. Los quitados a mano aparecen en la colección para devolverlos.':'Collections by series or tag: you can now remove a single game from its detail or from multi-select. The ones removed by hand show up in the collection so you can put them back.','Steam: si la lectura normal no funciona, puedes usar una clave gratuita de la API de Steam (opción desplegable en «Importar lista»), y los errores ahora dicen qué ha pasado.':'Steam: if the normal read does not work, you can use a free Steam API key (collapsible option in “Import list”), and errors now say what happened.','La barra de abajo vuelve a mostrar cuántos juegos hay en cada lista.':'The bottom bar shows how many games are in each list again.','Al editar un juego antes de añadirlo, los botones «Añadir» quedan siempre visibles abajo, y «Cancelar» te pregunta antes de descartar lo que hayas cambiado.':'When you edit a game before adding it, the “Add” buttons stay visible at the bottom, and “Cancel” asks before discarding your changes.','En la revisión de una importación puedes añadir un juego concreto al momento («Añadir este juego ahora»), y si cierras la pantalla por error puedes retomar la importación donde estabas.':'In the import review you can add a single game right away (“Add this game now”), and if you close the screen by mistake you can resume the import where you left off.','Arreglado: una etiqueta o saga que ya no existe se quedaba seleccionada en el filtro y no se podía quitar.':'Fixed: a tag or series that no longer exists stayed selected in the filter and could not be removed.','Arreglado: el formulario ya no salta mientras escribes la saga.':'Fixed: the form no longer jumps while you type the series.','Arreglado: las novedades de la versión 43 salían en español con la app en inglés.':'Fixed: the version 43 news showed in Spanish with the app in English.','Si no carga: usar una clave de la API de Steam':'If it does not load: use a Steam API key','Es gratuita: entra en steamcommunity.com/dev/apikey con tu cuenta, pon cualquier nombre de dominio y copia la clave (32 caracteres). Solo se usa para leer tu biblioteca y se guarda en este dispositivo.':'It is free: go to steamcommunity.com/dev/apikey with your account, enter any domain name and copy the key (32 characters). It is only used to read your library and is stored on this device.','Clave de la API de Steam (opcional)':'Steam API key (optional)','Steam no ha aceptado esa clave de la API. Revísala o déjala en blanco.':'Steam did not accept that API key. Check it or leave it blank.','Steam no ha respondido. Prueba otra vez en un rato o usa una clave de la API (opción de abajo).':'Steam did not respond. Try again in a while or use an API key (option below).'});
@@ -1264,6 +1324,8 @@ const RULES = [
   [/^(\d+) días?$/, (m, n) => `${n} ${n === '1' ? 'day' : 'days'}`],
   [/^(\d+) veces$/, (m, n) => `${n} times`]
 ];
+
+
 function T(str){
   if (LANG !== 'en' || typeof str !== 'string') return str;
   const k = str.trim(); if (!k) return str;
@@ -3534,10 +3596,10 @@ function themesHTML(){
 const spHTML = () => `<div class="thsec">${L('Temas especiales', 'Special themes')}</div><div class="thstrip" data-m="sp">${SPECIALS.map(t => themeMini(t, S.sp === t.id)).join('')}</div>`;
 function scrollThemes(){ document.querySelectorAll('#thbox .thstrip').forEach(st => { const on = st.querySelector('.on'); if (on) st.scrollLeft = Math.max(0, on.offsetLeft - st.offsetLeft - 8); }); }
 function refreshThemes(){
-  const keep = {}; document.querySelectorAll('#thbox .thstrip').forEach(st => keep[st.dataset.m] = st.scrollLeft);
+  const keep = {}; document.querySelectorAll('#thbox .thstrip,#spbox .thstrip').forEach(st => keep[st.dataset.m] = st.scrollLeft);
   $('#thbox').innerHTML = themesHTML();
   const sb = $('#spbox'); if (sb) sb.innerHTML = spHTML();
-  document.querySelectorAll('#thbox .thstrip').forEach(st => { st.scrollLeft = keep[st.dataset.m] || 0; });
+  document.querySelectorAll('#thbox .thstrip,#spbox .thstrip').forEach(st => { st.scrollLeft = keep[st.dataset.m] || 0; });
   document.querySelectorAll('#themeseg button').forEach(b => b.classList.toggle('on', b.dataset.t === (S.theme || 'dark')));
   const sm = document.querySelector('#appacc summary small'); if (sm) sm.textContent = {auto:'Automático', dark:'Oscuro', light:'Claro'}[S.theme || 'dark'];
 }
@@ -4483,9 +4545,15 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 57;
+const APP_VER = 58;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:58, items:[
+    'Arreglos en los temas especiales: Game Boy con marco más fino que ya no tapa el menú de abajo, números del menú sin recortar, botón «Eliminar» legible en Game Boy, portada más grande en el detalle del juego y barras de desplazamiento con el estilo del tema.',
+    'Al elegir un tema, la tira de temas ya no vuelve al principio: se queda donde estaba.',
+    'Animaciones nuevas en Arcade (estrellas y luces parpadeantes), Game Boy (partículas y un bicho pixelado que camina) y NES (nubes, un caballero que camina y un slime que salta).',
+    'Personajes originales en píxeles y low-poly en NES, Game Boy, Arcade, Mega Drive y PlayStation 1 (diseños propios, sin personajes de ninguna saga).'
+  ]},
   {v:57, items:[
     'Nuevos temas especiales (Ajustes → Apariencia → Temas especiales): 17 con fuentes, formas, efectos y animaciones propios. Arcade, Game Boy, NES, Mega Drive, Dreamcast, PlayStation 1, Xbox 360, Steam Deck, Hoguera, Aventura, Visor HUD, Cyberpunk, Refugio (terminal) y las cuatro estaciones. La app funciona igual en todos.',
     'Los colores de las 6 listas (Jugando, Backlog, Deseados, En espera, Abandonados y Completados) ahora cambian con el tema, también en las barras, las etiquetas y los botones.',

@@ -2,6 +2,12 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 58
+- Arreglos en los temas especiales: Game Boy con marco más fino que ya no tapa el menú de abajo, números del menú sin recortar, botón «Eliminar» legible en Game Boy, portada más grande en el detalle del juego y barras de desplazamiento con el estilo del tema.
+- Al elegir un tema, la tira de temas ya no vuelve al principio: se queda donde estaba.
+- Animaciones nuevas en Arcade (estrellas y luces parpadeantes), Game Boy (partículas y un bicho pixelado que camina) y NES (nubes, un caballero que camina y un slime que salta).
+- Personajes originales en píxeles y low-poly en NES, Game Boy, Arcade, Mega Drive y PlayStation 1 (diseños propios, sin personajes de ninguna saga).
+
 ## Versión 57
 - Nuevos temas especiales (Ajustes → Apariencia → Temas especiales): 17 con fuentes, formas, efectos y animaciones propios. Arcade, Game Boy, NES, Mega Drive, Dreamcast, PlayStation 1, Xbox 360, Steam Deck, Hoguera, Aventura, Visor HUD, Cyberpunk, Refugio (terminal) y las cuatro estaciones. La app funciona igual en todos.
 - Los colores de las 6 listas (Jugando, Backlog, Deseados, En espera, Abandonados y Completados) ahora cambian con el tema, también en las barras, las etiquetas y los botones.
