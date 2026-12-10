@@ -2,6 +2,11 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 56
+- Temas de color: 24 para elegir (12 oscuros y 12 claros) en Ajustes → Apariencia. Cambia entre Oscuro y Claro y desliza las miniaturas para ver y probar cada tema al instante.
+- «Automático» ahora te deja elegir un tema para el modo oscuro y otro para el claro, y la app usa el que toque según tu móvil o PC.
+- La barra del navegador del móvil y el arranque de la app toman el color del tema, sin parpadeo.
+
 ## Versión 55
 - Detalle del juego más claro: portada más pequeña con Coronado y Casual junto al título, enlaces y oferta de Steam encima de los desplegables, cada desplegable con un resumen de lo que contiene, y la lista (Jugando, Backlog…) en una barra fija abajo siempre a mano.
 - Modo compacto (Ajustes → Apariencia): una columna con más juegos por pantalla.

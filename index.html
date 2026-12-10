@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1017">
-<script>try{var t=(JSON.parse(localStorage.getItem("backlog.settings.v1"))||{}).theme||"dark";document.documentElement.dataset.theme=(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches))?"light":"dark"}catch(e){}</script>
+<script>try{var st=JSON.parse(localStorage.getItem("backlog.settings.v1"))||{},t=st.theme||"dark",lt=t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches),de=document.documentElement;de.dataset.theme=lt?"light":"dark";var tc=JSON.parse(localStorage.getItem("backlog.tcss")||"{}");if(tc[lt?"l":"d"])de.style.cssText=tc[lt?"l":"d"];if(tc[lt?"lb":"db"])document.querySelector("meta[name=theme-color]").content=tc[lt?"lb":"db"]}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -18,7 +18,7 @@
   --good:#3ecf8e; --warn:#f5a524; --bad:#ef5b6b; --r:16px;
   --playing:#7c6cff; --backlog:#4aa8ff; --wish:#c084fc; --hold:#f5a524; --dropped:#ef5b6b; --done:#3ecf8e;
   --hdr:rgba(15,16,23,.72); --navbg:rgba(24,26,37,.93); --navbg2:rgba(24,26,37,.8); --glow1:#3a2f8a55; --glow2:#1b5a8a40;
-  --track:#ffffff14; --danger-t:#ff8d99; --link:#9a8dff; --scrim:#000b; --shadow:#0008; --sbar:#ffffff30;
+  --on:#fff; --track:#ffffff14; --danger-t:#ff8d99; --link:#9a8dff; --scrim:#000b; --shadow:#0008; --sbar:#ffffff30;
 }
 :root[data-theme=light]{
   --bg:#f3f4fa; --panel:#ffffff; --panel2:#eceef7; --line:#1a1d3314; --text:#171a2b; --mute:#5b6180;
@@ -38,6 +38,18 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);bord
 button:hover{filter:brightness(1.18)}
 button:active{transform:scale(.97)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+[style*='--c:var(--playing)']{--on-c:var(--on)}
+.thsec{margin:6px 0 4px;font-size:12px;color:var(--mute)}
+.thstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 2px 10px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.thc{flex:none;width:104px;padding:0;border:0;background:none;scroll-snap-align:start;text-align:center;font-size:12px;font-weight:600;color:var(--text);min-height:0}
+.thc .mini{display:flex;height:70px;border-radius:12px;overflow:hidden;border:2px solid var(--line);position:relative;margin-bottom:5px}
+.thc.on .mini{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.thc .ms{width:20px;flex:none}.thc .mm{flex:1;padding:6px 5px;display:flex;flex-direction:column;gap:4px}
+.thc .mm i{display:block;border-radius:3px}.thc .mc{display:flex;gap:4px;flex:1}.thc .mc i{flex:1}
+.thc .mb{height:9px;border-radius:5px}
+.thc .ck2{position:absolute;right:4px;top:4px;width:16px;height:16px;border-radius:50%;display:none;place-items:center;font-size:10px;font-weight:800}
+.thc.on .ck2{display:grid}
+
 textarea{max-width:100%;resize:vertical}
 .fsel{background-color:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 34px 10px 12px;width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background-repeat:no-repeat;background-position:right 12px center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239096b0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
 .fsel[hidden]{display:none}.trow>.fsel{flex:1 1 0;min-width:0}.fsel.act{border-color:var(--accent);color:#fff}
@@ -54,7 +66,7 @@ textarea{max-width:100%;resize:vertical}
 .sw{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}.sw button{width:30px;height:30px;border-radius:50%;border:3px solid transparent;background:var(--tc);padding:0}.sw button.on{border-color:#fff}
 .swc{position:relative;display:inline-block;width:30px;height:30px;border-radius:50%;border:3px solid transparent;margin:0;cursor:pointer;background:conic-gradient(#f55,#fd5,#5f5,#5ff,#55f,#f5f,#f55);overflow:hidden}
 .swc.on{border-color:#fff;background:var(--tc,#888)}.swc input{position:absolute;inset:-6px;width:44px;height:44px;opacity:0;cursor:pointer;border:0;padding:0}
-.seg{display:flex;gap:6px;margin:6px 0 10px}.seg button{flex:1}.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg{display:flex;gap:6px;margin:6px 0 10px}.seg button{flex:1}.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
 .hist h3{margin:16px 0 6px;font-size:15px}.hist ul{margin:0;padding-left:20px;color:var(--text)}.hist li{margin:4px 0;font-size:13.5px;line-height:1.4}.hist .cur{font-size:11px;color:var(--accent);margin-left:6px}
 
 #q::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
@@ -117,7 +129,7 @@ nav button svg{width:22px;height:22px}
 nav button.on{color:var(--c)}
 nav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--c)}
 nav button .n{position:absolute;top:5px;left:calc(50% + 8px);background:var(--panel2);color:var(--text);border-radius:9px;padding:0 5px;font-size:10px;min-width:16px;text-align:center}
-nav button.on .n{background:var(--c);color:#fff}
+nav button.on .n{background:var(--c);color:var(--on-c,#fff)}
 nav .sh{display:none}
 nav .nsec{display:none}
 nav .tl{display:none}
@@ -136,12 +148,12 @@ nav .tl{display:none}
 #cgm button{background:var(--panel2)}
 nav .cust .lg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.seg2{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel2)}.seg2 button{padding:5px 12px;font-size:12px;font-weight:600;border:0;background:none;color:var(--mute);border-radius:0}.seg2 button.on{background:var(--accent);color:#fff}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel2)}.seg2 button{padding:5px 12px;font-size:12px;font-weight:600;border:0;background:none;color:var(--mute);border-radius:0}.seg2 button.on{background:var(--accent);color:var(--on)}
 .pcfg{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}.pcfg input{width:86px;text-align:center}.pcfg span{color:var(--mute);font-size:14px}
 .chbar{height:10px;border-radius:999px;background:var(--panel2);overflow:hidden;margin:14px 2px 0}.chbar i{display:block;height:100%;background:var(--accent);border-radius:999px}
 .hint.ctr{text-align:center;margin-top:8px}
 
-.fab{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));height:58px;min-width:58px;border-radius:20px;border:0;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 17px;font-weight:700;box-shadow:0 10px 28px #5b4fe055,0 2px 6px #0006;z-index:7}
+.fab{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));height:58px;min-width:58px;border-radius:20px;border:0;background:var(--grad);color:var(--on);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 17px;font-weight:700;box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 38%,transparent),0 2px 6px #0006;z-index:7}
 .fab svg{width:26px;height:26px}
 .fab span{display:none}
 
@@ -156,7 +168,7 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 .ph{width:100%;height:100%;display:grid;place-items:center;font-size:36px;font-weight:800;letter-spacing:-1px;color:#ffffffa8;padding:10px;text-align:center}
 .chip{position:absolute;left:8px;bottom:9px;z-index:3;color:#fff;background:#000a;backdrop-filter:blur(4px);border:1px solid #ffffff1f;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:600;max-width:calc(100% - 16px);display:flex;flex-wrap:wrap;column-gap:0;line-height:1.35}
 .chip .cp{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chip .ch{flex:none;max-width:100%;white-space:nowrap}.chip .sp{font-style:normal;white-space:pre}.chip.two .sp{color:transparent}
-.badge{position:absolute;right:8px;top:8px;z-index:3;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700;color:#fff;background:var(--c)}
+.badge{position:absolute;right:8px;top:8px;z-index:3;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700;color:var(--on-c,#fff);background:var(--c)}
 .rate{position:absolute;left:8px;top:8px;z-index:3;background:#000a;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:700;color:#ffc53d}
 .meta{padding:10px 11px 11px;display:flex;flex-direction:column;gap:8px}
 .meta h3{margin:0;font-size:13.5px;font-weight:650;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;cursor:pointer}
@@ -166,7 +178,7 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 .pg{display:flex;align-items:center;gap:9px}.pg .bar{flex:1}
 .row{display:flex;align-items:center;gap:6px}
 .pct{font-size:12px;font-weight:700;color:var(--mute);min-width:34px;text-align:right}
-.row .go{flex:1;min-width:0;white-space:nowrap;height:36px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:650;padding:8px 6px;border:0;background:var(--c);color:#fff;border-radius:11px;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 35%,transparent)}
+.row .go{flex:1;min-width:0;white-space:nowrap;height:36px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:650;padding:8px 6px;border:0;background:var(--c);color:var(--on-c,#fff);border-radius:11px;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 35%,transparent)}
 .row .go svg{width:13px;height:13px}
 .row .more{flex:none;padding:0;width:36px;height:36px;display:grid;place-items:center;font-size:16px;line-height:1}
 
@@ -181,11 +193,11 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 .sheet h3{font-size:12px;margin:20px 0 4px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{flex:1 1 30%;font-size:13px;padding:10px 6px}
-.seg button.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:650}
+.seg button.on{background:var(--c);border-color:var(--c);color:var(--on-c,#fff);font-weight:650}
 .hint{font-size:12px;color:var(--mute);margin:6px 0}
 .btnrow{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
 .btnrow button{flex:1;padding:11px 14px}
-.pri{background:var(--grad);border:0;color:#fff;font-weight:700;box-shadow:0 6px 18px #5b4fe040}
+.pri{background:var(--grad);border:0;color:var(--on);font-weight:700;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 28%,transparent)}
 .danger{color:var(--danger-t);background:#ef5b6b18;border-color:#ef5b6b55}
 .detail-head{display:flex;gap:14px}
 .detail-head .th{width:88px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;flex:none;background:var(--panel2);box-shadow:0 8px 20px #0008}
@@ -279,7 +291,7 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 .dsec>summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
 .dsec>summary::-webkit-details-marker{display:none}.dsec>summary::after{content:"▾";color:var(--mute);transition:transform .2s}.dsec[open]>summary::after{transform:rotate(180deg)}
 .dsec>.dsb{padding:0 14px 14px}.dsec>.dsb>label:first-child{margin-top:0}
-.card .pos{position:absolute;left:7px;top:7px;z-index:5;min-width:28px;height:28px;padding:0 7px;display:grid;place-items:center;border-radius:14px;background:var(--grad);color:#fff;font-weight:800;font-size:13px;box-shadow:0 0 0 1.5px #fff9,0 2px 6px #0006;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.card .pos{position:absolute;left:7px;top:7px;z-index:5;min-width:28px;height:28px;padding:0 7px;display:grid;place-items:center;border-radius:14px;background:var(--grad);color:var(--on);font-weight:800;font-size:13px;box-shadow:0 0 0 1.5px #fff9,0 2px 6px #0006;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 .card.hp .sale{top:41px}
 .card.hp{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .selecting .card .pos{display:none}.selecting .card.hp .sale{top:7px}
@@ -337,7 +349,7 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 .run .mini{margin:0;height:34px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .tags button{padding:6px 12px;font-size:13px;border-radius:16px}
-.tags button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tags button.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
 .link{display:inline-block;margin-top:10px;font-size:13px}
 .chk{display:flex;gap:10px;align-items:center;margin:12px 0 0;font-size:14px;font-weight:500;letter-spacing:0;color:inherit}
 .chk input{width:auto;padding:0;accent-color:var(--accent);flex:none}
@@ -485,14 +497,14 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
 .imr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:9px 10px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);margin-bottom:7px;cursor:pointer}
 .imr:not(.on){opacity:.55}
 .imr .ick{flex:none;width:26px;height:26px;border-radius:8px;padding:0;border:2px solid var(--line);background:var(--bg);color:transparent;font-weight:900;line-height:1}
-.imr.on .ick{background:var(--accent);border-color:var(--accent);color:#fff}
+.imr.on .ick{background:var(--accent);border-color:var(--accent);color:var(--on)}
 .imr .t{flex:1;min-width:0}
 .imr .t b{display:block;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .imr .t small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .imr .fl{display:block;font-style:normal;font-size:11.5px;font-weight:650;color:#e5a53a;margin-top:3px}
 .imr .ied{flex:none;width:34px;height:34px;padding:0;border-radius:10px;font-size:15px}
 .imr .iebox{flex-basis:100%;display:grid;gap:8px;cursor:default}
-#iwarn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#iwarn.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
 .imbar{position:sticky;bottom:0;padding:14px 0 4px;margin-top:6px;background:linear-gradient(transparent,var(--panel) 35%)}
 .imbar button{width:100%;padding:13px}.imbar button:disabled{opacity:.45}
 .news{position:relative;margin:0 0 14px;padding:14px 44px 14px 16px;border-radius:16px;background:linear-gradient(135deg,#5b4fe022,#2fbf8f1f);border:1px solid var(--accent)}
@@ -649,14 +661,60 @@ function load(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return
 function store(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(_) { return false; } }
 let D = load(KEY, {games:{}});
 const DEFAULT_PROXY = 'https://backlog-proxy.backlogmgr.workers.dev/?url=';   // tu Worker de Cloudflare (proxy de SteamGridDB + sincronización)
-let S = Object.assign({sgdbKey:'', proxy:'', lastPlatform:'PC', sort:'updated', sorts:{}, theme:'dark', syncCode:'', lastSync:0, syncErr:'', lastSnap:''}, load(SKEY, {}));
+let S = Object.assign({sgdbKey:'', proxy:'', lastPlatform:'PC', sort:'updated', sorts:{}, theme:'dark', themeD:'violeta', themeL:'lavanda', syncCode:'', lastSync:0, syncErr:'', lastSnap:''}, load(SKEY, {}));
 if (/sluacesmartin\.workers\.dev/.test(S.proxy)) S.proxy = '';   // dirección antigua del Worker: se usa la nueva por defecto
 const proxyUrl = () => S.proxy || DEFAULT_PROXY;
 const themeMQ = matchMedia('(prefers-color-scheme: light)');
+/* ---------- temas: id, nombre, modo (d oscuro / l claro), fondo, panel, acento, acento 2, texto, texto sobre el acento ---------- */
+const THEMES = [
+  ['violeta','Violeta','d','#0f1017','#181a25','#7c6cff','#3fa7ff','#eceef6','#ffffff'],
+  ['oceano','Océano','d','#0a1220','#12203a','#38bdf8','#2563eb','#e3f2ff','#04202e'],
+  ['bosque','Bosque','d','#0b140f','#13221a','#34d399','#a3e635','#e2f7ec','#032016'],
+  ['brasa','Brasa','d','#140c0a','#231512','#f97316','#ef4444','#ffe9dc','#2a1000'],
+  ['rosaneon','Rosa neón','d','#170a14','#26121f','#f472b6','#c026d3','#ffe6f2','#2a0a1a'],
+  ['carmesi','Carmesí','d','#0a0a0a','#161012','#e11d48','#7f1d1d','#fde7ec','#ffffff'],
+  ['mono','Monocromo','d','#0a0a0a','#161616','#e5e5e5','#737373','#f5f5f5','#0a0a0a'],
+  ['realeza','Realeza','d','#0c0912','#171122','#e5b94e','#7c3aed','#f5ecd0','#241a00'],
+  ['turquesa','Turquesa','d','#08141a','#0f222b','#2dd4bf','#0891b2','#dcfbf5','#032420'],
+  ['ambar','Terminal ámbar','d','#0b0800','#17120a','#ffb000','#b45309','#ffe9b8','#1a1000'],
+  ['nord','Nord','d','#2e3440','#3b4252','#88c0d0','#81a1c1','#eceff4','#1d2530'],
+  ['matrix','Matrix','d','#020a04','#08160b','#22ff66','#15803d','#d6ffe3','#00240c'],
+  ['lavanda','Lavanda','l','#f3f1ff','#ffffff','#7c6cff','#b9b2ff','#25224a','#ffffff'],
+  ['cielo','Cielo','l','#f0f7ff','#ffffff','#2563eb','#60a5fa','#0f2547','#ffffff'],
+  ['menta','Menta','l','#f0faf5','#ffffff','#059669','#34d399','#0b3324','#ffffff'],
+  ['coral','Coral','l','#fff4f0','#ffffff','#e8553d','#f59e0b','#4a1b12','#ffffff'],
+  ['rosachicle','Rosa chicle','l','#fff0f6','#ffffff','#d6336c','#ec4899','#4a1230','#ffffff'],
+  ['papel','Papel','l','#f7f1e3','#fffaf0','#8b5e34','#c9a36b','#33261a','#ffffff'],
+  ['marfil','Marfil y oro','l','#ffffff','#faf8f1','#b8932a','#1c1a14','#1c1a14','#1c1a14'],
+  ['nieve','Nieve','l','#f1f5f9','#ffffff','#475569','#94a3b8','#0f172a','#ffffff'],
+  ['aqua','Aqua','l','#ecfeff','#ffffff','#0891b2','#22d3ee','#083344','#ffffff'],
+  ['lima','Lima','l','#f7fee7','#ffffff','#65a30d','#a3e635','#1a2e05','#1a2e05'],
+  ['solarizado','Solarizado','l','#fdf6e3','#fffbef','#268bd2','#2aa198','#073642','#ffffff'],
+  ['vino','Vino','l','#fff5f5','#ffffff','#9f1239','#e11d48','#4c0519','#ffffff']
+].map(([id, n, m, bg, p, ac, a2, tx, on]) => ({id, n, m, bg, p, ac, a2, tx, on}));
+const themeById = (id, m) => THEMES.find(t => t.id === id && t.m === m) || THEMES.find(t => t.m === m);
+function themeCss(t){
+  if (t.id === 'violeta') return '';   // el oscuro por defecto es el del propio CSS
+  const dark = t.m === 'd', mix = (a, pc, b) => `color-mix(in srgb,${a} ${pc}%,${b})`;
+  return [
+    ['bg', t.bg], ['panel', t.p], ['panel2', mix(t.p, 88, t.tx)], ['line', mix(t.tx, 13, 'transparent')], ['text', t.tx], ['mute', mix(t.tx, 58, t.bg)],
+    ['accent', t.ac], ['accent2', t.a2], ['grad', `linear-gradient(135deg,${t.ac},${t.a2})`], ['on', t.on], ['playing', t.ac],
+    ['hdr', mix(t.bg, 80, 'transparent')], ['navbg', mix(t.p, 94, 'transparent')], ['navbg2', mix(t.p, 82, 'transparent')],
+    ['glow1', mix(t.ac, dark ? 22 : 14, 'transparent')], ['glow2', mix(t.a2, dark ? 18 : 12, 'transparent')], ['track', mix(t.tx, 13, 'transparent')],
+    ['link', dark ? mix(t.ac, 85, '#fff') : mix(t.ac, 80, '#000')]
+  ].map(([k, v]) => `--${k}:${v}`).join(';');
+}
 function applyTheme(){
-  const t = S.theme || 'dark', light = t === 'light' || (t === 'auto' && themeMQ.matches);
-  document.documentElement.dataset.theme = light ? 'light' : 'dark';
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = light ? '#f3f4fa' : '#0f1017';
+  const mode = S.theme || 'dark', light = mode === 'light' || (mode === 'auto' && themeMQ.matches), root = document.documentElement;
+  const t = themeById(light ? S.themeL : S.themeD, light ? 'l' : 'd');
+  root.dataset.theme = light ? 'light' : 'dark';
+  root.style.cssText = themeCss(t);
+  const bgc = t.id === 'violeta' ? '#0f1017' : t.bg;
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = bgc;
+  try {   // caché para que al abrir la app no parpadee el tema por defecto
+    const cd = themeById(S.themeD, 'd'), cl = themeById(S.themeL, 'l');
+    localStorage.setItem('backlog.tcss', JSON.stringify({d:themeCss(cd), l:themeCss(cl), db:cd.id === 'violeta' ? '#0f1017' : cd.bg, lb:cl.bg}));
+  } catch(_){}
 }
 themeMQ.addEventListener('change', () => { if (S.theme === 'auto') applyTheme(); });
 applyTheme();
@@ -804,6 +862,7 @@ Object.assign(EN, {'«Mi orden» ahora se ve como una lista normal, con las mism
 Object.assign(EN, {'Partidas y valoración':'Runs and rating','Horas y duración':'Hours and length','Saga, etiquetas y colecciones':'Series, tags and collections','Copia automática en este dispositivo (una al día, las últimas 7)':'Automatic backup on this device (one a day, the last 7)','Avisar de los juegos de «Jugando» sin tocar en 3 semanas':'Warn about “Playing” games untouched for 3 weeks','Se guardan en este navegador: sirven para deshacer un error, pero no si borras los datos del navegador. Para eso exporta una copia a un archivo.':'They are stored in this browser: they help undo a mistake, but not if you clear the browser data. For that, export a backup to a file.','Mantén pulsada una tarjeta para moverla; toca el número para elegir su posición':'Hold a card to move it; tap the number to pick its position'});
 Object.assign(EN, {'En «Mi orden», mantén pulsada cualquier parte de una tarjeta para arrastrarla (ya no se activa la selección múltiple); sigues pudiendo tocar el número para elegir la posición.':'In “Mi orden”, hold any part of a card to drag it (multi-select no longer kicks in); you can still tap the number to pick the position.','El detalle del juego ahora tiene secciones plegables (Partidas y valoración, Horas y duración, Saga etiquetas y colecciones), cerradas por defecto, para que sea menos largo.':'The game detail now has collapsible sections (Runs and rating, Hours and length, Series tags and collections), closed by default, so it is less long.','Copia automática en el dispositivo: una al día al abrir la app (las últimas 7), con botón «Restaurar» en Ajustes → Datos y copias, y un aviso suave si llevas más de un mes sin exportar un archivo.':'Automatic backup on the device: one a day when you open the app (the last 7), with a “Restore” button in Settings → Data and backups, and a gentle reminder if it has been over a month since you exported a file.','Aviso de juegos «estancados»: los que llevan 3 semanas en «Jugando» sin tocarse, con botones para pasarlos a En espera, abandonarlos o seguir con ellos (como mucho una vez por semana; se puede desactivar).':'“Stalled” games notice: games that have been in “Playing” untouched for 3 weeks, with buttons to put them on hold, drop them or keep going (at most once a week; can be turned off).','El botón «Traer horas de Steam» queda alineado con el campo de horas jugadas.':'The “Fetch Steam hours” button is now aligned with the hours played field.'});
 Object.assign(EN, {'Logros de Steam: en el detalle de un juego de Steam hay una sección plegable «Logros de Steam» con el progreso («12 / 50»), cada logro con su icono, descripción, % de jugadores que lo tiene y fecha, y un botón «Marcar como Coronado» cuando los tienes todos. Solo se piden a Steam al desplegar la sección. Hace falta pegar el nuevo worker.js en Cloudflare.':'Steam achievements: in the detail of a Steam game there is a collapsible “Steam achievements” section with your progress (“12 / 50”), each achievement with its icon, description, % of players who have it and date, and a “Mark as Crowned” button once you have them all. They are only requested from Steam when you expand the section. You need to paste the new worker.js in Cloudflare.','Logros de Steam':'Steam achievements','Cargar logros':'Load achievements'});
+Object.assign(EN, {'Temas de color: 24 para elegir (12 oscuros y 12 claros) en Ajustes → Apariencia. Cambia entre Oscuro y Claro y desliza las miniaturas para ver y probar cada tema al instante.':'Color themes: 24 to choose from (12 dark and 12 light) in Settings → Appearance. Switch between Dark and Light and slide through the thumbnails to try each theme instantly.','«Automático» ahora te deja elegir un tema para el modo oscuro y otro para el claro, y la app usa el que toque según tu móvil o PC.':'“Automatic” now lets you pick one theme for dark mode and another for light mode, and the app uses whichever applies on your phone or PC.','La barra del navegador del móvil y el arranque de la app toman el color del tema, sin parpadeo.':'The phone browser bar and app launch take the theme color, with no flicker.','Se guarda solo en este dispositivo. «Automático» sigue el modo claro u oscuro de tu móvil o PC y usa el tema que elijas para cada uno.':'Saved on this device only. “Automatic” follows your phone or PC light/dark mode and uses the theme you pick for each.'});
 Object.assign(EN, {'Detalle del juego más claro: portada más pequeña con Coronado y Casual junto al título, enlaces y oferta de Steam encima de los desplegables, cada desplegable con un resumen de lo que contiene, y la lista (Jugando, Backlog…) en una barra fija abajo siempre a mano.':'Clearer game detail: smaller cover with Crowned and Casual next to the title, Steam links and sale above the collapsible sections, each section with a summary of its contents, and the list (Playing, Backlog…) in a fixed bar at the bottom, always at hand.','Modo compacto (Ajustes → Apariencia): una columna con más juegos por pantalla.':'Compact mode (Settings → Appearance): one column with more games per screen.','Deshacer en vez de confirmar: al mover un juego de lista o eliminarlo sale un aviso con «Deshacer» (eliminar ya no pide pulsar dos veces).':'Undo instead of confirm: moving a game to another list or deleting it shows a notice with “Undo” (deleting no longer asks you to tap twice).','Listas vacías con botones para añadir un juego o importar desde Steam, mensaje mejor en búsquedas sin resultados, botones táctiles de al menos 44 px, animación al completar un juego (la tarjeta late y vibra un instante) y respeto a «reducir movimiento».':'Empty lists with buttons to add a game or import from Steam, a better message when a search has no results, touch buttons of at least 44 px, an animation when you complete a game (the card pulses and vibrates briefly) and support for “reduce motion”.','Modo compacto: lista de una columna con más juegos por pantalla':'Compact mode: one-column list with more games per screen','Añadir juego':'Add game','Importar desde Steam':'Import from Steam'});
 Object.assign(EN, {'Importa tu biblioteca de Steam: en «Importar lista» escribe tu perfil (nombre, ID o enlace) y revisa los juegos antes de añadirlos, con sus horas jugadas. Puedes importar solo los jugados o solo los que no has jugado; las bandas sonoras y demos salen sin marcar. Tu perfil y los «Detalles del juego» deben estar en Público.':'Import your Steam library: in “Import list” type your profile (name, ID or link) and review the games before adding them, with their hours played. You can import only the ones you have played or only the unplayed ones; soundtracks and demos come unticked. Your profile and “Game details” must be Public.','Hace falta pegar el nuevo worker.js en Cloudflare para que Steam funcione.':'You need to paste the new worker.js into Cloudflare for Steam to work.','Colecciones por saga o etiqueta: ahora puedes quitar un juego concreto desde su detalle o desde la selección múltiple. Los quitados a mano aparecen en la colección para devolverlos.':'Collections by series or tag: you can now remove a single game from its detail or from multi-select. The ones removed by hand show up in the collection so you can put them back.','Steam: si la lectura normal no funciona, puedes usar una clave gratuita de la API de Steam (opción desplegable en «Importar lista»), y los errores ahora dicen qué ha pasado.':'Steam: if the normal read does not work, you can use a free Steam API key (collapsible option in “Import list”), and errors now say what happened.','La barra de abajo vuelve a mostrar cuántos juegos hay en cada lista.':'The bottom bar shows how many games are in each list again.','Al editar un juego antes de añadirlo, los botones «Añadir» quedan siempre visibles abajo, y «Cancelar» te pregunta antes de descartar lo que hayas cambiado.':'When you edit a game before adding it, the “Add” buttons stay visible at the bottom, and “Cancel” asks before discarding your changes.','En la revisión de una importación puedes añadir un juego concreto al momento («Añadir este juego ahora»), y si cierras la pantalla por error puedes retomar la importación donde estabas.':'In the import review you can add a single game right away (“Add this game now”), and if you close the screen by mistake you can resume the import where you left off.','Arreglado: una etiqueta o saga que ya no existe se quedaba seleccionada en el filtro y no se podía quitar.':'Fixed: a tag or series that no longer exists stayed selected in the filter and could not be removed.','Arreglado: el formulario ya no salta mientras escribes la saga.':'Fixed: the form no longer jumps while you type the series.','Arreglado: las novedades de la versión 43 salían en español con la app en inglés.':'Fixed: the version 43 news showed in Spanish with the app in English.','Si no carga: usar una clave de la API de Steam':'If it does not load: use a Steam API key','Es gratuita: entra en steamcommunity.com/dev/apikey con tu cuenta, pon cualquier nombre de dominio y copia la clave (32 caracteres). Solo se usa para leer tu biblioteca y se guarda en este dispositivo.':'It is free: go to steamcommunity.com/dev/apikey with your account, enter any domain name and copy the key (32 characters). It is only used to read your library and is stored on this device.','Clave de la API de Steam (opcional)':'Steam API key (optional)','Steam no ha aceptado esa clave de la API. Revísala o déjala en blanco.':'Steam did not accept that API key. Check it or leave it blank.','Steam no ha respondido. Prueba otra vez en un rato o usa una clave de la API (opción de abajo).':'Steam did not respond. Try again in a while or use an API key (option below).'});
 Object.assign(EN, {
@@ -3225,6 +3284,20 @@ function openTrash(){
 }
 
 /* --- ajustes --- */
+const themeMini = (t, sel) => `<button class="thc ${sel ? 'on' : ''}" data-th="${t.id}" aria-label="${t.n}" aria-pressed="${sel}"><div class="mini" style="background:${t.bg}"><div class="ms" style="background:${t.p}"></div><div class="mm"><div class="mc"><i style="background:${t.p};border:1px solid ${t.tx}22"></i><i style="background:${t.a2}"></i></div><div class="mb" style="background:${t.ac}"></div></div><span class="ck2" style="background:${t.ac};color:${t.on}">✓</span></div><span data-notr>${t.n}</span></button>`;
+function themesHTML(){
+  const strip = (m, title) => `${title ? `<div class="thsec">${title}</div>` : ''}<div class="thstrip" data-m="${m}">${THEMES.filter(t => t.m === m).map(t => themeMini(t, t.id === (m === 'l' ? S.themeL : S.themeD))).join('')}</div>`;
+  const mode = S.theme || 'dark';
+  return mode === 'light' ? strip('l') : mode === 'dark' ? strip('d') : strip('d', L('Cuando el sistema esté en oscuro', 'When the system is dark')) + strip('l', L('Cuando el sistema esté en claro', 'When the system is light'));
+}
+function scrollThemes(){ document.querySelectorAll('#thbox .thstrip').forEach(st => { const on = st.querySelector('.on'); if (on) st.scrollLeft = Math.max(0, on.offsetLeft - st.offsetLeft - 8); }); }
+function refreshThemes(){
+  const keep = {}; document.querySelectorAll('#thbox .thstrip').forEach(st => keep[st.dataset.m] = st.scrollLeft);
+  $('#thbox').innerHTML = themesHTML();
+  document.querySelectorAll('#thbox .thstrip').forEach(st => { st.scrollLeft = keep[st.dataset.m] || 0; });
+  document.querySelectorAll('#themeseg button').forEach(b => b.classList.toggle('on', b.dataset.t === (S.theme || 'dark')));
+  const sm = document.querySelector('#appacc summary small'); if (sm) sm.textContent = {auto:'Automático', dark:'Oscuro', light:'Claro'}[S.theme || 'dark'];
+}
 function openSettings(which){   // which: sección que debe quedar abierta al volver desde otra pantalla ('data' | 'sync' | 'tags' | 'hltb')
   which = typeof which === 'string' ? which : '';
   const trashN = trashList().length;
@@ -3246,7 +3319,8 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
       <label class="chk"><input type="checkbox" id="stcompact" ${S.compact ? 'checked' : ''}> Modo compacto: lista de una columna con más juegos por pantalla</label>
       <label>Tema</label>
       <div class="seg" id="themeseg">${[['auto', 'Automático'], ['dark', 'Oscuro'], ['light', 'Claro']].map(([v, l]) => `<button data-t="${v}" class="${(S.theme || 'dark') === v ? 'on' : ''}" style="--c:var(--accent)">${l}</button>`).join('')}</div>
-      <div class="hint">Se guarda solo en este dispositivo. «Automático» sigue el modo claro u oscuro de tu móvil o PC.</div>
+      <div id="thbox">${themesHTML()}</div>
+      <div class="hint">Se guarda solo en este dispositivo. «Automático» sigue el modo claro u oscuro de tu móvil o PC y usa el tema que elijas para cada uno.</div>
       <label>Idioma</label>
       <div class="seg" id="langseg" data-notr>${[['es', 'Español'], ['en', 'English']].map(([v, l]) => `<button data-l="${v}" class="${LANG === v ? 'on' : ''}" style="--c:var(--accent)">${l}</button>`).join('')}</div>
     </div></details>
@@ -3291,7 +3365,9 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
   $('#abbox').onclick = async e => { const b = e.target.closest('[data-rs]'); if (!b) return; const o = (await abAll()).find(x => String(x.t) === b.dataset.rs); if (o) bkAsk(o.j); };
   $('#copyall').onclick = () => copyLists(); if ($('#copycur')) $('#copycur').onclick = () => copyLists(UI.tab);
   $('#stcompact').onchange = e => { S.compact = e.target.checked; saveS(); render(); };
-  $('#themeseg').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.theme = b.dataset.t; saveS(); applyTheme(); openSettings(which); $('#appacc').open = true; };
+  $('#themeseg').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.theme = b.dataset.t; saveS(); applyTheme(); refreshThemes(); };
+  $('#thbox').onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; const t = THEMES.find(x => x.id === b.dataset.th); if (t.m === 'l') S.themeL = t.id; else S.themeD = t.id; if (S.theme === 'dark' && t.m === 'l') S.theme = 'light'; else if (S.theme === 'light' && t.m === 'd') S.theme = 'dark'; saveS(); applyTheme(); refreshThemes(); };
+  scrollThemes();
   $('#langseg').onclick = e => { const b = e.target.closest('[data-l]'); if (!b || b.dataset.l === LANG) return; S.lang = b.dataset.l; saveS(); location.reload(); };
   $('#hprefseg').onclick = e => { const b = e.target.closest('[data-h]'); if (!b) return; S.hPref = b.dataset.h; saveS(); render(); openSettings('hltb'); };
   $('#hauto').onchange = e => { S.hAuto = e.target.checked; saveS(); };
@@ -4162,9 +4238,14 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 55;
+const APP_VER = 56;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:56, items:[
+    'Temas de color: 24 para elegir (12 oscuros y 12 claros) en Ajustes → Apariencia. Cambia entre Oscuro y Claro y desliza las miniaturas para ver y probar cada tema al instante.',
+    '«Automático» ahora te deja elegir un tema para el modo oscuro y otro para el claro, y la app usa el que toque según tu móvil o PC.',
+    'La barra del navegador del móvil y el arranque de la app toman el color del tema, sin parpadeo.'
+  ]},
   {v:55, items:[
     'Detalle del juego más claro: portada más pequeña con Coronado y Casual junto al título, enlaces y oferta de Steam encima de los desplegables, cada desplegable con un resumen de lo que contiene, y la lista (Jugando, Backlog…) en una barra fija abajo siempre a mano.',
     'Modo compacto (Ajustes → Apariencia): una columna con más juegos por pantalla.',
