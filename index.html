@@ -673,6 +673,12 @@ html{background-attachment:fixed}
 :root[data-sp=arc] .grid>.card:first-child{animation:spmq .9s steps(1) infinite}
 @media(prefers-reduced-motion:reduce){#spfx *,#spov *{animation:none!important}}
 
+/* v59: ventana de detalle del modo 2 pantallas */
+#dph{display:none}
+body.dual-detail>*:not(#wrap):not(#dph):not(#spfx):not(#spov):not(.toast):not(script):not(style){display:none!important}
+body.dual-detail #dph{display:flex;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--mute);font-size:16px}
+body.dual-detail .wrap{align-items:stretch;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.dual-detail .sheet{max-width:none;max-height:100%;height:100%;border-radius:0;border:0;animation:none}
 /* ===== v58: arreglos de temas especiales ===== */
 :root{scrollbar-width:thin;scrollbar-color:var(--sbar) transparent}
 .sheet,.drawer,.dsb,.popup{scrollbar-width:thin;scrollbar-color:var(--sbar) transparent}
@@ -1162,6 +1168,7 @@ Object.assign(EN, {'Partidas y valoración':'Runs and rating','Horas y duración
 Object.assign(EN, {'En «Mi orden», mantén pulsada cualquier parte de una tarjeta para arrastrarla (ya no se activa la selección múltiple); sigues pudiendo tocar el número para elegir la posición.':'In “Mi orden”, hold any part of a card to drag it (multi-select no longer kicks in); you can still tap the number to pick the position.','El detalle del juego ahora tiene secciones plegables (Partidas y valoración, Horas y duración, Saga etiquetas y colecciones), cerradas por defecto, para que sea menos largo.':'The game detail now has collapsible sections (Runs and rating, Hours and length, Series tags and collections), closed by default, so it is less long.','Copia automática en el dispositivo: una al día al abrir la app (las últimas 7), con botón «Restaurar» en Ajustes → Datos y copias, y un aviso suave si llevas más de un mes sin exportar un archivo.':'Automatic backup on the device: one a day when you open the app (the last 7), with a “Restore” button in Settings → Data and backups, and a gentle reminder if it has been over a month since you exported a file.','Aviso de juegos «estancados»: los que llevan 3 semanas en «Jugando» sin tocarse, con botones para pasarlos a En espera, abandonarlos o seguir con ellos (como mucho una vez por semana; se puede desactivar).':'“Stalled” games notice: games that have been in “Playing” untouched for 3 weeks, with buttons to put them on hold, drop them or keep going (at most once a week; can be turned off).','El botón «Traer horas de Steam» queda alineado con el campo de horas jugadas.':'The “Fetch Steam hours” button is now aligned with the hours played field.'});
 Object.assign(EN, {'Logros de Steam: en el detalle de un juego de Steam hay una sección plegable «Logros de Steam» con el progreso («12 / 50»), cada logro con su icono, descripción, % de jugadores que lo tiene y fecha, y un botón «Marcar como Coronado» cuando los tienes todos. Solo se piden a Steam al desplegar la sección. Hace falta pegar el nuevo worker.js en Cloudflare.':'Steam achievements: in the detail of a Steam game there is a collapsible “Steam achievements” section with your progress (“12 / 50”), each achievement with its icon, description, % of players who have it and date, and a “Mark as Crowned” button once you have them all. They are only requested from Steam when you expand the section. You need to paste the new worker.js in Cloudflare.','Logros de Steam':'Steam achievements','Cargar logros':'Load achievements'});
 Object.assign(EN, {'Temas de color: 24 para elegir (12 oscuros y 12 claros) en Ajustes → Apariencia. Cambia entre Oscuro y Claro y desliza las miniaturas para ver y probar cada tema al instante.':'Color themes: 24 to choose from (12 dark and 12 light) in Settings → Appearance. Switch between Dark and Light and slide through the thumbnails to try each theme instantly.','«Automático» ahora te deja elegir un tema para el modo oscuro y otro para el claro, y la app usa el que toque según tu móvil o PC.':'“Automatic” now lets you pick one theme for dark mode and another for light mode, and the app uses whichever applies on your phone or PC.','La barra del navegador del móvil y el arranque de la app toman el color del tema, sin parpadeo.':'The phone browser bar and app launch take the theme color, with no flicker.','Se guarda solo en este dispositivo. «Automático» sigue el modo claro u oscuro de tu móvil o PC y usa el tema que elijas para cada uno.':'Saved on this device only. “Automatic” follows your phone or PC light/dark mode and uses the theme you pick for each.'});
+Object.assign(EN, {"Preparada para la app de Android con 2 pantallas (AYN Thor): la lista en una pantalla y el detalle del juego en la otra. En la web y la PWA no cambia nada.": "Ready for the Android app with 2 screens (AYN Thor): the list on one screen and the game detail on the other. Nothing changes on the web or the PWA."});
 Object.assign(EN, {"Arreglos en los temas especiales: Game Boy con marco más fino que ya no tapa el menú de abajo, números del menú sin recortar, botón «Eliminar» legible en Game Boy, portada más grande en el detalle del juego y barras de desplazamiento con el estilo del tema.": "Special theme fixes: thinner Game Boy frame that no longer covers the bottom menu, uncropped menu numbers, readable “Delete” button on Game Boy, bigger cover in the game detail and scrollbars that match the theme.", "Al elegir un tema, la tira de temas ya no vuelve al principio: se queda donde estaba.": "Picking a theme no longer jumps the theme strip back to the start: it stays where it was.", "Animaciones nuevas en Arcade (estrellas y luces parpadeantes), Game Boy (partículas y un bicho pixelado que camina) y NES (nubes, un caballero que camina y un slime que salta).": "New animations in Arcade (twinkling stars and lights), Game Boy (particles and a walking pixel critter) and NES (clouds, a walking knight and a hopping slime).", "Personajes originales en píxeles y low-poly en NES, Game Boy, Arcade, Mega Drive y PlayStation 1 (diseños propios, sin personajes de ninguna saga).": "Original pixel and low-poly characters in NES, Game Boy, Arcade, Mega Drive and PlayStation 1 (our own designs, no characters from any franchise)."});
 Object.assign(EN, {"Nuevos temas especiales (Ajustes → Apariencia → Temas especiales): 17 con fuentes, formas, efectos y animaciones propios. Arcade, Game Boy, NES, Mega Drive, Dreamcast, PlayStation 1, Xbox 360, Steam Deck, Hoguera, Aventura, Visor HUD, Cyberpunk, Refugio (terminal) y las cuatro estaciones. La app funciona igual en todos.": "New special themes (Settings → Appearance → Special themes): 17 with their own fonts, shapes, effects and animations. Arcade, Game Boy, NES, Mega Drive, Dreamcast, PlayStation 1, Xbox 360, Steam Deck, Bonfire, Adventure, HUD Visor, Cyberpunk, Shelter (terminal) and the four seasons. The app works the same in all of them.", "Los colores de las 6 listas (Jugando, Backlog, Deseados, En espera, Abandonados y Completados) ahora cambian con el tema, también en las barras, las etiquetas y los botones.": "The colours of the 6 lists (Playing, Backlog, Wishlist, On hold, Dropped and Completed) now change with the theme, also on bars, labels and buttons.", "Estilo nuevo en 16 temas (hilos finos del color del tema, brillo suave y botones con degradado) y Realeza rediseñado en morado y oro.": "New style on 16 themes (thin lines in the theme colour, soft glow and gradient buttons) and Royalty redesigned in purple and gold.", "El logo de la cabecera y el del panel lateral son ahora idénticos y toman los colores del tema. El icono de la app en la pantalla de inicio no cambia.": "The header logo and the side-panel logo are now identical and take the theme colours. The home-screen app icon doesn't change.", "Se guarda solo en este dispositivo. «Automático» sigue el modo claro u oscuro de tu móvil o PC y usa el tema que elijas para cada uno. Los temas especiales cambian también fuentes, formas y animaciones, y tienen su propio modo claro u oscuro.": "Saved on this device only. “Automatic” follows your phone or PC light/dark mode and uses the theme you pick for each. Special themes also change fonts, shapes and animations, and have their own light or dark mode."});
 Object.assign(EN, {'Detalle del juego más claro: portada más pequeña con Coronado y Casual junto al título, enlaces y oferta de Steam encima de los desplegables, cada desplegable con un resumen de lo que contiene, y la lista (Jugando, Backlog…) en una barra fija abajo siempre a mano.':'Clearer game detail: smaller cover with Crowned and Casual next to the title, Steam links and sale above the collapsible sections, each section with a summary of its contents, and the list (Playing, Backlog…) in a fixed bar at the bottom, always at hand.','Modo compacto (Ajustes → Apariencia): una columna con más juegos por pantalla.':'Compact mode (Settings → Appearance): one column with more games per screen.','Deshacer en vez de confirmar: al mover un juego de lista o eliminarlo sale un aviso con «Deshacer» (eliminar ya no pide pulsar dos veces).':'Undo instead of confirm: moving a game to another list or deleting it shows a notice with “Undo” (deleting no longer asks you to tap twice).','Listas vacías con botones para añadir un juego o importar desde Steam, mensaje mejor en búsquedas sin resultados, botones táctiles de al menos 44 px, animación al completar un juego (la tarjeta late y vibra un instante) y respeto a «reducir movimiento».':'Empty lists with buttons to add a game or import from Steam, a better message when a search has no results, touch buttons of at least 44 px, an animation when you complete a game (the card pulses and vibrates briefly) and support for “reduce motion”.','Modo compacto: lista de una columna con más juegos por pantalla':'Compact mode: one-column list with more games per screen','Añadir juego':'Add game','Importar desde Steam':'Import from Steam'});
@@ -1368,8 +1375,33 @@ const platTxt = g => { const p = plats(g); return p.length > 1 ? p[0] + ' +' + (
 Object.values(D.games).forEach(g => norm(g));   // completa campos nuevos en datos antiguos
 if (compactTrash()) store(KEY, D);
 let syncBusy = false, syncDirty = false, syncTimer = null;
-const save = () => { if (!store(KEY, D)) toast('No se pudo guardar: almacenamiento lleno o bloqueado'); if (syncBusy) syncDirty = true; else scheduleSync(); };
-const saveS = () => store(SKEY, S);
+const save = () => { if (!store(KEY, D)) toast('No se pudo guardar: almacenamiento lleno o bloqueado'); if (syncBusy) syncDirty = true; else scheduleSync(); dualPing(); };
+const saveS = () => { const r = store(SKEY, S); dualPing(); return r; };
+
+/* ---------- modo 2 pantallas (v59): solo lo activa la app Android envoltorio (?dual=main|detail); en la web normal no hace nada ---------- */
+const DUAL = (() => { try { const q = new URLSearchParams(location.search).get('dual'); return q === 'detail' || q === 'main' ? q : ''; } catch(_) { return ''; } })();
+const dualBr = () => (DUAL && window.AndroidDual) || null;
+const dualPeer = () => { const b = dualBr(); try { return !!(b && b.hasPeer()); } catch(_) { return false; } };
+let dualMute = 0, dualOpenId = '';
+function dualSend(o){ const b = dualBr(); try { if (b) b.send(JSON.stringify(o)); } catch(_) {} }
+function dualPing(){ if (!dualMute && dualBr()) dualSend({t: 'sync'}); }
+function dualOpen(g){ if (DUAL !== 'main' || !dualPeer()) return false; dualSend({t: 'open', id: g.id}); return true; }
+function dualReload(){
+  dualMute++;
+  try { D = load(KEY, {games: {}}); if (!D.games) D.games = {}; D.meta = cleanMeta(D.meta); Object.values(D.games).forEach(g => norm(g)); Object.assign(S, load(SKEY, {})); applyTheme(); render(); } finally { dualMute--; }
+}
+window.__dualRecv = json => {
+  let m; try { m = JSON.parse(json); } catch(_) { return; }
+  dualReload();
+  if (DUAL !== 'detail') return;
+  if (m.t === 'open'){ const g = D.games[m.id]; if (g){ dualOpenId = g.id; openDetail(g); } }
+  else { const g = D.games[dualOpenId]; if (!g){ dualOpenId = ''; closeSheet(); } else if (!$('#wrap').hidden) openDetail(g); }
+};
+function dualInit(){
+  if (DUAL !== 'detail') return;
+  document.body.classList.add('dual-detail');
+  const ph = document.createElement('div'); ph.id = 'dph'; ph.textContent = L('Elige un juego en la otra pantalla', 'Pick a game on the other screen'); document.body.appendChild(ph);
+}
 const UI = {tab:'playing', q:'', sg:{inc:[], exc:[]}, hty:'', plat:'', tg:{inc:[], exc:[], or:false}, dur:'', year:'', sale:false, selecting:false, sel:new Set()};
 const list = () => Object.values(D.games).filter(g => !g.deleted);   // los borrados se conservan como «lápidas» para poder sincronizarlos
 
@@ -1733,7 +1765,7 @@ async function syncErr(r){
 let syncState = '';
 function setSync(state){ syncState = state; document.querySelectorAll('.sdot').forEach(d => d.className = 'sdot ' + (S.syncCode ? state : '')); }
 let syncQueued = false;
-function scheduleSync(){ if (!syncReady()) return; syncQueued = true; clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), 8000); }
+function scheduleSync(){ if (DUAL === 'detail' || !syncReady()) return; syncQueued = true; clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), 8000); }
 const ymd8 = () => ymd().replace(/-/g, '');
 const fmtD8 = d => `${+d.slice(6)}/${+d.slice(4, 6)}/${d.slice(0, 4)}`;
 let snapTried = '';
@@ -1910,6 +1942,7 @@ async function recUnpack(str){
 }
 const REC_MAX = 300;
 const L = (es, en) => LANG === 'en' ? en : es;
+dualInit();
 function recListName(){ return (ST[UI.tab] && T(ST[UI.tab].label)) || ({all:L('Todos', 'All'), casual:'Casual', crown:L('Coronados', 'Crowned')})[UI.tab] || (isCust(UI.tab) && colById(UI.tab.slice(2)) ? colById(UI.tab.slice(2)).name : '') || L('Mi lista de juegos', 'My game list'); }
 const recDefMsg = (n, name) => L(`Te recomiendo ${n} ${n === 1 ? 'juego' : 'juegos'} de BacklogMGR${name ? ': «' + name + '»' : ''}.`, `I recommend ${n} ${n === 1 ? 'game' : 'games'} from BacklogMGR${name ? ': “' + name + '”' : ''}.`);
 const recBase = () => location.origin + location.pathname;
@@ -2346,7 +2379,7 @@ $('#grid').addEventListener('click', e => {
   if (UI.selecting){ const c = e.target.closest('.card'); if (c) toggleSel(c.dataset.id); return; }
   const a = e.target.closest('[data-act]'); if (!a) return;
   const el = a.closest('[data-id]'); const g = el && D.games[el.dataset.id]; if (!g) return;
-  if (a.dataset.act === 'open') openDetail(g);
+  if (a.dataset.act === 'open'){ if (!dualOpen(g)) openDetail(g); }
   else if (a.dataset.act === 'move') setStatus(g, a.dataset.to);
   else if (a.dataset.act === 'pos') openOrder(g);
 });
@@ -4216,7 +4249,7 @@ async function stallAuto(){
   const gs = stalled(); if (!gs.length) return;
   S.stallChk = Date.now(); saveS(); showStalled(gs);
 }
-const startAuto = async () => { await abAuto(); abNag(); await steamAuto(); await stallAuto(); };
+const startAuto = async () => { if (DUAL === 'detail') return; await abAuto(); abNag(); await steamAuto(); await stallAuto(); };
 async function steamFindWish(){   // busca en la tienda de Steam los deseados que no tienen ID de Steam, para vincularlos (con revisión)
   const gs = list().filter(g => g.status === 'wish' && !g.steam && (isPcLike(g) || !plats(g).length)).slice(0, 80);
   const b = $('#stfind'), t0 = b.textContent; b.disabled = true; steamMsg('');
@@ -4545,9 +4578,12 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 58;
+const APP_VER = 59;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:59, items:[
+    'Preparada para la app de Android con 2 pantallas (AYN Thor): la lista en una pantalla y el detalle del juego en la otra. En la web y la PWA no cambia nada.'
+  ]},
   {v:58, items:[
     'Arreglos en los temas especiales: Game Boy con marco más fino que ya no tapa el menú de abajo, números del menú sin recortar, botón «Eliminar» legible en Game Boy, portada más grande en el detalle del juego y barras de desplazamiento con el estilo del tema.',
     'Al elegir un tema, la tira de temas ya no vuelve al principio: se queda donde estaba.',

@@ -2,6 +2,9 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 59
+- Preparada para la app de Android con 2 pantallas (AYN Thor): la lista en una pantalla y el detalle del juego en la otra. En la web y la PWA no cambia nada.
+
 ## Versión 58
 - Arreglos en los temas especiales: Game Boy con marco más fino que ya no tapa el menú de abajo, números del menú sin recortar, botón «Eliminar» legible en Game Boy, portada más grande en el detalle del juego y barras de desplazamiento con el estilo del tema.
 - Al elegir un tema, la tira de temas ya no vuelve al principio: se queda donde estaba.
