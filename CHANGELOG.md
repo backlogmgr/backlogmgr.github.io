@@ -2,6 +2,12 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 55
+- Detalle del juego más claro: portada más pequeña con Coronado y Casual junto al título, enlaces y oferta de Steam encima de los desplegables, cada desplegable con un resumen de lo que contiene, y la lista (Jugando, Backlog…) en una barra fija abajo siempre a mano.
+- Modo compacto (Ajustes → Apariencia): una columna con más juegos por pantalla.
+- Deshacer en vez de confirmar: al mover un juego de lista o eliminarlo sale un aviso con «Deshacer» (eliminar ya no pide pulsar dos veces).
+- Listas vacías con botones para añadir un juego o importar desde Steam, mensaje mejor en búsquedas sin resultados, botones táctiles de al menos 44 px, animación al completar un juego (la tarjeta late y vibra un instante) y respeto a «reducir movimiento».
+
 ## Versión 54
 - Logros de Steam: en el detalle de un juego de Steam hay una sección plegable «Logros de Steam» con el progreso («12 / 50»), cada logro con su icono, descripción, % de jugadores que lo tiene y fecha, y un botón «Marcar como Coronado» cuando los tienes todos. Solo se piden a Steam al desplegar la sección. Hace falta pegar el nuevo worker.js en Cloudflare.
 
