@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1017">
-<script>try{var st=JSON.parse(localStorage.getItem("backlog.settings.v1"))||{},t=st.theme||"dark",lt=t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches),de=document.documentElement;de.dataset.theme=lt?"light":"dark";var tc=JSON.parse(localStorage.getItem("backlog.tcss")||"{}");if(tc[lt?"l":"d"])de.style.cssText=tc[lt?"l":"d"];if(tc[lt?"lb":"db"])document.querySelector("meta[name=theme-color]").content=tc[lt?"lb":"db"]}catch(e){}</script>
+<script>try{var st=JSON.parse(localStorage.getItem("backlog.settings.v1"))||{},tc=JSON.parse(localStorage.getItem("backlog.tcss")||"{}"),sp=st.sp&&tc.s&&tc.s.id===st.sp?tc.s:null,t=st.theme||"dark",lt=sp?sp.m==="l":t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches),de=document.documentElement,k=lt?"l":"d",mt=document.querySelector("meta[name=theme-color]");de.dataset.theme=lt?"light":"dark";if(sp){de.dataset.sp=sp.id;de.style.cssText=sp.css;if(sp.y)de.dataset.sty="n";var fl=document.createElement("link");fl.id="spfonts";fl.rel="stylesheet";fl.href="fonts.css";document.head.appendChild(fl);if(mt)mt.content=sp.b}else{if(tc[k])de.style.cssText=tc[k];if(tc["y"+k])de.dataset.sty="n";if(tc[lt?"lb":"db"]&&mt)mt.content=tc[lt?"lb":"db"]}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -18,7 +18,7 @@
   --good:#3ecf8e; --warn:#f5a524; --bad:#ef5b6b; --r:16px;
   --playing:#7c6cff; --backlog:#4aa8ff; --wish:#c084fc; --hold:#f5a524; --dropped:#ef5b6b; --done:#3ecf8e;
   --hdr:rgba(15,16,23,.72); --navbg:rgba(24,26,37,.93); --navbg2:rgba(24,26,37,.8); --glow1:#3a2f8a55; --glow2:#1b5a8a40;
-  --on:#fff; --track:#ffffff14; --danger-t:#ff8d99; --link:#9a8dff; --scrim:#000b; --shadow:#0008; --sbar:#ffffff30;
+  --on:#fff; --on-0:var(--on); --on-1:#fff; --on-2:#fff; --on-3:#fff; --on-4:#fff; --on-5:#fff; --track:#ffffff14; --danger-t:#ff8d99; --link:#9a8dff; --scrim:#000b; --shadow:#0008; --sbar:#ffffff30;
 }
 :root[data-theme=light]{
   --bg:#f3f4fa; --panel:#ffffff; --panel2:#eceef7; --line:#1a1d3314; --text:#171a2b; --mute:#5b6180;
@@ -30,7 +30,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);color-scheme:dark}
 html,body{margin:0;height:100%}
-body{color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{color:var(--text);font:15px/1.45 var(--font,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(800px 380px at 12% -8%,var(--glow1),transparent 70%),radial-gradient(700px 320px at 100% 0,var(--glow2),transparent 70%)}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -38,7 +38,7 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);bord
 button:hover{filter:brightness(1.18)}
 button:active{transform:scale(.97)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
-[style*='--c:var(--playing)']{--on-c:var(--on)}
+[style*='--c:var(--playing)']{--on-c:var(--on-0)}[style*='--c:var(--backlog)']{--on-c:var(--on-1)}[style*='--c:var(--wish)']{--on-c:var(--on-2)}[style*='--c:var(--hold)']{--on-c:var(--on-3)}[style*='--c:var(--dropped)']{--on-c:var(--on-4)}[style*='--c:var(--done)']{--on-c:var(--on-5)}
 .thsec{margin:6px 0 4px;font-size:12px;color:var(--mute)}
 .thstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 2px 10px;margin:0 -2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .thc{flex:none;width:104px;padding:0;border:0;background:none;scroll-snap-align:start;text-align:center;font-size:12px;font-weight:600;color:var(--text);min-height:0}
@@ -92,7 +92,7 @@ header .ib{position:relative}
 #app{display:flex;flex-direction:column;height:100%}
 header{display:flex;gap:8px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:5;background:var(--hdr);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0;font-size:21px;font-weight:800;letter-spacing:-.5px;text-decoration:none;color:var(--text)}
-.brand .logo{width:36px;height:36px;flex:none;filter:drop-shadow(0 4px 10px #7c6cff55)}
+.brand .logo{width:36px;height:36px;flex:none;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--accent) 33%,transparent))}
 .brand em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 header .ib{width:42px;height:42px;padding:0;display:grid;place-items:center;border-radius:14px;background:var(--panel)}
 .toolbar{position:sticky;top:0;z-index:4;display:flex;flex-direction:column;gap:8px;margin:0 -14px;padding:4px 14px 10px;background:var(--hdr);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .22s ease}
@@ -185,11 +185,11 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 .wrap[hidden]{display:none}
 .wrap{position:fixed;inset:0;background:var(--scrim);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fade .18s ease}
 @keyframes fade{from{opacity:0}}
-.sheet{background:var(--panel);width:100%;max-width:560px;max-height:92%;overflow-y:auto;border-radius:22px 22px 0 0;border:1px solid var(--line);border-bottom:0;padding:0 16px calc(18px + env(safe-area-inset-bottom));animation:up .24s cubic-bezier(.2,.8,.2,1)}
+.sheet{background:var(--panel-s,var(--panel));width:100%;max-width:560px;max-height:92%;overflow-y:auto;border-radius:22px 22px 0 0;border:1px solid var(--line);border-bottom:0;padding:0 16px calc(18px + env(safe-area-inset-bottom));animation:up .24s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(28px);opacity:0}}
 .sheet h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.3px}
-.sheet .dbar{position:sticky;bottom:0;z-index:3;display:flex;gap:8px;margin:14px -16px calc(-18px - env(safe-area-inset-bottom));padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}.sheet .dbar button{flex:1}
-.sheet .top{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;margin:0 -16px 8px;padding:16px 16px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.sheet .dbar{position:sticky;bottom:0;z-index:3;display:flex;gap:8px;margin:14px -16px calc(-18px - env(safe-area-inset-bottom));padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--panel-s,var(--panel));border-top:1px solid var(--line)}.sheet .dbar button{flex:1}
+.sheet .top{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;margin:0 -16px 8px;padding:16px 16px 10px;background:var(--panel-s,var(--panel));border-bottom:1px solid var(--line)}
 .sheet h3{font-size:12px;margin:20px 0 4px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{flex:1 1 30%;font-size:13px;padding:10px 6px}
@@ -305,12 +305,12 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 .card.sel .ck{background:var(--accent);border-color:var(--accent)}.card.sel .ck::after{content:"✓"}
 .selecting .fab{display:none}.selecting main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 #selui[hidden]{display:none}
-#selui .sh{display:flex;align-items:center;gap:10px;padding:0 12px;height:60px;background:var(--panel);border-bottom:1px solid var(--line)}
+#selui .sh{display:flex;align-items:center;gap:10px;padding:0 12px;height:60px;background:var(--panel-s,var(--panel));border-bottom:1px solid var(--line)}
 #selui .sh b{flex:1;font-size:15px;min-width:0;line-height:1.2}
 #selui .sh button{padding:9px 14px;font-size:13.5px}#selui .sh .xb{width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center}
 #selui .sa{display:none}
 #selui .pill{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;padding:14px;font-size:15px;font-weight:700;border-radius:16px;box-shadow:0 14px 34px var(--shadow);animation:up .2s ease}
-#selui .pill:disabled{opacity:1;background:var(--panel);color:var(--mute);border-color:var(--line)}
+#selui .pill:disabled{opacity:1;background:var(--panel-s,var(--panel));color:var(--mute);border-color:var(--line)}
 .stiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
 .stile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:8px 4px;border-radius:16px;font-size:13px;font-weight:600;text-align:center}
 .stile.danger,.srow.danger{background:rgba(255,123,138,.1);border-color:rgba(255,123,138,.4);color:var(--bad,#ff7b8a)}
@@ -320,7 +320,7 @@ label.plb{display:flex;align-items:center;justify-content:space-between;gap:10px
 @media (max-width:899px){
   #selui .sh{position:fixed;top:0;left:0;right:0;z-index:9;height:calc(60px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
 }
-#selbar{display:none!important;position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;align-items:center;box-shadow:0 14px 34px var(--shadow);animation:up .2s ease}
+#selbar{display:none!important;position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:8;background:var(--panel-s,var(--panel));border:1px solid var(--line);border-radius:18px;padding:10px;display:grid;grid-template-columns:1fr 1fr auto auto;gap:8px;align-items:center;box-shadow:0 14px 34px var(--shadow);animation:up .2s ease}
 #selbar[hidden]{display:none}
 #selbar #selcount{grid-column:1/3;font-weight:700;font-size:14px;padding-left:4px}
 #selbar select{grid-column:1/4;min-width:0;width:100%}#selbar button{padding:9px 10px;font-size:13.5px;white-space:nowrap}
@@ -420,9 +420,9 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
 #btnTier,#btnStats{display:none!important}
 #drawer{position:fixed;inset:0;z-index:40;visibility:hidden;pointer-events:none}
 #drawer .dwb{position:absolute;inset:0;background:#000a;opacity:0;transition:opacity .22s}
-#drawer .dwp{position:absolute;left:0;top:0;bottom:0;width:min(78vw,300px);background:var(--panel);border-right:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top)) 12px 18px;overflow-y:auto;transform:translateX(-102%);transition:transform .24s ease;display:flex;flex-direction:column;gap:4px;box-shadow:8px 0 30px #0008}
+#drawer .dwp{position:absolute;left:0;top:0;bottom:0;width:min(78vw,300px);background:var(--panel-s,var(--panel));border-right:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top)) 12px 18px;overflow-y:auto;transform:translateX(-102%);transition:transform .24s ease;display:flex;flex-direction:column;gap:4px;box-shadow:8px 0 30px #0008}
 #drawer.open{visibility:visible;pointer-events:auto}#drawer.open .dwb{opacity:1}#drawer.open .dwp{transform:none}
-.dwh{display:flex;align-items:center;gap:10px;padding:4px 6px 14px;font-size:21px;font-weight:800;letter-spacing:-.5px}.dwh svg{width:38px;height:38px;filter:drop-shadow(0 4px 10px #7c6cff55)}.dwh em{font-style:normal;color:var(--accent)}
+.dwh{display:flex;align-items:center;gap:10px;padding:4px 6px 14px;font-size:21px;font-weight:800;letter-spacing:-.5px;font-family:var(--fh,inherit)}.dwh svg{width:36px;height:36px;flex:none;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--accent) 33%,transparent))}.dwh em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dwp .nsec{display:block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);padding:14px 10px 4px}
 .dwp button{display:flex;align-items:center;gap:12px;width:100%;flex:none;height:auto;min-height:0;padding:12px 12px;border-radius:12px;background:none;border:0;color:var(--mute);font:inherit;font-weight:600;font-size:15px;text-align:left;position:relative}
 .dwp button svg{width:22px;height:22px;flex:none}.dwp button .lg{display:inline!important}.dwp button .sh{display:none!important}
@@ -459,7 +459,7 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
   .tbm{display:none}#tbx{display:contents!important}
   main{padding-bottom:40px;height:calc(100% - 66px);flex:none}
   .grid{grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:18px}
-  #selui{position:fixed;top:66px;right:0;bottom:0;width:268px;z-index:7;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:12px 10px;box-sizing:border-box}
+  #selui{position:fixed;top:66px;right:0;bottom:0;width:268px;z-index:7;background:var(--panel-s,var(--panel));border-left:1px solid var(--line);display:flex;flex-direction:column;padding:12px 10px;box-sizing:border-box}
   #selui[hidden]{display:none}
   #selui .sh{height:auto;padding:0 6px 6px;border:0;background:transparent}#selui .sh .xb{width:34px;height:34px}
   #selui .sa{display:flex;flex-direction:column;flex:1;overflow-y:auto}#selui .sa .sp{flex:1}
@@ -482,7 +482,7 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
   .toolbar .dir{width:42px}
   .toolbar .tbm{display:grid;width:42px}
   .toolbar #tbx{display:none!important}   /* etiqueta, duración y ámbito: en un panel que se despliega con la flecha */
-  .toolbar.open #tbx{display:flex!important;position:absolute;top:50px;left:0;right:0;gap:8px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px var(--shadow)}
+  .toolbar.open #tbx{display:flex!important;position:absolute;top:50px;left:0;right:0;gap:8px;padding:10px;background:var(--panel-s,var(--panel));border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px var(--shadow)}
   .toolbar #tbx select{flex:1 1 0;min-width:0}
   main{padding-top:6px}
 }
@@ -512,20 +512,160 @@ nav button.tnav.on .t0{fill:#ef5b6b}nav button.tnav.on .t2{fill:#f5a524}nav butt
 .news ul{margin:8px 0 12px;padding-left:18px;font-size:13px;line-height:1.5}
 .news .nx{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;border-radius:10px}
 .news .nok{padding:9px 18px}
+/* ===== v57: temas especiales (:root[data-sp=…]); los efectos viven en #spfx (detrás) y #spov (encima) y no se pueden tocar ===== */
+#spfx,#spov{display:none;position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#spfx{z-index:-1}#spov{z-index:60}
+:root[data-sp] #spfx,:root[data-sp] #spov{display:block}
+:root[data-sp] body::before{display:none}
+#spfx>*,#spov>*{position:absolute}#spfx i{display:block;top:0;position:absolute}
+html{background-attachment:fixed}
+@keyframes fl{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(50px,110vh) rotate(500deg)}}
+@keyframes fs{0%{transform:translate(0,-10px)}100%{transform:translate(20px,110vh)}}
+@keyframes ri{0%{transform:translateY(105vh);opacity:0}15%{opacity:1}100%{transform:translateY(-10vh);opacity:0}}
+@keyframes ra{0%{transform:translate(0,-30px) rotate(8deg)}100%{transform:translate(-30px,110vh) rotate(8deg)}}
+@keyframes ls{0%{transform:translateX(-80px)}100%{transform:translateX(110vw)}}
+@keyframes tw{50%{opacity:.2}}
+@keyframes dr{0%{transform:translateX(-12%)}100%{transform:translateX(12%)}}
+@keyframes sp{100%{transform:rotate(360deg)}}
+@keyframes wv{100%{transform:translateX(-50%)}}
+@keyframes sc{0%{top:-5%}100%{top:105%}}
+@keyframes pu{50%{opacity:.65;transform:scale(1.1)}}
+@keyframes gl{0%,100%{box-shadow:0 0 0 1px #66c0f4,0 0 8px #66c0f466}50%{box-shadow:0 0 0 2px #b4e4ff,0 0 20px #66c0f4cc}}
+@keyframes gl2{0%,100%{box-shadow:0 0 0 2px #7ed321,0 0 10px #9be04a88}50%{box-shadow:0 0 0 3px #a8f04a,0 0 22px #9be04acc}}
+@keyframes gt{0%,90%,100%{transform:none}92%{transform:translate(-3px,1px) skewX(10deg)}94%{transform:translate(3px,-1px)}96%{transform:none}}
+@keyframes dd{to{stroke-dashoffset:-12}}
+@keyframes fy{0%{transform:translate(0,20px) rotate(-10deg)}100%{transform:translate(20px,-60px) rotate(20deg)}}
+@keyframes au{0%,100%{transform:translateX(-10%) skewX(-8deg);opacity:.5}50%{transform:translateX(10%) skewX(8deg);opacity:.9}}
+@keyframes fk{to{opacity:.7}}
+@keyframes vap{0%{transform:translateY(0) scale(.6);opacity:0}30%{opacity:.4}100%{transform:translateY(-60px) scale(1.7);opacity:0}}
+@keyframes shn{0%{transform:translateX(-30px)}100%{transform:translateX(200px)}}
+@keyframes rs{0%{transform:translate(-14px,6px) rotate(-1.5deg)}100%{transform:translate(14px,-6px) rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){#spfx i,#spfx .sp-gp,#spov .sp-vp{display:none}}
+:root[data-sp] :is(.brand,.sec h2,.sheet h2,.meta h3,nav button,.row .go,.badge,.seg button,.pri){font-family:var(--fh,inherit)}
+
+:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes],[data-sp=md],[data-sp=souls],[data-sp=visor],[data-sp=cy],[data-sp=ref],[data-sp=deck]) body>:not(#spfx):not(#spov) *:not(.sdot):not(.tbdot):not(.swc):not(.csw):not(.dot):not(input[type=checkbox]):not(input[type=radio]),:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes],[data-sp=md],[data-sp=souls],[data-sp=visor],[data-sp=cy],[data-sp=ref],[data-sp=deck]) body>:not(#spfx):not(#spov) *::before,:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes],[data-sp=md],[data-sp=souls],[data-sp=visor],[data-sp=cy],[data-sp=ref],[data-sp=deck]) body>:not(#spfx):not(#spov) *::after{border-radius:var(--sr,0)!important}
+:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) .brand{font-size:13px;letter-spacing:0}:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) .sec h2{font-size:14px;letter-spacing:0;line-height:1.4}:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) .meta h3{font-size:8.5px;line-height:1.6;min-height:3.2em;font-weight:400}:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) .row .go{font-size:8px;letter-spacing:0;padding:8px 4px;font-weight:400}:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) .badge{font-size:7px;font-weight:400}:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) .chip{font-size:7px;font-family:var(--fh)}:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) .pct{font-size:8px;min-width:30px;font-family:var(--fh)}:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) nav button{font-size:6px;font-weight:400}:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) .sheet h2{font-size:12px;line-height:1.4}:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) .sheet h3{font-size:8px;font-family:var(--fh)}:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) .seg button{font-size:8px;font-weight:400}:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) .pri{font-size:9px;font-weight:400}:root:is([data-sp=arc],[data-sp=gb],[data-sp=nes]) .brand em{font-weight:400}
+:root[data-sp=arc] .card{border:2px solid #ff2bd6;box-shadow:4px 4px 0 #00f0ff}
+:root[data-sp=arc] .bar{background:#2a1260}:root[data-sp=arc] .bar i{background-image:repeating-linear-gradient(90deg,transparent 0 5px,#0b0220 5px 7px)}
+:root[data-sp=arc] .row .go{box-shadow:3px 3px 0 #000;text-transform:uppercase}
+:root[data-sp=arc] .fab{background:linear-gradient(#ffe600,#ff9f00);box-shadow:3px 3px 0 #ff2bd6;color:#1a0020}
+:root[data-sp=arc] .brand{text-shadow:0 0 8px #ff2bd6}:root[data-sp=arc] .brand em{background:none;-webkit-text-fill-color:#00f0ff;color:#00f0ff;text-shadow:0 0 8px #00f0ff}
+:root[data-sp=arc] .sec h2,:root[data-sp=arc] .meta h3,:root[data-sp=arc] nav button{text-transform:uppercase}
+:root[data-sp=arc] nav{border-top:2px solid #ff2bd6}
+:root[data-sp=arc] .sp-gf{left:-50%;right:-50%;bottom:64px;height:26vh;background:repeating-linear-gradient(90deg,#ff2bd677 0 1px,transparent 1px 34px),repeating-linear-gradient(0deg,#ff2bd677 0 1px,transparent 1px 18px);transform:perspective(160px) rotateX(58deg);transform-origin:bottom}
+:root[data-sp=arc] .sp-scl{inset:0;background:repeating-linear-gradient(#0000 0 2px,#0004 2px 3px)}
+:root[data-sp=gb] .card{border:2px solid #0f380f}
+:root[data-sp=gb] .cover img{filter:grayscale(1) sepia(1) hue-rotate(40deg) saturate(2.2) contrast(.85) brightness(.9)}
+:root[data-sp=gb] .bar{background:#9bbc0f;border:1px solid #0f380f}:root[data-sp=gb] .bar i{background:#0f380f;background-image:repeating-linear-gradient(90deg,transparent 0 4px,#9bbc0f 4px 5px)}
+:root[data-sp=gb] nav{border-top:2px solid #0f380f}
+:root[data-sp=gb] .sp-dz{inset:0;background:repeating-linear-gradient(0deg,#0f380f14 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#0f380f14 0 1px,transparent 1px 3px)}
+:root[data-sp=gb] .sp-gbf{inset:0;border:8px solid #c4c1b6;border-bottom-width:18px;border-radius:12px 12px 36px 12px;box-shadow:inset 0 0 0 3px #0f380f}
+:root[data-sp=nes] .card{background:#c9c5b8;color:#1a1a1a;--mute:#4a4a42;border:3px solid #111;box-shadow:0 4px 0 #000}
+:root[data-sp=nes] .cover{border-bottom:3px solid #111}
+:root[data-sp=nes] .bar{background:#555}
+:root[data-sp=nes] .fab{background:#d6322b;border:3px solid #111;box-shadow:0 4px 0 #000;color:#fff}
+:root[data-sp=nes] nav{border-top:3px solid #111}
+:root[data-sp=nes] .sec h2,:root[data-sp=nes] .meta h3,:root[data-sp=nes] .row .go{text-transform:uppercase}
+:root[data-sp=nes] .sp-stp{left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#d6322b 0 14px,#111 14px 28px)}
+:root[data-sp=md] .brand span{font-style:italic;letter-spacing:1px;background:linear-gradient(#fff,#8a9ab8 50%,#e8f0ff 52%,#5a6a88);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-sp=md] .brand em{background:none;-webkit-text-fill-color:#1e90ff}
+:root[data-sp=md] .card{border-left:4px solid #1e90ff;background:linear-gradient(90deg,#1b2440,#10131f)}
+:root[data-sp=md] .row .go{text-transform:uppercase;letter-spacing:.5px}
+:root[data-sp=md] .sp-ln{height:1px;width:60px;background:linear-gradient(90deg,transparent,#5aa9ff);animation:ls 1.6s linear infinite}
+:root[data-sp=md] .sp-fl2{left:-50%;right:-50%;bottom:64px;height:24vh;background:repeating-linear-gradient(90deg,#1e90ff44 0 1px,transparent 1px 30px),repeating-linear-gradient(0deg,#1e90ff44 0 1px,transparent 1px 16px);transform:perspective(160px) rotateX(60deg);transform-origin:bottom}
+:root[data-sp=dc] .card{border:1px solid #ffd0b0;box-shadow:0 8px 20px #ff6a0026}
+:root[data-sp=dc] .row .go,:root[data-sp=dc] .fab{border-radius:999px}
+:root[data-sp=dc] .sp-swl{right:-90px;bottom:40px;width:260px;height:260px;border-radius:50%;background:conic-gradient(#ff6a00,#fff 20%,#ff6a00 35%,#fff 55%,#ff6a00 70%,#fff 90%,#ff6a00);opacity:.55;animation:sp 14s linear infinite;-webkit-mask:radial-gradient(circle,transparent 18%,#000 19%);mask:radial-gradient(circle,transparent 18%,#000 19%)}
+:root[data-sp=ps1] .cover{border-bottom:1px solid #3a4258}
+:root[data-sp=ps1] .sp-gp{font-size:30px;opacity:.3;animation:fy 9s ease-in-out infinite alternate}
+:root[data-sp=ps1] .sp-dk{right:-40px;bottom:90px;width:130px;height:130px;border-radius:50%;background:conic-gradient(#8890a8,#fff,#68708a,#fff,#8890a8);opacity:.16;animation:sp 4s linear infinite;-webkit-mask:radial-gradient(circle,transparent 14%,#000 15%);mask:radial-gradient(circle,transparent 14%,#000 15%)}
+:root[data-sp=x360] .card{border:2px solid #fff;box-shadow:0 4px 10px #0003;position:relative}
+:root[data-sp=x360] .card::after{content:'';position:absolute;left:0;right:0;top:0;height:28%;background:linear-gradient(#ffffff80,transparent);z-index:4;pointer-events:none}
+:root[data-sp=x360] .grid>.card:first-child{border-color:#7ed321;animation:gl2 2.2s infinite}
+:root[data-sp=x360] .row .go{background:linear-gradient(color-mix(in srgb,var(--c) 62%,#fff),var(--c));box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 0 #0002}
+:root[data-sp=x360] .bar i{background-image:linear-gradient(#ffffff80,transparent 55%)}
+:root[data-sp=x360] .sp-rb{inset:0;width:100%;height:100%}:root[data-sp=x360] .sp-r1{animation:rs 9s ease-in-out infinite alternate}:root[data-sp=x360] .sp-r2{animation:rs 7s ease-in-out infinite alternate-reverse}:root[data-sp=x360] .sp-r3{animation:rs 11s ease-in-out infinite alternate}
+:root[data-sp=x360] .sp-rol{right:-30px;bottom:110px;width:130px;height:130px;opacity:.5}:root[data-sp=x360] .sp-rol .sp-arc{transform-origin:center;animation:sp 3s linear infinite;filter:drop-shadow(0 0 3px #9be04a)}
+:root[data-sp=deck] .card{border:1px solid #3d6a8a}
+:root[data-sp=deck] .grid>.card:first-child{animation:gl 2.2s infinite}
+:root[data-sp=deck] .cover{border-bottom:1px solid #66c0f455}
+:root[data-sp=deck] .bar i{position:relative;overflow:hidden}:root[data-sp=deck] .bar i::after{content:'';position:absolute;top:0;bottom:0;left:0;width:26px;background:linear-gradient(90deg,transparent,#fff9,transparent);animation:shn 1.8s linear infinite}
+:root[data-sp=deck] .sec h2{letter-spacing:1.5px;font-size:15px;text-transform:uppercase;color:#8ba5b8;border-bottom:1px solid #2a475e;padding-bottom:4px;flex:1}
+:root[data-sp=deck] .sec h2::before{content:'⌄';width:auto;height:auto;background:none;color:var(--c,#66c0f4)}
+:root[data-sp=deck] .row .go,:root[data-sp=deck] .pri,:root[data-sp=deck] .fab{background:linear-gradient(#75b022,#588a1b);color:#fff;box-shadow:inset 0 1px 0 #ffffff55}
+:root[data-sp=deck] nav{border-top:1px solid #2a475e}
+:root[data-sp=deck] .sp-dkg{inset:0;background:radial-gradient(circle at 85% -10%,#66c0f44d,transparent 55%)}
+:root[data-sp=deck] .sp-hh{right:-40px;bottom:80px;width:240px;transform:rotate(-12deg);opacity:.13}
+:root[data-sp=deck] .sp-vp{width:16px;height:16px;border-radius:50%;background:#c7e8ff;filter:blur(6px);animation:vap 3.6s ease-out infinite}
+:root[data-sp=souls] .card{border:1px solid #5a4630;outline:1px solid #5a4630;outline-offset:-4px}
+:root[data-sp=souls] .brand{letter-spacing:2px}
+:root[data-sp=souls] .sec h2{letter-spacing:1.5px}
+:root[data-sp=souls] .row .go,:root[data-sp=souls] .pri,:root[data-sp=souls] .fab{background:linear-gradient(#e8872a,#9a4a10);color:#1a0c00}
+:root[data-sp=souls] .sp-fg{left:-30%;width:160%;height:20vh;background:radial-gradient(ellipse,#9a8a7a40,transparent 70%);animation:dr 8s ease-in-out infinite alternate}
+:root[data-sp=souls] .sp-em{width:3px;height:3px;border-radius:50%;background:#ffa040;box-shadow:0 0 6px 2px #e8872a;animation:ri linear infinite}
+:root[data-sp=souls] .sp-fire{left:50%;bottom:72px;margin-left:-9px;width:18px;height:30px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:linear-gradient(#ffe29a,#e8872a,#7a2a08);box-shadow:0 0 40px 16px #e8872a66;animation:pu 1s infinite;filter:blur(.6px)}
+:root[data-sp=souls] .sp-vg{inset:0;background:radial-gradient(circle,transparent 50%,#000c)}
+:root[data-sp=adv] .card{border:2px solid #8a5a2a;box-shadow:2px 3px 0 #8a5a2a88}
+:root[data-sp=adv] .sec h2{font-style:italic}
+:root[data-sp=adv] .sp-stn{inset:0;background:radial-gradient(circle at 15% 85%,#b08a4a55,transparent 30%),radial-gradient(circle at 90% 20%,#b08a4a44,transparent 30%)}
+:root[data-sp=adv] .sp-pa{inset:0;width:100%;height:100%}:root[data-sp=adv] .sp-pa path{fill:none;stroke:#b3362a;stroke-width:.5;stroke-dasharray:2 2;animation:dd 2s linear infinite;opacity:.5;vector-effect:non-scaling-stroke;stroke-width:2px}
+:root[data-sp=adv] .sp-xm{right:14%;top:8%;color:#b3362a;font-size:20px;opacity:.7}
+:root[data-sp=adv] .sp-cp{right:16px;bottom:96px;font-size:30px;animation:sp 20s linear infinite;opacity:.6}
+:root[data-sp=visor] .card{clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);outline:1px solid #00e5ff77;outline-offset:-1px}
+:root[data-sp=visor] .sp-cg{inset:0;background:radial-gradient(ellipse at 50% 110%,#00e5ff33,transparent 60%),radial-gradient(ellipse at 0 0,#ff2d9522,transparent 50%)}
+:root[data-sp=visor] .sp-sp2{width:4px;height:4px;border-radius:50%;background:#00e5ff;box-shadow:0 0 8px 2px #00e5ff;animation:ri linear infinite}
+:root[data-sp=visor] .sp-scn{left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,transparent);animation:sc 5s linear infinite;opacity:.5}
+:root[data-sp=cy] .card{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));outline:1px solid #fcee0a66;outline-offset:-1px}
+:root[data-sp=cy] .brand span{animation:gt 4s infinite;text-shadow:2px 0 #ff2a6d,-2px 0 #00f0ff}
+:root[data-sp=cy] .sp-rn{width:1px;height:16px;background:linear-gradient(transparent,#00f0ff);animation:ra .9s linear infinite}
+:root[data-sp=cy] .sp-sk{left:0;right:0;bottom:60px;height:90px;background:radial-gradient(circle,#fcee0a 1px,transparent 1.5px) 0 0/10px 12px,#0e0620;opacity:.5;clip-path:polygon(0 100%,0 40%,8% 40%,8% 20%,16% 20%,16% 55%,24% 55%,24% 10%,32% 10%,32% 45%,42% 45%,42% 25%,50% 25%,50% 60%,60% 60%,60% 15%,68% 15%,68% 50%,78% 50%,78% 30%,88% 30%,88% 55%,100% 55%,100% 100%)}
+:root[data-sp=ref] body{text-shadow:0 0 5px #33ff6655}
+:root[data-sp=ref] .card{border:1px solid #1f9c4088}
+:root[data-sp=ref] .cover img{filter:grayscale(1) sepia(1) hue-rotate(60deg) saturate(2.5) brightness(.8)}
+:root[data-sp=ref] .row .go{background:transparent;border:1px solid var(--c);color:var(--c);box-shadow:none}
+:root[data-sp=ref] .brand{font-size:30px}:root[data-sp=ref] .sec h2{font-size:32px}:root[data-sp=ref] .meta h3{font-size:18px;line-height:1.1}:root[data-sp=ref] .row .go{font-size:17px}:root[data-sp=ref] nav button{font-size:14px}:root[data-sp=ref] .sheet h2{font-size:26px}:root[data-sp=ref] .badge{font-size:14px}:root[data-sp=ref] .chip{font-size:14px}:root[data-sp=ref] .pct{font-size:15px}
+:root[data-sp=ref] .sp-scl2{inset:0;background:repeating-linear-gradient(#0000 0 2px,#00000055 2px 3px);animation:fk .2s infinite alternate}
+:root[data-sp=pri] .card{border:2px solid #fbd0de;box-shadow:0 8px 20px #e05a8a2e}
+:root[data-sp=pri] .row .go,:root[data-sp=pri] .fab{border-radius:999px}
+:root[data-sp=pri] .sp-pe{width:10px;height:12px;background:radial-gradient(circle at 30% 30%,#ffd3e2,#f58fb0);border-radius:80% 0 80% 0;animation:fl linear infinite}
+:root[data-sp=ver] .card,:root[data-sp=ver] nav,:root[data-sp=ver] header{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+:root[data-sp=ver] .card{border:1.5px solid #ffffff77;box-shadow:0 8px 24px #7b4fb555}
+:root[data-sp=ver] .brand,:root[data-sp=ver] .sec h2{text-shadow:0 1px 3px #0005}
+:root[data-sp=ver] .row .go,:root[data-sp=ver] .fab{border-radius:999px}
+:root[data-sp=ver] .sp-sun{right:14px;top:70px;width:56px;height:56px}:root[data-sp=ver] .sp-sun b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(#fff6c2,#ffd27a 60%,#ffb347);box-shadow:0 0 40px #ffd27a}
+:root[data-sp=ver] .sp-sun::before{content:'';position:absolute;inset:-18px;border-radius:50%;background:repeating-conic-gradient(#ffe9a044 0 6deg,transparent 6deg 24deg);animation:sp 30s linear infinite;-webkit-mask:radial-gradient(circle,transparent 45%,#000 46%);mask:radial-gradient(circle,transparent 45%,#000 46%)}
+:root[data-sp=ver] .sp-wvx{left:0;width:200%;height:60px;animation:wv linear infinite}:root[data-sp=ver] .sp-wvx svg{width:100%;height:100%;display:block}
+:root[data-sp=oto] .card{border:2px solid #7a4a25;box-shadow:0 5px 0 #1a0e06}
+:root[data-sp=oto] .sp-lf{font-size:15px;animation:fl linear infinite}:root[data-sp=oto] .sp-lf::before{content:'🍁'}
+:root[data-sp=oto] .sp-lp{left:50%;bottom:-40px;margin-left:-160px;width:320px;height:140px;background:radial-gradient(ellipse,#e0782a44,transparent 70%);animation:pu 2.4s infinite}
+:root[data-sp=inv] .card{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #bfe7ff66;box-shadow:0 8px 24px #0008}
+:root[data-sp=inv] .row .go,:root[data-sp=inv] .fab{border-radius:999px}
+:root[data-sp=inv] .sp-au{left:-20%;right:-20%;top:-10px;height:22vh;filter:blur(16px)}:root[data-sp=inv] .sp-au s{position:absolute;top:0;bottom:0;border-radius:50%;animation:au 8s ease-in-out infinite}
+:root[data-sp=inv] .sp-st{width:2px;height:2px;background:#fff;animation:tw 3s infinite}
+:root[data-sp=inv] .sp-sn{width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;animation:fs linear infinite}
+:root[data-sp=inv] .sp-pn{left:0;right:0;bottom:62px;height:80px;background:#06122a;clip-path:polygon(0 100%,0 60%,5% 30%,10% 60%,8% 60%,14% 25%,20% 62%,18% 62%,26% 18%,34% 66%,32% 66%,40% 40%,48% 70%,56% 28%,64% 68%,62% 68%,72% 22%,80% 66%,78% 66%,88% 34%,96% 66%,100% 50%,100% 100%)}
+/* ===== v57: estilo nuevo de los temas (hilos finos del color del tema, brillo y botones con degradado) ===== */
+:root[data-sty=n] .row .go{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 68%,var(--accent2)))}
+:root[data-sty=n] .card{box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 12%,transparent)}
+:root[data-sty=n] .sheet{border-color:color-mix(in srgb,var(--accent) 24%,transparent)}
+.thc .spic{position:absolute;left:5px;bottom:3px;font-size:16px;line-height:1;filter:drop-shadow(0 1px 2px #0008)}
+
+
 </style>
 </head>
 <body>
+<div id="spfx" aria-hidden="true"></div><div id="spov" aria-hidden="true"></div>
 <div id="app">
   <header>
     <button class="ib" id="btnMenu" aria-label="Menú" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="brand" href="./" aria-label="BacklogMGR">
       <svg class="logo" viewBox="0 0 512 512" aria-hidden="true">
-        <defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#3fa7ff"/></linearGradient></defs>
+        <defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--lg1,#8b7bff)"/><stop offset="1" style="stop-color:var(--lg2,#3fa7ff)"/></linearGradient></defs>
         <rect width="512" height="512" rx="116" fill="url(#lgG)"/>
-        <rect x="116" y="146" width="280" height="46" rx="23" fill="#fff"/>
-        <path d="M336 170l13 13 25-28" fill="none" stroke="#6d63ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-        <rect x="116" y="233" width="280" height="46" rx="23" fill="#fff" fill-opacity=".28"/><rect x="116" y="233" width="184" height="46" rx="23" fill="#fff"/>
-        <rect x="116" y="320" width="280" height="46" rx="23" fill="#fff" fill-opacity=".28"/><rect x="116" y="320" width="88" height="46" rx="23" fill="#fff"/>
+        <rect x="116" y="146" width="280" height="46" rx="23" style="fill:var(--lgb,#fff)"/>
+        <path d="M336 170l13 13 25-28" fill="none" style="stroke:var(--lg3,#6d63ff)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="116" y="233" width="280" height="46" rx="23" fill-opacity=".28" style="fill:var(--lgb,#fff)"/><rect x="116" y="233" width="184" height="46" rx="23" style="fill:var(--lgb,#fff)"/>
+        <rect x="116" y="320" width="280" height="46" rx="23" fill-opacity=".28" style="fill:var(--lgb,#fff)"/><rect x="116" y="320" width="88" height="46" rx="23" style="fill:var(--lgb,#fff)"/>
       </svg>
       <span>Backlog<em>MGR</em></span>
     </a>
@@ -661,11 +801,12 @@ function load(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return
 function store(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(_) { return false; } }
 let D = load(KEY, {games:{}});
 const DEFAULT_PROXY = 'https://backlog-proxy.backlogmgr.workers.dev/?url=';   // tu Worker de Cloudflare (proxy de SteamGridDB + sincronización)
-let S = Object.assign({sgdbKey:'', proxy:'', lastPlatform:'PC', sort:'updated', sorts:{}, theme:'dark', themeD:'violeta', themeL:'lavanda', syncCode:'', lastSync:0, syncErr:'', lastSnap:''}, load(SKEY, {}));
+let S = Object.assign({sgdbKey:'', proxy:'', lastPlatform:'PC', sort:'updated', sorts:{}, theme:'dark', themeD:'violeta', themeL:'lavanda', sp:'', syncCode:'', lastSync:0, syncErr:'', lastSnap:''}, load(SKEY, {}));
 if (/sluacesmartin\.workers\.dev/.test(S.proxy)) S.proxy = '';   // dirección antigua del Worker: se usa la nueva por defecto
 const proxyUrl = () => S.proxy || DEFAULT_PROXY;
 const themeMQ = matchMedia('(prefers-color-scheme: light)');
 /* ---------- temas: id, nombre, modo (d oscuro / l claro), fondo, panel, acento, acento 2, texto, texto sobre el acento ---------- */
+const NEWSTY = new Set(['mono', 'realeza', 'turquesa', 'ambar', 'nord', 'lavanda', 'cielo', 'menta', 'coral', 'rosachicle', 'papel', 'nieve', 'aqua', 'lima', 'solarizado', 'vino']);   // los que estrenan el «estilo nuevo»
 const THEMES = [
   ['violeta','Violeta','d','#0f1017','#181a25','#7c6cff','#3fa7ff','#eceef6','#ffffff'],
   ['oceano','Océano','d','#0a1220','#12203a','#38bdf8','#2563eb','#e3f2ff','#04202e'],
@@ -674,7 +815,7 @@ const THEMES = [
   ['rosaneon','Rosa neón','d','#170a14','#26121f','#f472b6','#c026d3','#ffe6f2','#2a0a1a'],
   ['carmesi','Carmesí','d','#0a0a0a','#161012','#e11d48','#7f1d1d','#fde7ec','#ffffff'],
   ['mono','Monocromo','d','#0a0a0a','#161616','#e5e5e5','#737373','#f5f5f5','#0a0a0a'],
-  ['realeza','Realeza','d','#0c0912','#171122','#e5b94e','#7c3aed','#f5ecd0','#241a00'],
+  ['realeza','Realeza','d','#140a26','#1f1238','#f2c14e','#8b5cf6','#f7efd9','#2a1c00'],
   ['turquesa','Turquesa','d','#08141a','#0f222b','#2dd4bf','#0891b2','#dcfbf5','#032420'],
   ['ambar','Terminal ámbar','d','#0b0800','#17120a','#ffb000','#b45309','#ffe9b8','#1a1000'],
   ['nord','Nord','d','#2e3440','#3b4252','#88c0d0','#81a1c1','#eceff4','#1d2530'],
@@ -691,29 +832,128 @@ const THEMES = [
   ['lima','Lima','l','#f7fee7','#ffffff','#65a30d','#a3e635','#1a2e05','#1a2e05'],
   ['solarizado','Solarizado','l','#fdf6e3','#fffbef','#268bd2','#2aa198','#073642','#ffffff'],
   ['vino','Vino','l','#fff5f5','#ffffff','#9f1239','#e11d48','#4c0519','#ffffff']
-].map(([id, n, m, bg, p, ac, a2, tx, on]) => ({id, n, m, bg, p, ac, a2, tx, on}));
+].map(([id, n, m, bg, p, ac, a2, tx, on]) => ({id, n, m, bg, p, ac, a2, tx, on, nw: NEWSTY.has(id)}));
+THEMES.find(t => t.id === 'realeza').sc = ['#f2c14e', '#a78bfa', '#f0abfc', '#d4a373', '#fb7185', '#f7efd9'];
+/* ---------- colores de las 6 secciones según el tema ---------- */
+const hex2 = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+function rgb2hsl(r, g, b){
+  const m = Math.max(r, g, b), n = Math.min(r, g, b), d = m - n; let h = 0;
+  if (d){ h = m === r ? ((g - b) / d) % 6 : m === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+  const l = (m + n) / 2; return [h, d ? d / (1 - Math.abs(2 * l - 1)) : 0, l];
+}
+function hsl2hex(h, s, l){
+  h = (h % 360 + 360) % 360; const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
+  return '#' + [f(0), f(8), f(4)].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+}
+const lumOf = h => { const [r, g, b] = hex2(h).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const onFor = h => { const L = lumOf(h); return (1.05) / (L + .05) >= (L + .05) / .056 ? '#ffffff' : '#10131c'; };   // el texto (blanco u oscuro) que mejor se lee sobre ese color
+const crOf = (a, b) => { const x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+function fitC(c, refs, dark){   // aclara u oscurece el color hasta que se distinga bien del fondo y del panel
+  let [h, s, l] = rgb2hsl(...hex2(c)), o = c;
+  for (let i = 0; i < 40 && Math.min(...refs.map(r => crOf(o, r))) < 3.4; i++){ l = dark ? Math.min(l + .02, .95) : Math.max(l - .02, .05); o = hsl2hex(h, s, l); }
+  return o;
+}
+function sectionColors(t){
+  const dark = t.m === 'd', refs = [t.bs || t.bg, t.p].filter(x => /^#/.test(x));
+  let sc = t.sc;
+  if (!sc){
+    const [h, s] = rgb2hsl(...hex2(t.ac)), [h2, s2, l2] = rgb2hsl(...hex2(t.a2)), S = s < .15 ? 0 : Math.min(Math.max(s, .55), .8);
+    sc = [t.ac, hsl2hex(h2, Math.min(s2, .8), dark ? Math.max(l2, .62) : Math.min(l2, .46)), hsl2hex(h + 38, S, dark ? .76 : .42), hsl2hex(h - 32, S, dark ? .7 : .45), hsl2hex(h - 70, S, dark ? .66 : .42), t.tx];
+  }
+  return sc.map((c, i) => i === 5 ? c : fitC(c, refs, dark));
+}
+/* ---------- temas especiales: fuentes, formas, efectos y animaciones propios (estilos en el CSS, [data-sp]) ---------- */
+const spJ = (n, c, f) => Array.from({length: n}, (_, i) => `<i class="${c}" style="left:${(i * 37 + 11) % 95}%;animation-delay:-${((i * 1.9) % 9).toFixed(1)}s;animation-duration:${6 + (i * 7) % 6}s;${f ? f(i) : ''}"></i>`).join('');
+const spWave = (b, c, o, d, r) => `<div class="sp-wvx" style="bottom:${b}px;animation-duration:${d}s${r ? ';animation-direction:reverse' : ''}"><svg viewBox="0 0 800 60" preserveAspectRatio="none"><path d="M0 30 Q 50 6 100 30 T 200 30 T 300 30 T 400 30 T 500 30 T 600 30 T 700 30 T 800 30 V 60 H 0Z" fill="${c}" opacity="${o}"/></svg></div>`;
+const SPECIALS = [
+  {id:'arc', n:'Arcade', ic:'👾', m:'d', bg:'#0b0220', p:'#190a3d', ac:'#ff2bd6', a2:'#00f0ff', tx:'#ffffff', on:'#14001c', sc:['#39ff14', '#00f0ff', '#ffe600', '#ff9f00', '#ff3b3b', '#ff2bd6'],
+    v:"--fh:'Press Start 2P',monospace;--font:ui-monospace,Menlo,Consolas,monospace;--sr:0;--line:#ff2bd655",
+    fx:() => `<div class="sp-gf"></div>${spJ(10, 'sp-st', i => `top:${(i * 29) % 60}%`)}`, ov:'<div class="sp-scl"></div>'},
+  {id:'gb', n:'Game Boy', ic:'🔋', m:'l', bg:'#9bbc0f', p:'#8bac0f', ac:'#0f380f', a2:'#306230', tx:'#0f380f', on:'#9bbc0f', sc:['#0f380f', '#306230', '#0f380f', '#306230', '#0f380f', '#306230'],
+    v:"--fh:'Press Start 2P',monospace;--font:ui-monospace,Menlo,Consolas,monospace;--sr:0;--line:#0f380f66",
+    fx:() => '<div class="sp-dz"></div>', ov:'<div class="sp-gbf"></div>'},
+  {id:'nes', n:'NES', ic:'🕹️', m:'d', bg:'#2a2a2a', p:'#3a3a3a', ac:'#d6322b', a2:'#f2b705', tx:'#f0ece0', on:'#ffffff', sc:['#d6322b', '#f0ece0', '#f2b705', '#4da3ff', '#a8a496', '#2eb872'],
+    v:"--fh:'Press Start 2P',monospace;--font:ui-monospace,Menlo,Consolas,monospace;--sr:2px;--line:#ffffff22",
+    fx:() => '', ov:'<div class="sp-stp"></div>'},
+  {id:'md', n:'Mega Drive', ic:'⚡', m:'d', bg:'#05060d', p:'#10131f', ac:'#1e90ff', a2:'#e8e8f0', tx:'#e8ecff', on:'#ffffff', sc:['#1e90ff', '#e8e8f0', '#ff3b3b', '#ffb300', '#8a8aa8', '#38d39f'],
+    v:"--fh:Orbitron,sans-serif;--sr:2px;--line:#3a4a7a99",
+    fx:() => `${spJ(10, 'sp-ln', i => `top:${(i * 47 + 9) % 90}%;animation-duration:${1 + (i % 4) * .4}s`)}<div class="sp-fl2"></div>`},
+  {id:'dc', n:'Dreamcast', ic:'🌀', m:'l', bg:'linear-gradient(#ffffff,#e9edf3)', bs:'#f5f6f8', p:'#ffffff', ac:'#ff6a00', a2:'#0a74da', tx:'#1d2b3a', on:'#220e00', sc:['#ff6a00', '#0a74da', '#c88a00', '#8a5cf5', '#e5484d', '#14a37f'],
+    v:"--fh:Quicksand,sans-serif;--font:Quicksand,system-ui,sans-serif;--r:18px;--line:#ffb78a77",
+    fx:() => '<div class="sp-swl"></div>'},
+  {id:'ps1', n:'PlayStation 1', ic:'△', m:'d', bg:'#12141a', p:'#1d212b', pg:'linear-gradient(#262b38,#171a22)', ac:'#5b8cff', a2:'#ff7ad9', tx:'#e6e9f2', on:'#ffffff', sc:['#3ddc84', '#ff4d4d', '#4d8dff', '#ff7ad9', '#9aa4b8', '#e6e9f2'],
+    v:"--fh:'Chakra Petch',sans-serif;--font:'Chakra Petch',system-ui,sans-serif;--r:6px;--line:#3a4258",
+    fx:() => `<b class="sp-gp" style="left:8%;top:62%;color:#3ddc84">△</b><b class="sp-gp" style="left:72%;top:70%;color:#ff4d4d;animation-delay:-3s">○</b><b class="sp-gp" style="left:40%;top:82%;color:#4d8dff;animation-delay:-5s">✕</b><b class="sp-gp" style="left:88%;top:90%;color:#ff7ad9;animation-delay:-7s">□</b><div class="sp-dk"></div>`},
+  {id:'x360', n:'Xbox 360', ic:'🏆', m:'l', bg:'linear-gradient(#f9fbf8,#dfe5db)', bs:'#eef1ec', p:'#ffffff', pg:'linear-gradient(#ffffff,#e9eee5)', ac:'#4f9a14', a2:'#9be04a', tx:'#243024', on:'#0b1f00', sc:['#4f9a14', '#1e90ff', '#d99000', '#ff7a00', '#e5484d', '#6b7b6b'],
+    v:"--fh:Inter,sans-serif;--font:Inter,system-ui,sans-serif;--r:12px;--line:#c3ccbd",
+    fx:() => `<svg class="sp-rb" viewBox="0 0 220 440" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#9be04a" stop-opacity="0"/><stop offset=".5" stop-color="#9be04a" stop-opacity=".75"/><stop offset="1" stop-color="#5aa31a" stop-opacity="0"/></linearGradient><linearGradient id="gB" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#bfe58a" stop-opacity="0"/></linearGradient></defs><g class="sp-r1"><path d="M-30 380 C 40 310 90 420 150 340 S 240 270 260 290" stroke="url(#gA)" stroke-width="34" fill="none" stroke-linecap="round"/></g><g class="sp-r2"><path d="M-30 405 C 50 350 100 440 170 370 S 250 320 270 330" stroke="url(#gB)" stroke-width="18" fill="none" stroke-linecap="round"/></g><g class="sp-r3"><path d="M-20 70 C 50 20 110 110 170 50 S 240 10 260 30" stroke="url(#gA)" stroke-width="26" fill="none" stroke-linecap="round"/></g></svg><svg class="sp-rol" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="none" stroke="#cfd8ca" stroke-width="4"/><circle class="sp-arc" cx="16" cy="16" r="12" fill="none" stroke="#5aa31a" stroke-width="4" stroke-dasharray="15.4 3.45" stroke-linecap="round"/></svg>`},
+  {id:'deck', n:'Steam Deck', ic:'☁️', m:'d', bg:'linear-gradient(#1b2838,#171a21)', bs:'#1b2838', p:'#213a50', pg:'linear-gradient(90deg,#2a475e,#1e3346)', ac:'#66c0f4', a2:'#1a9fff', tx:'#c7d5e0', on:'#04121f', sc:['#66c0f4', '#a4d007', '#e9b44c', '#a78bfa', '#ef5b5b', '#c7d5e0'],
+    v:"--fh:Inter,sans-serif;--font:Inter,system-ui,sans-serif;--sr:4px;--line:#3d6a8a",
+    fx:() => `<div class="sp-dkg"></div><svg class="sp-hh" viewBox="0 0 200 80"><rect x="2" y="6" width="196" height="68" rx="26" fill="none" stroke="#66c0f4" stroke-width="2"/><rect x="48" y="14" width="104" height="52" rx="5" fill="none" stroke="#66c0f4" stroke-width="2"/><circle cx="26" cy="30" r="9" fill="none" stroke="#66c0f4" stroke-width="2"/><circle cx="174" cy="52" r="9" fill="none" stroke="#66c0f4" stroke-width="2"/><path d="M168 24h10M173 19v10M22 54h10M27 49v10" stroke="#66c0f4" stroke-width="2"/></svg>`,
+    ov:'<div class="sp-vp" style="left:60px;top:26px"></div><div class="sp-vp" style="left:76px;top:30px;animation-delay:-1.2s"></div><div class="sp-vp" style="left:92px;top:28px;animation-delay:-2.4s"></div>'},
+  {id:'souls', n:'Hoguera', ic:'🔥', m:'d', bg:'#0b0806', p:'#17110c', ac:'#e8872a', a2:'#b34a1a', tx:'#d9c9a8', on:'#1a0c00', sc:['#e8872a', '#c9b37e', '#b34a1a', '#6a7a8a', '#9a2a2a', '#d9c9a8'],
+    v:"--fh:Cinzel,serif;--font:Georgia,'Times New Roman',serif;--sr:2px;--line:#5a4630",
+    fx:() => `<div class="sp-fg" style="top:20%"></div><div class="sp-fg" style="top:62%;animation-delay:-4s"></div>${spJ(12, 'sp-em')}<div class="sp-fire"></div>`, ov:'<div class="sp-vg"></div>'},
+  {id:'adv', n:'Aventura', ic:'🧭', m:'l', bg:'#e8d4a2', p:'#f4e6bd', ac:'#b3362a', a2:'#2f7a4a', tx:'#4a2f12', on:'#ffffff', sc:['#b3362a', '#2f7a4a', '#a87408', '#2a6fa8', '#6a4a8a', '#4a2f12'],
+    v:"--fh:Lora,serif;--font:Lora,Georgia,serif;--r:8px;--line:#8a5a2a88",
+    fx:() => `<div class="sp-stn"></div><svg class="sp-pa" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M8 96 C 30 72 8 52 38 42 S 72 32 62 12 S 92 6 90 8"/></svg><b class="sp-xm">✕</b><b class="sp-cp">🧭</b>`},
+  {id:'visor', n:'Visor HUD', ic:'🛰️', m:'d', bg:'#03121a', p:'#072633', ac:'#00e5ff', a2:'#ff2d95', tx:'#c8f3ff', on:'#00222b', sc:['#00e5ff', '#ff2d95', '#ffb300', '#9d6bff', '#ff5252', '#4dff9d'],
+    v:"--fh:'Chakra Petch',sans-serif;--font:'Chakra Petch',system-ui,sans-serif;--sr:2px;--line:#00e5ff44",
+    fx:() => `<div class="sp-cg"></div>${spJ(14, 'sp-sp2', i => i % 3 ? '' : 'background:#ff2d95;box-shadow:0 0 8px 2px #ff2d95')}<div class="sp-scn"></div>`},
+  {id:'cy', n:'Cyberpunk', ic:'🌃', m:'d', bg:'#0a0614', p:'#140b24', ac:'#fcee0a', a2:'#00f0ff', tx:'#f4f0ff', on:'#0a0614', sc:['#fcee0a', '#00f0ff', '#ff2a6d', '#9d4dff', '#ff7a1a', '#e8e8ff'],
+    v:"--fh:'Chakra Petch',sans-serif;--font:'Chakra Petch',system-ui,sans-serif;--sr:0;--line:#fcee0a44",
+    fx:() => `${spJ(18, 'sp-rn', i => `animation-duration:${.5 + (i % 4) * .15}s;${i % 3 ? '' : 'background:linear-gradient(transparent,#ff2a6d)'}`)}<div class="sp-sk"></div>`},
+  {id:'ref', n:'Refugio', ic:'⌨️', m:'d', bg:'#020a04', p:'#04140a', ac:'#33ff66', a2:'#b6ff9a', tx:'#33ff66', on:'#021a08', sc:['#33ff66', '#7dffa0', '#1fbf4d', '#b6ff9a', '#16963a', '#d2ffe0'],
+    v:"--fh:VT323,monospace;--font:ui-monospace,Menlo,Consolas,monospace;--sr:0;--line:#1f9c4088",
+    fx:() => '', ov:'<div class="sp-scl2"></div>'},
+  {id:'pri', n:'Primavera', ic:'🌸', m:'l', bg:'linear-gradient(#fff0f5,#ffe3ee 50%,#e8f6dd)', bs:'#ffeaf1', p:'#ffffff', pg:'#ffffffdd', ac:'#e05a8a', a2:'#6aa84f', tx:'#4a2a3a', on:'#ffffff', sc:['#e05a8a', '#4f8a38', '#b07a0a', '#8a6ad8', '#d96a3a', '#4a2a3a'],
+    v:"--fh:Quicksand,sans-serif;--font:Quicksand,system-ui,sans-serif;--r:22px;--line:#fbd0de",
+    fx:() => spJ(9, 'sp-pe')},
+  {id:'ver', n:'Verano', ic:'☀️', m:'d', bg:'linear-gradient(#ff9a5a 0,#ff5e8a 45%,#7b4fb5 100%)', bs:'#c4507a', p:'#5b3a96', pg:'#3a1d6a59', ac:'#2ee6d6', a2:'#ffd27a', tx:'#ffffff', on:'#04323a', sc:['#ffe9a0', '#2ee6d6', '#ffc0d8', '#ffffff', '#c8b0ff', '#ffd27a'],
+    v:"--fh:Nunito,sans-serif;--font:Nunito,system-ui,sans-serif;--r:20px;--line:#ffffff66",
+    fx:() => `<div class="sp-sun"><b></b></div>${spWave(40, '#00b3a8', .55, 7)}${spWave(22, '#0a6fb5', .7, 5, 1)}${spWave(4, '#3a1d6a', 1, 9)}`},
+  {id:'oto', n:'Otoño', ic:'🍂', m:'d', bg:'radial-gradient(ellipse at 50% 0,#6b3a1a,#2a1a10 60%,#150c06)', bs:'#2a1a10', p:'#3a2210', pg:'linear-gradient(#4a2c15,#33200f)', ac:'#f08a3a', a2:'#c9a227', tx:'#f3dfc1', on:'#2a1a10', sc:['#f08a3a', '#c9a227', '#c0502a', '#9aaa3a', '#c8774a', '#f3dfc1'],
+    v:"--fh:Lora,serif;--font:Lora,Georgia,serif;--r:8px;--line:#7a4a25",
+    fx:() => `${spJ(8, 'sp-lf', i => `filter:hue-rotate(${(i * 40) % 90 - 30}deg)`)}<div class="sp-lp"></div>`},
+  {id:'inv', n:'Invierno', ic:'❄️', m:'d', bg:'linear-gradient(#050d1f,#0b2342 55%,#1b4a6a)', bs:'#0b2342', p:'#123055', pg:'linear-gradient(160deg,#ffffff26,#ffffff0d)', ac:'#9fd8ff', a2:'#e8f4ff', tx:'#e8f4ff', on:'#0b2342', sc:['#9fd8ff', '#3ddc97', '#a78bfa', '#f0abfc', '#7fa8ff', '#e8f4ff'],
+    v:"--fh:Nunito,sans-serif;--font:Nunito,system-ui,sans-serif;--r:18px;--line:#bfe7ff55",
+    fx:() => `<div class="sp-au"><s style="left:5%;width:40%;background:#3ddc97"></s><s style="left:30%;width:45%;background:#4a8aff;animation-delay:-3s"></s><s style="left:55%;width:40%;background:#a855f7;animation-delay:-5s"></s></div>${spJ(6, 'sp-st', i => `top:${(i * 37) % 40 + 3}%`)}${spJ(12, 'sp-sn')}<div class="sp-pn"></div>`}
+].map(t => ({...t, sp: true, bs: t.bs || t.bg}));
 const themeById = (id, m) => THEMES.find(t => t.id === id && t.m === m) || THEMES.find(t => t.m === m);
 function themeCss(t){
   if (t.id === 'violeta') return '';   // el oscuro por defecto es el del propio CSS
-  const dark = t.m === 'd', mix = (a, pc, b) => `color-mix(in srgb,${a} ${pc}%,${b})`;
+  const dark = t.m === 'd', mix = (a, pc, b) => `color-mix(in srgb,${a} ${pc}%,${b})`, bg = t.bs || t.bg, sc = sectionColors(t);
   return [
-    ['bg', t.bg], ['panel', t.p], ['panel2', mix(t.p, 88, t.tx)], ['line', mix(t.tx, 13, 'transparent')], ['text', t.tx], ['mute', mix(t.tx, 58, t.bg)],
-    ['accent', t.ac], ['accent2', t.a2], ['grad', `linear-gradient(135deg,${t.ac},${t.a2})`], ['on', t.on], ['playing', t.ac],
-    ['hdr', mix(t.bg, 80, 'transparent')], ['navbg', mix(t.p, 94, 'transparent')], ['navbg2', mix(t.p, 82, 'transparent')],
-    ['glow1', mix(t.ac, dark ? 22 : 14, 'transparent')], ['glow2', mix(t.a2, dark ? 18 : 12, 'transparent')], ['track', mix(t.tx, 13, 'transparent')],
+    ['bg', t.bg], ['panel', t.pg || t.p], ['panel-s', t.p], ['panel2', mix(t.p, 88, t.tx)], ['line', mix(t.nw ? t.ac : t.tx, t.nw ? 24 : 13, 'transparent')], ['text', t.tx], ['mute', mix(t.tx, 58, bg)],
+    ['accent', t.ac], ['accent2', t.a2], ['grad', `linear-gradient(135deg,${t.ac},${t.a2})`], ['on', t.on],
+    ['playing', sc[0]], ['backlog', sc[1]], ['wish', sc[2]], ['hold', sc[3]], ['dropped', sc[4]], ['done', sc[5]],
+    ['on-0', sc[0] === t.ac ? t.on : onFor(sc[0])], ['on-1', onFor(sc[1])], ['on-2', onFor(sc[2])], ['on-3', onFor(sc[3])], ['on-4', onFor(sc[4])], ['on-5', onFor(sc[5])],
+    ['lg1', t.ac], ['lg2', t.a2], ['lgb', t.on], ['lg3', t.ac],
+    ['hdr', mix(bg, 80, 'transparent')], ['navbg', mix(t.p, 94, 'transparent')], ['navbg2', mix(t.p, 82, 'transparent')],
+    ['glow1', mix(t.ac, dark ? (t.nw ? 34 : 22) : (t.nw ? 22 : 14), 'transparent')], ['glow2', mix(t.a2, dark ? (t.nw ? 28 : 18) : (t.nw ? 16 : 12), 'transparent')], ['track', mix(t.tx, 13, 'transparent')],
     ['link', dark ? mix(t.ac, 85, '#fff') : mix(t.ac, 80, '#000')]
-  ].map(([k, v]) => `--${k}:${v}`).join(';');
+  ].map(([k, v]) => `--${k}:${v}`).join(';') + (t.v ? ';' + t.v : '');
+}
+function spSetup(sp){   // capas de efectos de los temas especiales (decorativas, no se pueden tocar)
+  const fx = document.getElementById('spfx'), ov = document.getElementById('spov'), id = sp ? sp.id : '';
+  if (!fx || fx.dataset.id === id) return;
+  fx.dataset.id = id; fx.innerHTML = sp ? sp.fx() : ''; ov.innerHTML = sp && sp.ov ? sp.ov : '';
+  if (sp && !document.getElementById('spfonts')){ const l = document.createElement('link'); l.id = 'spfonts'; l.rel = 'stylesheet'; l.href = 'fonts.css'; document.head.appendChild(l); }
 }
 function applyTheme(){
-  const mode = S.theme || 'dark', light = mode === 'light' || (mode === 'auto' && themeMQ.matches), root = document.documentElement;
-  const t = themeById(light ? S.themeL : S.themeD, light ? 'l' : 'd');
+  const sp = S.sp ? SPECIALS.find(x => x.id === S.sp) : null;
+  const mode = S.theme || 'dark', light = sp ? sp.m === 'l' : (mode === 'light' || (mode === 'auto' && themeMQ.matches)), root = document.documentElement;
+  const t = sp || themeById(light ? S.themeL : S.themeD, light ? 'l' : 'd');
   root.dataset.theme = light ? 'light' : 'dark';
+  if (sp) root.dataset.sp = sp.id; else delete root.dataset.sp;
+  if (t.nw) root.dataset.sty = 'n'; else delete root.dataset.sty;
   root.style.cssText = themeCss(t);
-  const bgc = t.id === 'violeta' ? '#0f1017' : t.bg;
+  spSetup(sp);
+  const bgc = t.id === 'violeta' ? '#0f1017' : (t.bs || t.bg);
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = bgc;
   try {   // caché para que al abrir la app no parpadee el tema por defecto
     const cd = themeById(S.themeD, 'd'), cl = themeById(S.themeL, 'l');
-    localStorage.setItem('backlog.tcss', JSON.stringify({d:themeCss(cd), l:themeCss(cl), db:cd.id === 'violeta' ? '#0f1017' : cd.bg, lb:cl.bg}));
+    localStorage.setItem('backlog.tcss', JSON.stringify({d:themeCss(cd), l:themeCss(cl), db:cd.id === 'violeta' ? '#0f1017' : cd.bg, lb:cl.bg, yd:cd.nw ? 1 : 0, yl:cl.nw ? 1 : 0, s:sp ? {id:sp.id, css:themeCss(sp), m:sp.m, b:bgc} : null}));
   } catch(_){}
 }
 themeMQ.addEventListener('change', () => { if (S.theme === 'auto') applyTheme(); });
@@ -863,6 +1103,7 @@ Object.assign(EN, {'Partidas y valoración':'Runs and rating','Horas y duración
 Object.assign(EN, {'En «Mi orden», mantén pulsada cualquier parte de una tarjeta para arrastrarla (ya no se activa la selección múltiple); sigues pudiendo tocar el número para elegir la posición.':'In “Mi orden”, hold any part of a card to drag it (multi-select no longer kicks in); you can still tap the number to pick the position.','El detalle del juego ahora tiene secciones plegables (Partidas y valoración, Horas y duración, Saga etiquetas y colecciones), cerradas por defecto, para que sea menos largo.':'The game detail now has collapsible sections (Runs and rating, Hours and length, Series tags and collections), closed by default, so it is less long.','Copia automática en el dispositivo: una al día al abrir la app (las últimas 7), con botón «Restaurar» en Ajustes → Datos y copias, y un aviso suave si llevas más de un mes sin exportar un archivo.':'Automatic backup on the device: one a day when you open the app (the last 7), with a “Restore” button in Settings → Data and backups, and a gentle reminder if it has been over a month since you exported a file.','Aviso de juegos «estancados»: los que llevan 3 semanas en «Jugando» sin tocarse, con botones para pasarlos a En espera, abandonarlos o seguir con ellos (como mucho una vez por semana; se puede desactivar).':'“Stalled” games notice: games that have been in “Playing” untouched for 3 weeks, with buttons to put them on hold, drop them or keep going (at most once a week; can be turned off).','El botón «Traer horas de Steam» queda alineado con el campo de horas jugadas.':'The “Fetch Steam hours” button is now aligned with the hours played field.'});
 Object.assign(EN, {'Logros de Steam: en el detalle de un juego de Steam hay una sección plegable «Logros de Steam» con el progreso («12 / 50»), cada logro con su icono, descripción, % de jugadores que lo tiene y fecha, y un botón «Marcar como Coronado» cuando los tienes todos. Solo se piden a Steam al desplegar la sección. Hace falta pegar el nuevo worker.js en Cloudflare.':'Steam achievements: in the detail of a Steam game there is a collapsible “Steam achievements” section with your progress (“12 / 50”), each achievement with its icon, description, % of players who have it and date, and a “Mark as Crowned” button once you have them all. They are only requested from Steam when you expand the section. You need to paste the new worker.js in Cloudflare.','Logros de Steam':'Steam achievements','Cargar logros':'Load achievements'});
 Object.assign(EN, {'Temas de color: 24 para elegir (12 oscuros y 12 claros) en Ajustes → Apariencia. Cambia entre Oscuro y Claro y desliza las miniaturas para ver y probar cada tema al instante.':'Color themes: 24 to choose from (12 dark and 12 light) in Settings → Appearance. Switch between Dark and Light and slide through the thumbnails to try each theme instantly.','«Automático» ahora te deja elegir un tema para el modo oscuro y otro para el claro, y la app usa el que toque según tu móvil o PC.':'“Automatic” now lets you pick one theme for dark mode and another for light mode, and the app uses whichever applies on your phone or PC.','La barra del navegador del móvil y el arranque de la app toman el color del tema, sin parpadeo.':'The phone browser bar and app launch take the theme color, with no flicker.','Se guarda solo en este dispositivo. «Automático» sigue el modo claro u oscuro de tu móvil o PC y usa el tema que elijas para cada uno.':'Saved on this device only. “Automatic” follows your phone or PC light/dark mode and uses the theme you pick for each.'});
+Object.assign(EN, {"Nuevos temas especiales (Ajustes → Apariencia → Temas especiales): 17 con fuentes, formas, efectos y animaciones propios. Arcade, Game Boy, NES, Mega Drive, Dreamcast, PlayStation 1, Xbox 360, Steam Deck, Hoguera, Aventura, Visor HUD, Cyberpunk, Refugio (terminal) y las cuatro estaciones. La app funciona igual en todos.": "New special themes (Settings → Appearance → Special themes): 17 with their own fonts, shapes, effects and animations. Arcade, Game Boy, NES, Mega Drive, Dreamcast, PlayStation 1, Xbox 360, Steam Deck, Bonfire, Adventure, HUD Visor, Cyberpunk, Shelter (terminal) and the four seasons. The app works the same in all of them.", "Los colores de las 6 listas (Jugando, Backlog, Deseados, En espera, Abandonados y Completados) ahora cambian con el tema, también en las barras, las etiquetas y los botones.": "The colours of the 6 lists (Playing, Backlog, Wishlist, On hold, Dropped and Completed) now change with the theme, also on bars, labels and buttons.", "Estilo nuevo en 16 temas (hilos finos del color del tema, brillo suave y botones con degradado) y Realeza rediseñado en morado y oro.": "New style on 16 themes (thin lines in the theme colour, soft glow and gradient buttons) and Royalty redesigned in purple and gold.", "El logo de la cabecera y el del panel lateral son ahora idénticos y toman los colores del tema. El icono de la app en la pantalla de inicio no cambia.": "The header logo and the side-panel logo are now identical and take the theme colours. The home-screen app icon doesn't change.", "Se guarda solo en este dispositivo. «Automático» sigue el modo claro u oscuro de tu móvil o PC y usa el tema que elijas para cada uno. Los temas especiales cambian también fuentes, formas y animaciones, y tienen su propio modo claro u oscuro.": "Saved on this device only. “Automatic” follows your phone or PC light/dark mode and uses the theme you pick for each. Special themes also change fonts, shapes and animations, and have their own light or dark mode."});
 Object.assign(EN, {'Detalle del juego más claro: portada más pequeña con Coronado y Casual junto al título, enlaces y oferta de Steam encima de los desplegables, cada desplegable con un resumen de lo que contiene, y la lista (Jugando, Backlog…) en una barra fija abajo siempre a mano.':'Clearer game detail: smaller cover with Crowned and Casual next to the title, Steam links and sale above the collapsible sections, each section with a summary of its contents, and the list (Playing, Backlog…) in a fixed bar at the bottom, always at hand.','Modo compacto (Ajustes → Apariencia): una columna con más juegos por pantalla.':'Compact mode (Settings → Appearance): one column with more games per screen.','Deshacer en vez de confirmar: al mover un juego de lista o eliminarlo sale un aviso con «Deshacer» (eliminar ya no pide pulsar dos veces).':'Undo instead of confirm: moving a game to another list or deleting it shows a notice with “Undo” (deleting no longer asks you to tap twice).','Listas vacías con botones para añadir un juego o importar desde Steam, mensaje mejor en búsquedas sin resultados, botones táctiles de al menos 44 px, animación al completar un juego (la tarjeta late y vibra un instante) y respeto a «reducir movimiento».':'Empty lists with buttons to add a game or import from Steam, a better message when a search has no results, touch buttons of at least 44 px, an animation when you complete a game (the card pulses and vibrates briefly) and support for “reduce motion”.','Modo compacto: lista de una columna con más juegos por pantalla':'Compact mode: one-column list with more games per screen','Añadir juego':'Add game','Importar desde Steam':'Import from Steam'});
 Object.assign(EN, {'Importa tu biblioteca de Steam: en «Importar lista» escribe tu perfil (nombre, ID o enlace) y revisa los juegos antes de añadirlos, con sus horas jugadas. Puedes importar solo los jugados o solo los que no has jugado; las bandas sonoras y demos salen sin marcar. Tu perfil y los «Detalles del juego» deben estar en Público.':'Import your Steam library: in “Import list” type your profile (name, ID or link) and review the games before adding them, with their hours played. You can import only the ones you have played or only the unplayed ones; soundtracks and demos come unticked. Your profile and “Game details” must be Public.','Hace falta pegar el nuevo worker.js en Cloudflare para que Steam funcione.':'You need to paste the new worker.js into Cloudflare for Steam to work.','Colecciones por saga o etiqueta: ahora puedes quitar un juego concreto desde su detalle o desde la selección múltiple. Los quitados a mano aparecen en la colección para devolverlos.':'Collections by series or tag: you can now remove a single game from its detail or from multi-select. The ones removed by hand show up in the collection so you can put them back.','Steam: si la lectura normal no funciona, puedes usar una clave gratuita de la API de Steam (opción desplegable en «Importar lista»), y los errores ahora dicen qué ha pasado.':'Steam: if the normal read does not work, you can use a free Steam API key (collapsible option in “Import list”), and errors now say what happened.','La barra de abajo vuelve a mostrar cuántos juegos hay en cada lista.':'The bottom bar shows how many games are in each list again.','Al editar un juego antes de añadirlo, los botones «Añadir» quedan siempre visibles abajo, y «Cancelar» te pregunta antes de descartar lo que hayas cambiado.':'When you edit a game before adding it, the “Add” buttons stay visible at the bottom, and “Cancel” asks before discarding your changes.','En la revisión de una importación puedes añadir un juego concreto al momento («Añadir este juego ahora»), y si cierras la pantalla por error puedes retomar la importación donde estabas.':'In the import review you can add a single game right away (“Add this game now”), and if you close the screen by mistake you can resume the import where you left off.','Arreglado: una etiqueta o saga que ya no existe se quedaba seleccionada en el filtro y no se podía quitar.':'Fixed: a tag or series that no longer exists stayed selected in the filter and could not be removed.','Arreglado: el formulario ya no salta mientras escribes la saga.':'Fixed: the form no longer jumps while you type the series.','Arreglado: las novedades de la versión 43 salían en español con la app en inglés.':'Fixed: the version 43 news showed in Spanish with the app in English.','Si no carga: usar una clave de la API de Steam':'If it does not load: use a Steam API key','Es gratuita: entra en steamcommunity.com/dev/apikey con tu cuenta, pon cualquier nombre de dominio y copia la clave (32 caracteres). Solo se usa para leer tu biblioteca y se guarda en este dispositivo.':'It is free: go to steamcommunity.com/dev/apikey with your account, enter any domain name and copy the key (32 characters). It is only used to read your library and is stored on this device.','Clave de la API de Steam (opcional)':'Steam API key (optional)','Steam no ha aceptado esa clave de la API. Revísala o déjala en blanco.':'Steam did not accept that API key. Check it or leave it blank.','Steam no ha respondido. Prueba otra vez en un rato o usa una clave de la API (opción de abajo).':'Steam did not respond. Try again in a while or use an API key (option below).'});
 Object.assign(EN, {
@@ -3284,16 +3525,18 @@ function openTrash(){
 }
 
 /* --- ajustes --- */
-const themeMini = (t, sel) => `<button class="thc ${sel ? 'on' : ''}" data-th="${t.id}" aria-label="${t.n}" aria-pressed="${sel}"><div class="mini" style="background:${t.bg}"><div class="ms" style="background:${t.p}"></div><div class="mm"><div class="mc"><i style="background:${t.p};border:1px solid ${t.tx}22"></i><i style="background:${t.a2}"></i></div><div class="mb" style="background:${t.ac}"></div></div><span class="ck2" style="background:${t.ac};color:${t.on}">✓</span></div><span data-notr>${t.n}</span></button>`;
+const themeMini = (t, sel) => `<button class="thc ${sel ? 'on' : ''}" data-th="${t.id}" aria-label="${t.n}" aria-pressed="${sel}"><div class="mini" style="background:${t.bg}"><div class="ms" style="background:${t.p}"></div><div class="mm"><div class="mc"><i style="background:${t.p};border:1px solid ${t.tx}22"></i><i style="background:${t.a2}"></i></div><div class="mb" style="background:${t.ac}"></div></div><span class="ck2" style="background:${t.ac};color:${t.on}">✓</span>${t.ic ? `<b class="spic">${t.ic}</b>` : ''}</div><span data-notr>${t.n}</span></button>`;
 function themesHTML(){
-  const strip = (m, title) => `${title ? `<div class="thsec">${title}</div>` : ''}<div class="thstrip" data-m="${m}">${THEMES.filter(t => t.m === m).map(t => themeMini(t, t.id === (m === 'l' ? S.themeL : S.themeD))).join('')}</div>`;
+  const strip = (m, title) => `${title ? `<div class="thsec">${title}</div>` : ''}<div class="thstrip" data-m="${m}">${THEMES.filter(t => t.m === m).map(t => themeMini(t, !S.sp && t.id === (m === 'l' ? S.themeL : S.themeD))).join('')}</div>`;
   const mode = S.theme || 'dark';
   return mode === 'light' ? strip('l') : mode === 'dark' ? strip('d') : strip('d', L('Cuando el sistema esté en oscuro', 'When the system is dark')) + strip('l', L('Cuando el sistema esté en claro', 'When the system is light'));
 }
+const spHTML = () => `<div class="thsec">${L('Temas especiales', 'Special themes')}</div><div class="thstrip" data-m="sp">${SPECIALS.map(t => themeMini(t, S.sp === t.id)).join('')}</div>`;
 function scrollThemes(){ document.querySelectorAll('#thbox .thstrip').forEach(st => { const on = st.querySelector('.on'); if (on) st.scrollLeft = Math.max(0, on.offsetLeft - st.offsetLeft - 8); }); }
 function refreshThemes(){
   const keep = {}; document.querySelectorAll('#thbox .thstrip').forEach(st => keep[st.dataset.m] = st.scrollLeft);
   $('#thbox').innerHTML = themesHTML();
+  const sb = $('#spbox'); if (sb) sb.innerHTML = spHTML();
   document.querySelectorAll('#thbox .thstrip').forEach(st => { st.scrollLeft = keep[st.dataset.m] || 0; });
   document.querySelectorAll('#themeseg button').forEach(b => b.classList.toggle('on', b.dataset.t === (S.theme || 'dark')));
   const sm = document.querySelector('#appacc summary small'); if (sm) sm.textContent = {auto:'Automático', dark:'Oscuro', light:'Claro'}[S.theme || 'dark'];
@@ -3320,7 +3563,8 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
       <label>Tema</label>
       <div class="seg" id="themeseg">${[['auto', 'Automático'], ['dark', 'Oscuro'], ['light', 'Claro']].map(([v, l]) => `<button data-t="${v}" class="${(S.theme || 'dark') === v ? 'on' : ''}" style="--c:var(--accent)">${l}</button>`).join('')}</div>
       <div id="thbox">${themesHTML()}</div>
-      <div class="hint">Se guarda solo en este dispositivo. «Automático» sigue el modo claro u oscuro de tu móvil o PC y usa el tema que elijas para cada uno.</div>
+      <div id="spbox">${spHTML()}</div>
+      <div class="hint">Se guarda solo en este dispositivo. «Automático» sigue el modo claro u oscuro de tu móvil o PC y usa el tema que elijas para cada uno. Los temas especiales cambian también fuentes, formas y animaciones, y tienen su propio modo claro u oscuro.</div>
       <label>Idioma</label>
       <div class="seg" id="langseg" data-notr>${[['es', 'Español'], ['en', 'English']].map(([v, l]) => `<button data-l="${v}" class="${LANG === v ? 'on' : ''}" style="--c:var(--accent)">${l}</button>`).join('')}</div>
     </div></details>
@@ -3365,8 +3609,9 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
   $('#abbox').onclick = async e => { const b = e.target.closest('[data-rs]'); if (!b) return; const o = (await abAll()).find(x => String(x.t) === b.dataset.rs); if (o) bkAsk(o.j); };
   $('#copyall').onclick = () => copyLists(); if ($('#copycur')) $('#copycur').onclick = () => copyLists(UI.tab);
   $('#stcompact').onchange = e => { S.compact = e.target.checked; saveS(); render(); };
-  $('#themeseg').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.theme = b.dataset.t; saveS(); applyTheme(); refreshThemes(); };
-  $('#thbox').onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; const t = THEMES.find(x => x.id === b.dataset.th); if (t.m === 'l') S.themeL = t.id; else S.themeD = t.id; if (S.theme === 'dark' && t.m === 'l') S.theme = 'light'; else if (S.theme === 'light' && t.m === 'd') S.theme = 'dark'; saveS(); applyTheme(); refreshThemes(); };
+  $('#themeseg').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.theme = b.dataset.t; S.sp = ''; saveS(); applyTheme(); refreshThemes(); };
+  $('#thbox').onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; const t = THEMES.find(x => x.id === b.dataset.th); S.sp = ''; if (t.m === 'l') S.themeL = t.id; else S.themeD = t.id; if (S.theme === 'dark' && t.m === 'l') S.theme = 'light'; else if (S.theme === 'light' && t.m === 'd') S.theme = 'dark'; saveS(); applyTheme(); refreshThemes(); };
+  $('#spbox').onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; S.sp = S.sp === b.dataset.th ? '' : b.dataset.th; saveS(); applyTheme(); refreshThemes(); };
   scrollThemes();
   $('#langseg').onclick = e => { const b = e.target.closest('[data-l]'); if (!b || b.dataset.l === LANG) return; S.lang = b.dataset.l; saveS(); location.reload(); };
   $('#hprefseg').onclick = e => { const b = e.target.closest('[data-h]'); if (!b) return; S.hPref = b.dataset.h; saveS(); render(); openSettings('hltb'); };
@@ -4238,9 +4483,15 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 56;
+const APP_VER = 57;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:57, items:[
+    'Nuevos temas especiales (Ajustes → Apariencia → Temas especiales): 17 con fuentes, formas, efectos y animaciones propios. Arcade, Game Boy, NES, Mega Drive, Dreamcast, PlayStation 1, Xbox 360, Steam Deck, Hoguera, Aventura, Visor HUD, Cyberpunk, Refugio (terminal) y las cuatro estaciones. La app funciona igual en todos.',
+    'Los colores de las 6 listas (Jugando, Backlog, Deseados, En espera, Abandonados y Completados) ahora cambian con el tema, también en las barras, las etiquetas y los botones.',
+    'Estilo nuevo en 16 temas (hilos finos del color del tema, brillo suave y botones con degradado) y Realeza rediseñado en morado y oro.',
+    'El logo de la cabecera y el del panel lateral son ahora idénticos y toman los colores del tema. El icono de la app en la pantalla de inicio no cambia.'
+  ]},
   {v:56, items:[
     'Temas de color: 24 para elegir (12 oscuros y 12 claros) en Ajustes → Apariencia. Cambia entre Oscuro y Claro y desliza las miniaturas para ver y probar cada tema al instante.',
     '«Automático» ahora te deja elegir un tema para el modo oscuro y otro para el claro, y la app usa el que toque según tu móvil o PC.',

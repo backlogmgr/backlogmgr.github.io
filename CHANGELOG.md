@@ -2,6 +2,12 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 57
+- Nuevos temas especiales (Ajustes → Apariencia → Temas especiales): 17 con fuentes, formas, efectos y animaciones propios. Arcade, Game Boy, NES, Mega Drive, Dreamcast, PlayStation 1, Xbox 360, Steam Deck, Hoguera, Aventura, Visor HUD, Cyberpunk, Refugio (terminal) y las cuatro estaciones. La app funciona igual en todos.
+- Los colores de las 6 listas (Jugando, Backlog, Deseados, En espera, Abandonados y Completados) ahora cambian con el tema, también en las barras, las etiquetas y los botones.
+- Estilo nuevo en 16 temas (hilos finos del color del tema, brillo suave y botones con degradado) y Realeza rediseñado en morado y oro.
+- El logo de la cabecera y el del panel lateral son ahora idénticos y toman los colores del tema. El icono de la app en la pantalla de inicio no cambia.
+
 ## Versión 56
 - Temas de color: 24 para elegir (12 oscuros y 12 claros) en Ajustes → Apariencia. Cambia entre Oscuro y Claro y desliza las miniaturas para ver y probar cada tema al instante.
 - «Automático» ahora te deja elegir un tema para el modo oscuro y otro para el claro, y la app usa el que toque según tu móvil o PC.
