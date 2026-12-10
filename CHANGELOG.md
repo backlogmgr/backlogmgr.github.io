@@ -2,6 +2,11 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 60
+- Deslizar hacia los lados en una lista te lleva a la anterior o a la siguiente; en la primera, deslizar hacia la derecha abre el panel lateral.
+- En pantallas bajas (como las de una consola portátil) la cabecera, el menú de abajo y la barra de filtros se esconden al bajar por la lista y vuelven al subir.
+- App de Android con 2 pantallas: botón en la cabecera para cambiar entre lista arriba y detalle abajo, detalle arriba y lista abajo, o una sola pantalla.
+
 ## Versión 59
 - Preparada para la app de Android con 2 pantallas (AYN Thor): la lista en una pantalla y el detalle del juego en la otra. En la web y la PWA no cambia nada.
 
