@@ -2993,7 +2993,7 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     <a class="link" target="_blank" rel="noopener" href="https://howlongtobeat.com/?q=${encodeURIComponent(g.title)}">Consultar duración en HowLongToBeat ↗</a>
     `, sumHours(g))}
     ${g.steam ? DS('ach', 'Logros de Steam', `<div id="achbox">${ACH_MEM[g.steam] ? achHTML(g, ACH_MEM[g.steam].j) : `<div class="btnrow"><button id="achgo">Cargar logros</button></div>`}</div>`, achSum(g)) : ''}
-    ${raOn() && (g.ra || raRetro(g)) ? DS('ra', 'Logros de RetroAchievements', `<div id="rabox">${raBoxHTML(g)}</div>`, raSum(g)) : ''}
+    ${raOn() ? DS('ra', 'Logros de RetroAchievements', `<div id="rabox">${raBoxHTML(g)}</div>`, raSum(g)) : ''}
     ${DS('tags', 'Saga, etiquetas y colecciones', `${custCols().length ? `<label>Mis colecciones</label><div class="tags" id="dcols">${custCols().map(c => `<button type="button" data-cid="${esc(c.id)}" class="${colHas(c, g) ? 'on' : ''}" style="--c:${c.c}">${esc(c.name)}</button>`).join('')}</div>` : ''}
     <label>Saga</label><input id="dsg" maxlength="60" value="${esc(g.saga)}" placeholder="p. ej. The Legend of Zelda" autocomplete="off"><div class="tags" id="dsgs" style="margin-top:8px"></div>
     <label>Etiquetas</label>
@@ -4514,7 +4514,7 @@ function raBind(){
     const b = $('#ralinks'), t0 = b.textContent; b.disabled = true; b.textContent = L('Buscando…', 'Searching…'); raMsg('');
     try {
       let pool = []; try { const j = await raFetch('games'); store(); RA_LIST = {t: Date.now(), j}; pool = j.games.slice(); } catch(e){ if (!RA_LIST) throw e; }
-      const todo = list().filter(g => !g.ra && plats(g).some(p => RA_CID[p])), cids = new Set(); todo.forEach(g => plats(g).forEach(p => { if (RA_CID[p]) cids.add(RA_CID[p]); }));
+      const todo = list().filter(g => !g.ra && g.status !== 'wish'), cids = new Set(); todo.forEach(g => plats(g).forEach(p => { if (RA_CID[p]) cids.add(RA_CID[p]); }));
       for (const c of cids){ b.textContent = L('Buscando…', 'Searching…') + ' ' + (pool.length ? '' : ''); try { pool = pool.concat(await raCatalog(c)); } catch(_){ } }
       const seen = new Set(); pool = pool.filter(x => !seen.has(x.id) && seen.add(x.id));
       const hits = []; for (const g of todo){ const c = raCands(g, pool)[0]; if (c && c.sc >= 2.5) hits.push([g, c]); }
