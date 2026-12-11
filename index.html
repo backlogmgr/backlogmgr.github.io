@@ -691,6 +691,11 @@ body.cmp.bars-off nav{transform:translateY(105%)}
 body.cmp nav button{padding-top:6px;padding-bottom:5px}body.cmp nav button.on{padding-top:5px;padding-bottom:4px}
 body.cmp main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
 body.cmp .fab{bottom:calc(60px + env(safe-area-inset-bottom))}
+/* v61: sin personajes ni partículas */
+:root[data-nocrit] #spov{display:none}
+:root[data-nocrit] #spfx i,:root[data-nocrit] #spfx .sp-gp,:root[data-nocrit] #spfx .sp-cl,:root[data-nocrit] #spfx .sp-ship,:root[data-nocrit] #spfx .sp-poly,:root[data-nocrit] #spfx .sp-tw,:root[data-nocrit] #spfx .sp-dp{display:none}
+:root[data-nocrit] #spfx *{animation:none!important}
+:root[data-nocrit] .grid>.card:first-child{animation:none!important}
 /* ===== v58: arreglos de temas especiales ===== */
 :root{scrollbar-width:thin;scrollbar-color:var(--sbar) transparent}
 .sheet,.drawer,.dsb,.popup{scrollbar-width:thin;scrollbar-color:var(--sbar) transparent}
@@ -1024,6 +1029,7 @@ function applyTheme(){
   const t = sp || themeById(light ? S.themeL : S.themeD, light ? 'l' : 'd');
   root.dataset.theme = light ? 'light' : 'dark';
   if (sp) root.dataset.sp = sp.id; else delete root.dataset.sp;
+  if (S.nocrit) root.dataset.nocrit = '1'; else delete root.dataset.nocrit;
   if (t.nw) root.dataset.sty = 'n'; else delete root.dataset.sty;
   root.style.cssText = themeCss(t);
   spSetup(sp);
@@ -1125,6 +1131,8 @@ const EN = {
   'No se pudieron descifrar los datos de la nube con este código.':'Could not decrypt the cloud data with this code.'
 };
 const MES_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+Object.assign(EN, {'RetroAchievements: en Ajustes pones tu usuario y tu clave de la API. Los juegos retro muestran sus logros en el detalle, puedes traer los que ya has jugado allí y ver el resumen de tu perfil.':'RetroAchievements: enter your username and API key in Settings. Retro games show their achievements in the details, you can bring in the ones you have already played there and see your profile summary.','Nuevo interruptor en Ajustes → Apariencia para quitar los personajes y las partículas de los temas especiales (los colores, fuentes y formas se quedan).':'New switch in Settings → Appearance to remove the characters and particles from special themes (colours, fonts and shapes stay).'});
+Object.assign(EN, {'Sin personajes ni partículas en los temas especiales':'No characters or particles in special themes','Quita los bichitos, las nubes, las chispas y demás animaciones de los temas especiales. Los colores, las fuentes y las formas del tema se quedan.':'Removes the critters, clouds, sparks and other animations from special themes. The theme colours, fonts and shapes stay.','Logros de RetroAchievements':'RetroAchievements achievements','Conecta tu cuenta de RetroAchievements para ver los logros de tus juegos retro en su detalle, traer los juegos que ya has jugado y ver tu resumen. La clave se guarda solo en este dispositivo (no va en las copias ni se sincroniza) y solo se usa para leer tus datos.':'Connect your RetroAchievements account to see the achievements of your retro games in their details, bring in the games you have already played and see your summary. The key is stored only on this device (not in backups, not synced) and is only used to read your data.','Usuario de RetroAchievements':'RetroAchievements username','Tu usuario':'Your username','Clave de la API':'API key','Pega aquí tu clave (32 caracteres)':'Paste your key here (32 characters)','Comprobar y ver mi resumen':'Check and see my summary','Traer mis juegos jugados':'Bring in my played games','Vincular mis juegos':'Link my games','Añade a la biblioteca los juegos que has jugado en RetroAchievements, con su progreso de logros (los terminados o con premio van a Completados). Antes de añadir nada verás la pantalla de revisión.':'Adds the games you have played on RetroAchievements to the library, with their achievement progress (finished or awarded ones go to Completed). You will see the review screen before anything is added.','Busca entre tus juegos de la app los que coinciden con los que has jugado en RetroAchievements (mismo título y consola) y los vincula, para ver sus logros en el detalle.':'Looks among your games in the app for those matching what you have played on RetroAchievements (same title and console) and links them, so you can see their achievements in the details.'});
 Object.assign(EN, {'Elegir plataforma':'Choose platform','Otra…':'Other…','Otros':'Others','Ocultar':'Hide','Mostrar':'Show','Todas las listas':'All lists','Mostrar no añadidos':'Show not added','No añadidos':'Not added','Buscando no añadidos…':'Looking for games you haven\'t added…','Buscar en':'Search in',
   'Horas':'Hours','No hay más juegos con ese nombre.':'No other games with that name.','Primero pon la dirección del Worker.':'Set the Worker address first.','Todas las plataformas':'All platforms','Todas las etiquetas':'All tags','Cualquier duración':'Any length','Menos de 5 h':'Under 5 h','Más de 40 h':'Over 40 h',
   'Sin duración':'No length','Móvil':'Mobile','Orden ascendente':'Sort ascending','Orden descendente':'Sort descending','Elige una plataforma':'Choose a platform','Duración':'Length',
@@ -1442,6 +1450,7 @@ function norm(g){
   g.hid = Math.max(0, Math.round(+g.hid || 0));
   g.played = Math.min(99999, Math.max(0, Math.round((+g.played || 0) * 10) / 10));   // horas jugadas (a mano o desde Steam)
   g.steam = Math.max(0, Math.round(+g.steam || 0));   // appid de Steam, si el juego está vinculado
+  g.ra = Math.max(0, Math.round(+g.ra || 0));   // ID del juego en RetroAchievements, si está vinculado
   const dOk = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '';
   const rn = x => ({s: dOk(x && x.s), f: dOk(x && x.f)});   // partidas: cada una con su inicio y su fin; las fechas de siempre son la primera
   g.runs = (Array.isArray(g.runs) ? g.runs.map(rn) : (dOk(g.started) || dOk(g.finished) ? [rn({s:g.started, f:g.finished})] : [])).filter(r => r.s || r.f).slice(0, 50);
@@ -1740,7 +1749,7 @@ const TOMB_MS = 90 * 864e5;   // las lápidas se limpian a los 90 días
 function adopt(id, g){        // copia saneada de un juego que viene de fuera (importación o nube)
   if (!g || typeof g.title !== 'string' || !ST[g.status]) return null;
   return norm({id, title:g.title, platform:g.platform, status:g.status, progress:clamp(+g.progress || 0, 0, 100), cover:g.cover, sgdbId:g.sgdbId || null,
-    notes:g.notes, saga:g.saga, tags:g.tags, rating:g.rating, plays:g.plays, est:g.est, hm:g.hm, hp:g.hp, hf:g.hf, hid:g.hid, played:g.played, steam:g.steam, started:g.started, finished:g.finished, platforms:g.platforms, runs:g.runs, casual:g.casual, crown:g.crown, pmode:g.pmode, pmax:g.pmax, chd:g.chd, cht:g.cht,
+    notes:g.notes, saga:g.saga, tags:g.tags, rating:g.rating, plays:g.plays, est:g.est, hm:g.hm, hp:g.hp, hf:g.hf, hid:g.hid, played:g.played, steam:g.steam, ra:g.ra, started:g.started, finished:g.finished, platforms:g.platforms, runs:g.runs, casual:g.casual, crown:g.crown, pmode:g.pmode, pmax:g.pmax, chd:g.chd, cht:g.cht,
     added:g.added || Date.now(), updated:+g.updated || 0, order:g.order, deleted:g.deleted === true});
 }
 function mergeRemote(remote, remoteMeta){   // gana el cambio más reciente de cada juego
@@ -2987,6 +2996,7 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     <a class="link" target="_blank" rel="noopener" href="https://howlongtobeat.com/?q=${encodeURIComponent(g.title)}">Consultar duración en HowLongToBeat ↗</a>
     `, sumHours(g))}
     ${g.steam ? DS('ach', 'Logros de Steam', `<div id="achbox">${ACH_MEM[g.steam] ? achHTML(g, ACH_MEM[g.steam].j) : `<div class="btnrow"><button id="achgo">Cargar logros</button></div>`}</div>`, achSum(g)) : ''}
+    ${raOn() && (g.ra || raRetro(g)) ? DS('ra', 'Logros de RetroAchievements', `<div id="rabox">${raBoxHTML(g)}</div>`, raSum(g)) : ''}
     ${DS('tags', 'Saga, etiquetas y colecciones', `${custCols().length ? `<label>Mis colecciones</label><div class="tags" id="dcols">${custCols().map(c => `<button type="button" data-cid="${esc(c.id)}" class="${colHas(c, g) ? 'on' : ''}" style="--c:${c.c}">${esc(c.name)}</button>`).join('')}</div>` : ''}
     <label>Saga</label><input id="dsg" maxlength="60" value="${esc(g.saga)}" placeholder="p. ej. The Legend of Zelda" autocomplete="off"><div class="tags" id="dsgs" style="margin-top:8px"></div>
     <label>Etiquetas</label>
@@ -3013,6 +3023,29 @@ function openDetail(g, draft){   // draft = {back: () => …}: juego aún sin a�
     if ($('#achbox')) $('#achbox').addEventListener('click', e => {
       if (e.target.closest('#achgo')){ delete ACH_MEM[g.steam]; achLoad(); }
       else if (e.target.closest('#achcrown')){ g.crown = true; touch(g); save(); render(); toast(L('Coronado', 'Crowned')); draw(); }
+    });
+    const raLoad = async () => {
+      const box = $('#rabox'); if (!box || !g.ra) return; const id = g.ra;
+      box.innerHTML = `<div class="status-line">${esc(L('Cargando logros…', 'Loading achievements…'))}</div>`;
+      try { const j = await raGame(id); if ($('#rabox')){ $('#rabox').innerHTML = raHTML(g, j); let sm = $('.dsec[data-k=ra] .dss'); if (!sm){ const sp = $('.dsec[data-k=ra] summary span'); if (sp){ sm = document.createElement('small'); sm.className = 'dss'; sm.dataset.notr = ''; sp.appendChild(sm); } } if (sm) sm.textContent = raSum(g); } }
+      catch(e){ if ($('#rabox')) $('#rabox').innerHTML = `<div class="status-line ko">${esc(e.message)}</div><div class="btnrow"><button id="rago">${esc(L('Reintentar', 'Retry'))}</button></div>`; }
+    };
+    const raSumEl = $('.dsec[data-k=ra] summary'); if (raSumEl) raSumEl.addEventListener('click', () => setTimeout(() => { const d = $('.dsec[data-k=ra]'); if (d && d.open && g.ra && !RA_MEM[g.ra] && $('#rago') && !$('#rabox .status-line')) raLoad(); }, 0));
+    const raLink = id => { g.ra = id; touch(g); save(); DSEC.ra = true; draw(); const b = $('#rago'); if (b) b.click(); };
+    if ($('#rabox')) $('#rabox').addEventListener('click', async e => {
+      const msg = (t, cls = 'ko') => { const m = $('#ramsg'); if (m) m.innerHTML = t ? `<div class="status-line ${cls}">${esc(t)}</div>` : ''; };
+      if (e.target.closest('#rago')){ delete RA_MEM[g.ra]; raLoad(); }
+      else if (e.target.closest('#racrown')){ g.crown = true; touch(g); save(); render(); toast(L('Coronado', 'Crowned')); draw(); }
+      else if (e.target.closest('#raun')){ g.ra = 0; touch(g); save(); draw(); }
+      else if (e.target.closest('#ralnk')){ const v = ($('#raid').value || '').trim(), m = v.match(/game\/(\d{1,9})/i) || v.match(/^(\d{1,9})$/); if (!m) msg(L('Pega el ID del juego o el enlace de su página en RetroAchievements.', 'Paste the game ID or the link to its RetroAchievements page.')); else raLink(+m[1]); }
+      else if (e.target.closest('[data-rag]')) raLink(+e.target.closest('[data-rag]').dataset.rag);
+      else if (e.target.closest('#rafind')){
+        const b = $('#rafind'), t0 = b.textContent; b.disabled = true; b.textContent = L('Buscando…', 'Searching…'); msg('');
+        try { const j = await raList(); const c = raCands(g, j.games);
+          $('#racand').innerHTML = c.length ? `<div class="hint">${esc(L('Toca el que sea:', 'Tap the right one:'))}</div>` + c.map(x => `<button data-rag="${x.id}" class="fsel" data-notr style="display:block;width:100%;text-align:left;margin:4px 0">${esc(x.t)} · ${esc(x.c)} · ${x.n}/${x.m}</button>`).join('') : `<div class="hint">${esc(L('No lo encuentro entre los juegos que has jugado en RetroAchievements. Pega su ID o el enlace de su página.', 'Not found among the games you have played on RetroAchievements. Paste its ID or page link.'))}</div>`;
+        } catch(er){ msg(er.message); }
+        finally { if (b.isConnected){ b.disabled = false; b.textContent = t0; } }
+      }
     });
     $('#x').onclick = draft ? () => { if (JSON.stringify(g) !== snap && !confirm('Este juego todavía no está añadido. ¿Descartar los cambios?')) return; DRAFTS.delete(g); draft.back(); } : closeSheet;
     const commit = again => {
@@ -3205,6 +3238,7 @@ function openStats(){
     <h3>Por lista</h3>${bars(STATUSES.map(s => [s.label, all.filter(g => g.status === s.id).length, s.c]))}
     <h3>Completados por año</h3>${bars(Object.entries(byYear).sort((a, b) => b[0].localeCompare(a[0])))}
     <h3>Juegos por plataforma</h3>${bars(Object.entries(plats).sort((a, b) => b[1] - a[1]).slice(0, 8))}
+    ${raOn() ? `<h3>RetroAchievements</h3><div id="rastat"><div class="btnrow"><button id="rastatgo">${esc(L('Ver mi perfil', 'See my profile'))}</button></div></div>` : ''}
     <div class="hint" style="margin-top:14px">La media hasta completar y el resumen del año usan las fechas de inicio y fin de cada juego. Los juegos añadidos antes de que existieran las fechas no cuentan: puedes ponérselas en sus detalles.</div>`);
   $('#x').onclick = closeSheet;
   $('#yprev').onclick = () => { statsYear--; openStats(); };
@@ -3213,6 +3247,7 @@ function openStats(){
   $('#gsave').onclick = () => { const n = Math.round(+$('#gin').value); if (!(n > 0)) return toast('Pon un número de juegos mayor que 0'); setGoal(y, n); openStats(); };
   const gd = $('#gdel'); if (gd) gd.onclick = () => { setGoal(y, 0); openStats(); };
   $('#yimg').onclick = () => openYearCard(y);
+  const rg = $('#rastatgo'); if (rg) rg.onclick = async () => { rg.disabled = true; try { $('#rastat').innerHTML = raSummaryHTML(await raFetch('profile')); } catch(e){ $('#rastat').innerHTML = `<div class="status-line ko">${esc(e.message)}</div>`; } };
 }
 
 /* imagen del resumen del año (se dibuja en un canvas, todo en el dispositivo) */
@@ -3704,12 +3739,15 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
     </div></details>
     <details class="acc" ${S.syncCode && which !== 'sync' ? '' : 'open'}><summary>Sincronización <small id="syncsum"></small></summary><div class="in"><div id="syncbox"></div></div></details>
     <details class="acc" ${which === 'steam' ? 'open' : ''}><summary>Steam <small>${S.steamId ? esc(S.steamId) : ''}</small></summary><div class="in" id="steamsec">${steamHTML()}</div></details>
+    <details class="acc" ${which === 'ra' ? 'open' : ''}><summary>RetroAchievements <small>${S.raUser ? esc(S.raUser) : ''}</small></summary><div class="in" id="rasec">${raSettingsHTML()}</div></details>
     <details class="acc" id="appacc"><summary>Apariencia <small>${{auto:'Automático', dark:'Oscuro', light:'Claro'}[S.theme] || 'Oscuro'}</small></summary><div class="in">
       <label class="chk"><input type="checkbox" id="stcompact" ${S.compact ? 'checked' : ''}> Modo compacto: lista de una columna con más juegos por pantalla</label>
       <label>Tema</label>
       <div class="seg" id="themeseg">${[['auto', 'Automático'], ['dark', 'Oscuro'], ['light', 'Claro']].map(([v, l]) => `<button data-t="${v}" class="${(S.theme || 'dark') === v ? 'on' : ''}" style="--c:var(--accent)">${l}</button>`).join('')}</div>
       <div id="thbox">${themesHTML()}</div>
       <div id="spbox">${spHTML()}</div>
+      <label class="chk"><input type="checkbox" id="stnocrit" ${S.nocrit ? 'checked' : ''}> Sin personajes ni partículas en los temas especiales</label>
+      <div class="hint">Quita los bichitos, las nubes, las chispas y demás animaciones de los temas especiales. Los colores, las fuentes y las formas del tema se quedan.</div>
       <div class="hint">Se guarda solo en este dispositivo. «Automático» sigue el modo claro u oscuro de tu móvil o PC y usa el tema que elijas para cada uno. Los temas especiales cambian también fuentes, formas y animaciones, y tienen su propio modo claro u oscuro.</div>
       <label>Idioma</label>
       <div class="seg" id="langseg" data-notr>${[['es', 'Español'], ['en', 'English']].map(([v, l]) => `<button data-l="${v}" class="${LANG === v ? 'on' : ''}" style="--c:var(--accent)">${l}</button>`).join('')}</div>
@@ -3755,6 +3793,7 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
   $('#abbox').onclick = async e => { const b = e.target.closest('[data-rs]'); if (!b) return; const o = (await abAll()).find(x => String(x.t) === b.dataset.rs); if (o) bkAsk(o.j); };
   $('#copyall').onclick = () => copyLists(); if ($('#copycur')) $('#copycur').onclick = () => copyLists(UI.tab);
   $('#stcompact').onchange = e => { S.compact = e.target.checked; saveS(); render(); };
+  $('#stnocrit').onchange = e => { S.nocrit = e.target.checked; saveS(); applyTheme(); };
   $('#themeseg').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; S.theme = b.dataset.t; S.sp = ''; saveS(); applyTheme(); refreshThemes(); };
   $('#thbox').onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; const t = THEMES.find(x => x.id === b.dataset.th); S.sp = ''; if (t.m === 'l') S.themeL = t.id; else S.themeD = t.id; if (S.theme === 'dark' && t.m === 'l') S.theme = 'light'; else if (S.theme === 'light' && t.m === 'd') S.theme = 'dark'; saveS(); applyTheme(); refreshThemes(); };
   $('#spbox').onclick = e => { const b = e.target.closest('[data-th]'); if (!b) return; S.sp = S.sp === b.dataset.th ? '' : b.dataset.th; saveS(); applyTheme(); refreshThemes(); };
@@ -3796,7 +3835,7 @@ function openSettings(which){   // which: sección que debe quedar abierta al vo
   };
   $('#imp').onclick = () => $('#impf').click();
   $('#impl').onclick = () => openImport();
-  steamBind();
+  steamBind(); raBind();
   bindTpl($('#sheet'));
   $('#tagsbtn').onclick = () => openTags(() => openSettings('tags'));
   $('#settags').onclick = e => { const b = e.target.closest('[data-t]'); if (b) editTag(b.dataset.t, () => openSettings('tags')); };
@@ -3844,7 +3883,7 @@ async function abPanel(){
 }
 
 /* --- copias de seguridad: exportar / restaurar todo --- */
-const BK_SKIP = new Set(['proxy', 'sgdbKey', 'steamKey', 'syncCode', 'lastSync', 'syncErr', 'lastSnap', 'seenVer', 'lastExport', 'expNag', 'stallChk', 'ach']);   // claves y códigos nunca viajan en un archivo
+const BK_SKIP = new Set(['proxy', 'sgdbKey', 'steamKey', 'raKey', 'raAch', 'syncCode', 'lastSync', 'syncErr', 'lastSnap', 'seenVer', 'lastExport', 'expNag', 'stallChk', 'ach']);   // claves y códigos nunca viajan en un archivo
 const bkPayload = () => ({app:'backlog', version:4, exported:Date.now(), games:Object.fromEntries(Object.entries(D.games).filter(([, g]) => !g.deleted)), meta:D.meta, settings:bkSettings()});
 const bkSettings = () => { const o = {}; for (const [k, v] of Object.entries(S)) if (!BK_SKIP.has(k) && v !== undefined && typeof v !== 'function') o[k] = v; return o; };
 function bkAsk(j){
@@ -3955,7 +3994,7 @@ function impRow(o){   // campos sueltos → fila de la pantalla de revisión
     rating:has(o.rating) ? impRating(o.rating) : 0, progress:has(o.progress) ? clamp(Math.round(impNum(o.progress)), 0, 100) : 0,
     est:has(o.est) ? Math.max(0, impNum(o.est)) : 0, started:impDate(o.started), finished:impDate(o.finished),
     tags:(Array.isArray(o.tags) ? o.tags : String(o.tags || '').split(/[;|,]/)).map(x => String(x).trim()).filter(Boolean).slice(0, 12),
-    saga:String(o.saga || '').trim().slice(0, 60), notes:String(o.notes || '').trim().slice(0, 2000), plays:Math.max(0, Math.round(impNum(o.plays))), played:has(o.played) ? Math.max(0, impNum(o.played)) : 0, steam:Math.max(0, Math.round(+o.steam || 0)),
+    saga:String(o.saga || '').trim().slice(0, 60), notes:String(o.notes || '').trim().slice(0, 2000), plays:Math.max(0, Math.round(impNum(o.plays))), played:has(o.played) ? Math.max(0, impNum(o.played)) : 0, steam:Math.max(0, Math.round(+o.steam || 0)), ra:Math.max(0, Math.round(+o.ra || 0)), ra:Math.max(0, Math.round(+o.ra || 0)),
     cover:/^https:\/\//.test(o.cover || '') ? String(o.cover) : '', sel:true, open:false};
 }
 function impClass(p){   // qué es cada trozo de una línea de texto
@@ -4361,6 +4400,124 @@ function achHTML(g, j){
     <div class="btnrow" style="margin-top:8px"><button id="achgo">${esc(L('Actualizar', 'Refresh'))}</button></div>`;
 }
 
+/* ---------- RetroAchievements (v61): logros en el detalle, juegos jugados y resumen del perfil; todo pasa por el Worker ---------- */
+const RA_PLAT = {'NES/Famicom':'NES / Famicom', 'SNES/Super Famicom':'SNES / Super Famicom', 'Nintendo 64':'Nintendo 64', 'Game Boy':'Game Boy', 'Game Boy Color':'Game Boy Color', 'Game Boy Advance':'Game Boy Advance', 'Virtual Boy':'Virtual Boy', 'GameCube':'GameCube', 'Wii':'Wii', 'Wii U':'Wii U',
+  'Nintendo DS':'Nintendo DS (DS Lite, DSi, DSi XL)', 'Nintendo DSi':'Nintendo DS (DS Lite, DSi, DSi XL)', 'Nintendo 3DS':'Nintendo 3DS', 'Game & Watch':'Game & Watch', 'Genesis/Mega Drive':'Mega Drive / Genesis', 'Sega CD':'Mega CD / Sega CD', '32X':'Sega 32X', 'Master System':'Master System', 'Game Gear':'Game Gear', 'Saturn':'Sega Saturn', 'Dreamcast':'Dreamcast', 'SG-1000':'SG-1000',
+  'PlayStation':'PlayStation', 'PlayStation 2':'PlayStation 2', 'PlayStation Portable':'PlayStation Portable (PSP)', 'Xbox':'Xbox (original)', 'Atari 2600':'Atari 2600', 'Atari 5200':'Atari 5200', 'Atari 7800':'Atari 7800', 'Atari Jaguar':'Atari Jaguar', 'Atari Lynx':'Atari Lynx', 'Neo Geo Pocket':'Neo Geo Pocket Color', 'Neo Geo CD':'Neo Geo',
+  'PC Engine/TurboGrafx-16':'PC Engine / TurboGrafx-16', 'PC Engine CD/TurboGrafx-CD':'PC Engine / TurboGrafx-16', '3DO Interactive Multiplayer':'3DO', 'ColecoVision':'ColecoVision', 'Intellivision':'Intellivision', 'WonderSwan':'WonderSwan', 'DOS':'PC'};
+const RA_PLATSET = new Set(Object.values(RA_PLAT));
+const raPlat = c => RA_PLAT[c] || c;
+const raRetro = g => plats(g).some(p => RA_PLATSET.has(p) && p !== 'PC');
+const raOn = () => !!(S.raUser && S.raKey);
+const raCreds = () => ({u: (($('#rau') ? $('#rau').value : S.raUser) || '').trim(), k: (($('#rak') ? $('#rak').value : S.raKey) || '').trim()});
+async function raFetch(q, extra = ''){
+  const {u, k} = raCreds();
+  if (!u || !/^[A-Za-z0-9]{32}$/.test(k)) throw new Error(L('Pon tu usuario y tu clave de la API de RetroAchievements (32 caracteres) en Ajustes → RetroAchievements.', 'Enter your RetroAchievements username and API key (32 characters) in Settings → RetroAchievements.'));
+  const base = syncBase(); if (!base) throw new Error(L('Primero pon la dirección del Worker.', 'First set the Worker address.'));
+  let r; try { r = await fetch(`${base}/ra?q=${q}&u=${encodeURIComponent(u)}${extra}`, {headers: {Authorization: 'Bearer ' + k}}); } catch(_){ throw new Error(L('No se pudo conectar con el Worker de sincronización.', 'Could not reach the sync Worker.')); }
+  const j = await r.json().catch(() => null);
+  if (!j) throw new Error(L('El Worker todavía no admite RetroAchievements: pega el nuevo worker.js en Cloudflare.', 'The Worker does not support RetroAchievements yet: paste the new worker.js in Cloudflare.'));
+  if (!j.ok) throw new Error(j.error === 'key' ? L('RetroAchievements no ha aceptado el usuario o la clave.', 'RetroAchievements did not accept the username or key.')
+    : j.error === 'notfound' ? L('No he encontrado ese usuario o ese juego en RetroAchievements.', 'That user or game was not found on RetroAchievements.')
+    : j.error === 'noach' ? L('Este juego no tiene logros en RetroAchievements.', 'This game has no achievements on RetroAchievements.')
+    : j.error === 'bad' ? L('Revisa el usuario: solo puede llevar letras, números, guion y punto.', 'Check the username: letters, numbers, hyphen and dot only.')
+    : L('RetroAchievements no ha respondido. Prueba de nuevo en un rato.', 'RetroAchievements did not respond. Try again in a while.'));
+  return j;
+}
+const RA_MEM = {}; let RA_LIST = null;
+async function raGame(id){
+  const m = RA_MEM[id]; if (m && Date.now() - m.t < 10 * 60 * 1000) return m.j;
+  const j = await raFetch('game', '&g=' + encodeURIComponent(id));
+  RA_MEM[id] = {t: Date.now(), j}; S.raAch = S.raAch || {}; S.raAch[id] = {d: j.done, n: j.total}; saveS(); return j;
+}
+async function raList(){
+  if (RA_LIST && Date.now() - RA_LIST.t < 10 * 60 * 1000) return RA_LIST.j;
+  const j = await raFetch('games'); RA_LIST = {t: Date.now(), j}; return j;
+}
+const raSum = g => { const a = g.ra && S.raAch && S.raAch[g.ra]; return a ? `${a.d} / ${a.n} ${L('logros', 'achievements')}` : ''; };
+function raCands(g, games){   // los juegos jugados en RA que se parecen al título (misma consola primero)
+  const t = nrmT(g.title), mine = new Set(plats(g)); if (!t) return [];
+  return games.map(x => { const k = nrmT(x.t); let sc = k === t ? 3 : (k.startsWith(t) || t.startsWith(k)) && Math.min(k.length, t.length) >= 4 ? 2 : k.includes(t) && t.length >= 5 ? 1 : 0; if (sc && mine.has(raPlat(x.c))) sc += .5; return {...x, sc}; })
+    .filter(x => x.sc).sort((a, b) => b.sc - a.sc).slice(0, 6);
+}
+function raBoxHTML(g){
+  if (g.ra) return RA_MEM[g.ra] ? raHTML(g, RA_MEM[g.ra].j) : `<div class="btnrow"><button id="rago">${esc(L('Cargar logros', 'Load achievements'))}</button><button id="raun">${esc(L('Desvincular', 'Unlink'))}</button></div>`;
+  return `<div class="hint">${esc(L('Vincula este juego con RetroAchievements para ver sus logros. Puedo buscarlo entre los juegos que ya has jugado allí, o pega su ID o el enlace de su página.', 'Link this game to RetroAchievements to see its achievements. I can look for it among the games you have already played there, or paste its ID or page link.'))}</div>
+    <div class="btnrow"><button id="rafind">${esc(L('Buscar en mis juegos de RA', 'Search my RA games'))}</button></div><div id="racand"></div>
+    <label>${esc(L('ID o enlace del juego', 'Game ID or link'))}</label><input id="raid" placeholder="https://retroachievements.org/game/1234" autocomplete="off" spellcheck="false">
+    <div class="btnrow"><button id="ralnk">${esc(L('Vincular', 'Link'))}</button></div><div id="ramsg"></div>`;
+}
+function raHTML(g, j){
+  const pct = j.total ? Math.round(j.done / j.total * 100) : 0;
+  const items = [...j.items].sort((a, b) => (b.a - a.a) || (a.a ? b.u - a.u : a.o - b.o));
+  const row = x => `<div class="ach${x.a ? ' on' : ''}"><img loading="lazy" alt="" src="${esc(x.a ? x.i : x.g)}"><div><b data-notr>${esc(x.t)}</b><small data-notr>${esc(x.d)}</small><small class="ap" data-notr>${esc(L(`${x.p} puntos`, `${x.p} points`))}${x.a && x.u ? ' · ' + esc(new Date(x.u * 1000).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'es-ES')) : ''}${x.a && x.h ? ' · ' + esc(L('modo difícil', 'hardcore')) : ''}${x.r >= 0 ? ' · ' + esc(L(`${x.r} % de jugadores`, `${x.r}% of players`)) : ''}</small></div></div>`;
+  return `<div class="status-line ok" data-notr><b>${j.done} / ${j.total}</b> ${esc(L('logros', 'achievements'))} · ${pct} % · ${j.pts} ${esc(L('puntos', 'points'))}</div><div class="chbar"><i style="width:${pct}%"></i></div>
+    ${j.total && j.done === j.total && !g.crown ? `<div class="btnrow"><button id="racrown" class="pri">${esc(L('Marcar como Coronado', 'Mark as Crowned'))}</button></div><div class="hint">${esc(L('¡Los tienes todos! La corona no se pone sola.', 'You have them all! The crown is never set automatically.'))}</div>` : ''}
+    <div class="achl">${items.map(row).join('')}</div>
+    <div class="btnrow" style="margin-top:8px"><button id="rago">${esc(L('Actualizar', 'Refresh'))}</button><button id="raun">${esc(L('Desvincular', 'Unlink'))}</button></div>
+    <a class="link" target="_blank" rel="noopener" href="https://retroachievements.org/game/${j.id}">${esc(L('Abrir en RetroAchievements ↗', 'Open on RetroAchievements ↗'))}</a>`;
+}
+function raSummaryHTML(j){
+  const dt = t => t ? new Date(t * 1000).toLocaleDateString(LANG === 'en' ? 'en-GB' : 'es-ES') : '';
+  return `<div class="status-line ok" data-notr style="display:flex;gap:10px;align-items:center">${j.pic ? `<img alt="" src="${esc(j.pic)}" width="44" height="44" style="border-radius:10px">` : ''}<div><b>${esc(j.user)}</b>${j.since ? `<small style="display:block;opacity:.7">${esc(L('Miembro desde', 'Member since'))} ${esc(j.since)}</small>` : ''}</div></div>
+    <div class="stats3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0"><div class="statc"><b>${j.pts}</b><small>${esc(L('puntos', 'points'))}</small></div><div class="statc"><b>${j.soft}</b><small>${esc(L('puntos fáciles', 'softcore pts'))}</small></div><div class="statc"><b>${j.total}</b><small>${esc(L('juegos jugados', 'games played'))}</small></div></div>
+    ${j.recent && j.recent.length ? `<label>${esc(L('Últimos juegos', 'Recent games'))}</label>` + j.recent.map(x => `<div class="hint" data-notr style="margin:2px 0"><b>${esc(x.t)}</b> · ${esc(x.c)} · ${x.n}/${x.m}${x.at ? ' · ' + esc(dt(x.at)) : ''}</div>`).join('') : ''}`;
+}
+const raSettingsHTML = () => `
+    <div class="hint" style="margin-top:0">Conecta tu cuenta de RetroAchievements para ver los logros de tus juegos retro en su detalle, traer los juegos que ya has jugado y ver tu resumen. La clave se guarda solo en este dispositivo (no va en las copias ni se sincroniza) y solo se usa para leer tus datos.</div>
+    <label>Usuario de RetroAchievements</label>
+    <input id="rau" value="${esc(S.raUser || '')}" placeholder="Tu usuario" autocomplete="off" spellcheck="false">
+    <label>Clave de la API</label>
+    <input id="rak" value="${esc(S.raKey || '')}" placeholder="Pega aquí tu clave (32 caracteres)" autocomplete="off" spellcheck="false">
+    <div class="hint">Es gratuita: la tienes en <a href="https://retroachievements.org/controlpanel.php" target="_blank" rel="noopener">retroachievements.org → Ajustes</a>, apartado «Keys» (Web API Key).</div>
+    <div class="btnrow"><button id="rachk" class="pri">Comprobar y ver mi resumen</button></div>
+    <div id="rasum"></div>
+    <div class="btnrow"><button id="raimp">Traer mis juegos jugados</button></div>
+    <div class="hint">Añade a la biblioteca los juegos que has jugado en RetroAchievements, con su progreso de logros (los terminados o con premio van a Completados). Antes de añadir nada verás la pantalla de revisión.</div>
+    <div class="btnrow"><button id="ralinks">Vincular mis juegos</button></div>
+    <div class="hint">Busca entre tus juegos de la app los que coinciden con los que has jugado en RetroAchievements (mismo título y consola) y los vincula, para ver sus logros en el detalle.</div>
+    <div id="ramsg2"></div>`;
+const raMsg = (t, cls = 'ko') => { const el = $('#ramsg2'); if (el && el.isConnected) el.innerHTML = t ? `<div class="status-line ${cls}">${esc(t)}</div>` : ''; };
+function raBind(){
+  const store = () => { const {u, k} = raCreds(); S.raUser = u; S.raKey = k; saveS(); };
+  $('#rachk').onclick = async () => {
+    const b = $('#rachk'), t0 = b.textContent; b.disabled = true; b.textContent = L('Comprobando…', 'Checking…'); raMsg(''); $('#rasum').innerHTML = '';
+    try { const j = await raFetch('profile'); store(); $('#rasum').innerHTML = raSummaryHTML(j); }
+    catch(e){ raMsg(e.message); }
+    finally { if (b.isConnected){ b.disabled = false; b.textContent = t0; } }
+  };
+  $('#raimp').onclick = async () => {
+    const b = $('#raimp'), t0 = b.textContent; b.disabled = true; b.textContent = L('Leyendo tus juegos…', 'Reading your games…'); raMsg('');
+    try {
+      const j = await raFetch('games'); store(); RA_LIST = {t: Date.now(), j};
+      const rows = [];
+      for (const x of j.games){
+        if (!x.t) continue;
+        const done = /^(mastered|completed|beaten)/i.test(x.a), pc = x.m ? Math.round(x.n / x.m * 100) : 0;
+        const r = impRow({title: x.t, platform: raPlat(x.c), status: done ? 'done' : '', progress: done ? 100 : pc}); if (!r) continue;
+        r.ra = x.id; rows.push(r);
+      }
+      if (!rows.length){ raMsg(L('No he encontrado juegos con logros en tu cuenta de RetroAchievements.', 'No games with achievements found on your RetroAchievements account.')); return; }
+      const p = impPrepare(rows); const cut = p.rows.length > IMP_MAX; if (cut) p.rows = p.rows.slice(0, IMP_MAX);
+      impReview({rows: p.rows, have: p.have, kind: 'RetroAchievements', cut}, 'ra');
+    } catch(e){ raMsg(e.message); }
+    finally { if (b.isConnected){ b.disabled = false; b.textContent = t0; } }
+  };
+  $('#ralinks').onclick = async () => {
+    const b = $('#ralinks'), t0 = b.textContent; b.disabled = true; b.textContent = L('Buscando…', 'Searching…'); raMsg('');
+    try {
+      const j = await raFetch('games'); store(); RA_LIST = {t: Date.now(), j};
+      const by = new Map(); for (const x of j.games){ const k = nrmT(x.t) + '|' + raPlat(x.c); if (!by.has(k)) by.set(k, x); }
+      const hits = []; for (const g of list()){ if (g.ra) continue; const t = nrmT(g.title); if (!t) continue; for (const p of plats(g)){ const x = by.get(t + '|' + p); if (x){ hits.push([g, x]); break; } } }
+      if (!hits.length){ raMsg(L('No he encontrado juegos nuevos que vincular.', 'No new games to link.'), 'ok'); return; }
+      const ej = hits.slice(0, 5).map(([g]) => '· ' + g.title).join('\n') + (hits.length > 5 ? '\n…' : '');
+      if (!confirm(L(`Voy a vincular ${hits.length} ${hits.length === 1 ? 'juego' : 'juegos'} con RetroAchievements:\n${ej}\n\n¿Continuar?`, `I will link ${hits.length} ${hits.length === 1 ? 'game' : 'games'} to RetroAchievements:\n${ej}\n\nContinue?`))) return;
+      for (const [g, x] of hits){ g.ra = x.id; touch(g); } save(); render(); raMsg(L(`${hits.length} vinculados.`, `${hits.length} linked.`), 'ok');
+    } catch(e){ raMsg(e.message); }
+    finally { if (b.isConnected){ b.disabled = false; b.textContent = t0; } }
+  };
+}
+
 /* --- compras de la wishlist: al abrir la app (como mucho una vez al día) mira si algún juego de Deseados ya está en tu biblioteca --- */
 async function steamBuyCheck(force){
   if (!force && (S.steamAuto === false || !S.steamKey || !S.steamId || Date.now() - (S.steamChk || 0) < 24 * 3600 * 1000 || !syncBase())) return null;
@@ -4505,7 +4662,7 @@ function impReview(p, from){
     ${p.kind === 'Steam' ? `<div class="btnrow"><button id="iign">Ignorar para siempre los desmarcados</button></div>${p.hidden ? `<div class="hint">${p.hidden} ${p.hidden === 1 ? 'juego oculto' : 'juegos ocultos'} por tu lista de ignorados.</div>` : ''}` : ''}
     <div id="iml" style="margin-top:12px"></div>
     <div class="imbar"><button id="igo" class="pri"></button></div>`);
-  $('#x').onclick = () => from === 'steam' ? openSteam() : from === 'rec' ? closeSheet() : openImport(from);
+  $('#x').onclick = () => from === 'steam' ? openSteam() : from === 'ra' ? openSettings('ra') : from === 'rec' ? closeSheet() : openImport(from);
   if ($('#ifil')) $('#ifil').onchange = e => { const m = e.target.value; IM.rows.forEach(r => { r.sel = !r.dup && !r.rep && !r.odd && (!m || (m === 'played') === (r.sh > 0)); }); impDraw(); };
   $('#ist').onchange = e => { IM.st = e.target.value; $('#idefw').hidden = !!IM.st; impDraw(); };
   $('#idefst').onchange = e => { IM.defSt = e.target.value; impDraw(); };
@@ -4563,7 +4720,7 @@ function impReview(p, from){
 function impMake(r, t){   // fila de la revisión → juego
   const status = impEffSt(r);
   const g = norm({id:uid(), title:r.title, platform:impEffPl(r), platforms:r.noPl ? [] : [impEffPl(r), ...(r.more || [])], status, progress:0, cover:r.cover, sgdbId:null, notes:r.notes, saga:r.saga || '', tags:r.tags, rating:r.rating,
-    plays:r.plays, est:r.est, played:r.played || 0, steam:r.steam || 0, started:r.started, finished:r.finished, added:t, updated:t});
+    plays:r.plays, est:r.est, played:r.played || 0, steam:r.steam || 0, ra:r.ra || 0, started:r.started, finished:r.finished, added:t, updated:t});
   if (status === 'done'){ g.progress = 100; if (!g.plays) g.plays = 1; } else g.progress = r.progress < 100 ? r.progress : 0;
   return g;
 }
@@ -4578,7 +4735,7 @@ function impPending(){ try { const o = JSON.parse(localStorage.getItem(IMP_STASH
 function impResume(from){
   const o = impPending(); if (!o) return;
   const sel = o.rows.map(r => !!r.sel), p = impPrepare(o.rows); p.rows.forEach((r, i) => { r.sel = sel[i]; });
-  impReview({rows:p.rows, have:p.have, kind:o.kind, cut:false}, /^(Steam|Wishlist de Steam)$/.test(o.kind) ? 'steam' : o.kind === 'Recomendación' ? 'rec' : from);
+  impReview({rows:p.rows, have:p.have, kind:o.kind, cut:false}, /^(Steam|Wishlist de Steam)$/.test(o.kind) ? 'steam' : o.kind === 'RetroAchievements' ? 'ra' : o.kind === 'Recomendación' ? 'rec' : from);
   if (o.st){ IM.st = o.st; $('#ist').value = o.st; $('#idefw').hidden = true; } if (o.defSt){ IM.defSt = o.defSt; $('#idefst').value = o.defSt; } if (o.defPl){ IM.defPl = o.defPl; $('#idefpl').value = o.defPl; }
   impDraw();
 }
@@ -4629,9 +4786,13 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 60;
+const APP_VER = 61;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:61, items:[
+    'RetroAchievements: en Ajustes pones tu usuario y tu clave de la API. Los juegos retro muestran sus logros en el detalle, puedes traer los que ya has jugado allí y ver el resumen de tu perfil.',
+    'Nuevo interruptor en Ajustes → Apariencia para quitar los personajes y las partículas de los temas especiales (los colores, fuentes y formas se quedan).',
+  ]},
   {v:60, items:[
     'Deslizar hacia los lados en una lista te lleva a la anterior o a la siguiente; en la primera, deslizar hacia la derecha abre el panel lateral.',
     'En pantallas bajas (como las de una consola portátil) la cabecera, el menú de abajo y la barra de filtros se esconden al bajar por la lista y vuelven al subir.',

@@ -34,6 +34,7 @@ export default {
     if (url.pathname === '/steamprice') return steamPrice(url, cors);
     if (url.pathname === '/steamfind') return steamFind(url, cors);
     if (url.pathname === '/steamach') return steamAch(req, url, cors);
+    if (url.pathname === '/ra') return retroAch(req, url, cors);
     return proxy(req, url, cors);
   }
 };
@@ -405,6 +406,64 @@ async function hltb(url, cors) {
 //   n = nombre interno, t = título, d = descripción, h = oculto, a = conseguido, u = fecha (s), i / g = icono en color / gris, p = % de jugadores que lo tienen.
 //   error: key | notfound | private (el perfil o los «Detalles del juego» no son públicos) | noach (el juego no tiene logros) | upstream | bad
 const STEAM_IMG = /^https:\/\/[a-z0-9.-]+\.(steamstatic\.com|akamaihd\.net|steamcommunity\.com|steamusercontent\.com)\//i;
+// /ra?q=profile|games|game&u=<usuario>[&g=<id del juego>]  con «Authorization: Bearer <clave de la API de RetroAchievements>»
+//   profile → {ok, user, pts, soft, since, pic, total, recent:[{id, t, c, n, m, at}]}
+//   games   → {ok, count, games:[{id, t, c, n, m, a, d}]}          (todos los juegos con logros ganados; a = premio más alto)
+//   game    → {ok, id, t, c, total, done, pts, items:[{id, t, d, p, i, g, a, h, u, o, r}]}
+const RA_API = 'https://retroachievements.org/API/', RA_MEDIA = 'https://media.retroachievements.org';
+async function retroAch(req, url, cors) {
+  const q = url.searchParams.get('q') || '', u = (url.searchParams.get('u') || '').trim(), g = url.searchParams.get('g') || '';
+  const key = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  if (!/^[A-Za-z0-9]{32}$/.test(key)) return json({ok: false, error: 'key'}, cors);
+  if (!/^[A-Za-z0-9_.\-]{2,40}$/.test(u)) return json({ok: false, error: 'bad'}, cors);
+  const get = async (file, p) => {
+    const r = await fetch(RA_API + file + '?' + new URLSearchParams({y: key, ...p}), {headers: {'User-Agent': 'BacklogMGR', Accept: 'application/json'}});
+    let b = null; try { b = await r.json(); } catch (e) {}
+    return {status: r.status, body: b};
+  };
+  const bad = r => r.status === 401 || r.status === 403;
+  const ts = s => { const t = Date.parse(String(s || '').replace(' ', 'T') + 'Z'); return t ? Math.floor(t / 1000) : 0; };
+  const skip = c => /^(events|hubs|standalone)$/i.test(String(c || ''));
+  try {
+    if (q === 'profile') {
+      const [p, c, rc] = await Promise.all([get('API_GetUserProfile.php', {u}), get('API_GetUserCompletionProgress.php', {u, c: '1'}), get('API_GetUserRecentlyPlayedGames.php', {u, c: '5'})]);
+      if (bad(p)) return json({ok: false, error: 'key'}, cors);
+      if (!p.body || !p.body.User) return json({ok: false, error: p.status === 404 || p.body ? 'notfound' : 'upstream'}, cors);
+      const b = p.body;
+      return json({ok: true, user: String(b.User), pts: +b.TotalPoints || 0, soft: +b.TotalSoftcorePoints || 0, since: String(b.MemberSince || '').slice(0, 10),
+        pic: b.UserPic ? RA_MEDIA + b.UserPic : '', total: c.body && +c.body.Total || 0,
+        recent: (Array.isArray(rc.body) ? rc.body : []).slice(0, 5).map(x => ({id: +x.GameID, t: String(x.Title || ''), c: String(x.ConsoleName || ''), n: +x.NumAchieved || 0, m: +x.NumPossibleAchievements || 0, at: ts(x.LastPlayed)}))}, cors);
+    }
+    if (q === 'games') {
+      const out = []; let count = 0;
+      for (let o = 0; o < 1500; o += 500) {
+        const r = await get('API_GetUserCompletionProgress.php', {u, c: '500', o: String(o)});
+        if (bad(r)) return json({ok: false, error: 'key'}, cors);
+        if (!r.body || !Array.isArray(r.body.Results)) { if (o === 0) return json({ok: false, error: r.status === 404 || r.body ? 'notfound' : 'upstream'}, cors); break; }
+        count = +r.body.Total || count;
+        for (const x of r.body.Results) if (!skip(x.ConsoleName)) out.push({id: +x.GameID, t: String(x.Title || ''), c: String(x.ConsoleName || ''), n: +x.NumAwarded || 0, m: +x.MaxPossible || 0, a: String(x.HighestAwardKind || ''), d: ts(x.MostRecentAwardedDate)});
+        if (r.body.Results.length < 500) break;
+      }
+      return json({ok: true, count: count || out.length, games: out}, cors);
+    }
+    if (q === 'game') {
+      if (!/^\d{1,9}$/.test(g)) return json({ok: false, error: 'bad'}, cors);
+      const r = await get('API_GetGameInfoAndUserProgress.php', {g, u});
+      if (bad(r)) return json({ok: false, error: 'key'}, cors);
+      const b = r.body; if (!b || typeof b !== 'object' || !b.Title) return json({ok: false, error: r.status === 404 || b ? 'notfound' : 'upstream'}, cors);
+      const ach = Object.values(b.Achievements || {}); if (!ach.length) return json({ok: false, error: 'noach'}, cors);
+      const players = +b.NumDistinctPlayers || +b.NumDistinctPlayersCasual || 0;
+      const items = ach.map(a => {
+        const e = a.DateEarnedHardcore || a.DateEarned || '', badge = String(a.BadgeName || '').replace(/[^0-9A-Za-z_]/g, '');
+        return {id: +a.ID, t: String(a.Title || ''), d: String(a.Description || ''), p: +a.Points || 0, i: RA_MEDIA + '/Badge/' + badge + '.png', g: RA_MEDIA + '/Badge/' + badge + '_lock.png',
+          a: !!e, h: !!a.DateEarnedHardcore, u: ts(e), o: +a.DisplayOrder || 0, r: players ? Math.round((+a.NumAwardedHardcore || +a.NumAwarded || 0) / players * 1000) / 10 : -1};
+      });
+      return json({ok: true, id: +g, t: String(b.Title), c: String(b.ConsoleName || ''), total: items.length, done: items.filter(x => x.a).length, pts: items.filter(x => x.a).reduce((s, x) => s + x.p, 0), items}, cors);
+    }
+    return json({ok: false, error: 'bad'}, cors);
+  } catch (e) { return json({ok: false, error: 'upstream'}, cors); }
+}
+
 async function steamAch(req, url, cors) {
   const app = url.searchParams.get('app') || '', t = steamTarget(url.searchParams.get('u'));
   if (!/^\d{1,10}$/.test(app) || !t) return json({ok: false, error: 'bad'}, cors);

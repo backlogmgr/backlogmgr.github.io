@@ -2,6 +2,10 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 61
+- RetroAchievements: en Ajustes pones tu usuario y tu clave de la API. Los juegos retro muestran sus logros en el detalle, puedes traer los que ya has jugado allí y ver el resumen de tu perfil.
+- Nuevo interruptor en Ajustes → Apariencia para quitar los personajes y las partículas de los temas especiales (los colores, fuentes y formas se quedan).
+
 ## Versión 60
 - Deslizar hacia los lados en una lista te lleva a la anterior o a la siguiente; en la primera, deslizar hacia la derecha abre el panel lateral.
 - En pantallas bajas (como las de una consola portátil) la cabecera, el menú de abajo y la barra de filtros se esconden al bajar por la lista y vuelven al subir.
