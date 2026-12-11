@@ -460,6 +460,14 @@ async function retroAch(req, url, cors) {
       });
       return json({ok: true, id: +g, t: String(b.Title), c: String(b.ConsoleName || ''), total: items.length, done: items.filter(x => x.a).length, pts: items.filter(x => x.a).reduce((s, x) => s + x.p, 0), items}, cors);
     }
+    if (q === 'catalog') {   // todos los juegos con logros de una consola (para buscar uno que aún no has jugado en RA)
+      const c = url.searchParams.get('c') || ''; if (!/^\d{1,3}$/.test(c)) return json({ok: false, error: 'bad'}, cors);
+      const r = await get('API_GetGameList.php', {i: c, f: '1'});
+      if (bad(r)) return json({ok: false, error: 'key'}, cors);
+      if (!Array.isArray(r.body)) return json({ok: false, error: 'upstream'}, cors);
+      const games = r.body.filter(x => x && x.Title && !/~(hack|demo|homebrew|prototype|unlicensed)~/i.test(x.Title)).map(x => ({id: +x.ID, t: String(x.Title)}));
+      return json({ok: true, c: r.body[0] ? String(r.body[0].ConsoleName || '') : '', games}, cors);
+    }
     return json({ok: false, error: 'bad'}, cors);
   } catch (e) { return json({ok: false, error: 'upstream'}, cors); }
 }
