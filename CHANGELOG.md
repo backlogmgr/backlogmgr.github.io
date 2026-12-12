@@ -2,6 +2,9 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 62
+- Manejo con mando: cruceta o stick izquierdo mueven el foco, A abre, B vuelve, stick derecho hace scroll, L1/R1 cambian de lista, Start abre el menú. En la Thor, el detalle de la pantalla de abajo sigue al juego marcado. Se puede desactivar o intercambiar A y B en Ajustes → Apariencia.
+
 ## Versión 61
 - RetroAchievements: en Ajustes pones tu usuario y tu clave de la API. Los juegos retro muestran sus logros en el detalle, puedes traer los que ya has jugado allí y ver el resumen de tu perfil.
 - Nuevo interruptor en Ajustes → Apariencia para quitar solo los personajes y bichitos de los temas especiales (el resto del tema se queda igual).

@@ -1,6 +1,6 @@
 // Service worker: la app funciona sin conexión y las portadas ya vistas se guardan.
-const V = 'backlog-shell-v61', IMG = 'backlog-img-v2';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './fonts.css'];
+const V = 'backlog-shell-v62', IMG = 'backlog-img-v2';
+const SHELL = ['./', './index.html', './fonts.css', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, {cache: 'reload'}))))).then(() => self.skipWaiting()));
