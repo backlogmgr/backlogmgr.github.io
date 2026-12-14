@@ -2,6 +2,9 @@
 
 Lo más reciente arriba. La app también lo muestra en Ajustes → Datos y copias → Novedades.
 
+## Versión 63
+- Mando en la Thor: ahora solo se mueve la pantalla que tiene el foco, ya no se pone blanquecina la de arriba y al salir de la app se cierra también la de abajo (hay que instalar el APK 1.2). Si el mando no responde en el navegador, prueba a pulsar un botón primero.
+
 ## Versión 62
 - Manejo con mando: cruceta o stick izquierdo mueven el foco, A abre, B vuelve, stick derecho hace scroll, L1/R1 cambian de lista, Start abre el menú. En la Thor, el detalle de la pantalla de abajo sigue al juego marcado. Se puede desactivar o intercambiar A y B en Ajustes → Apariencia.
 

@@ -1131,6 +1131,7 @@ const EN = {
   'No se pudieron descifrar los datos de la nube con este código.':'Could not decrypt the cloud data with this code.'
 };
 const MES_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+Object.assign(EN, {'Mando en la Thor: ahora solo se mueve la pantalla que tiene el foco, ya no se pone blanquecina la de arriba y al salir de la app se cierra también la de abajo (hay que instalar el APK 1.2). Si el mando no responde en el navegador, prueba a pulsar un botón primero.':'Gamepad on the Thor: only the focused screen moves now, the top screen no longer turns whitish and the bottom screen closes when you leave the app (install APK 1.2). If the gamepad does not respond in a browser, press a button first.'});
 Object.assign(EN, {'Manejo con mando: cruceta o stick izquierdo mueven el foco, A abre, B vuelve, stick derecho hace scroll, L1/R1 cambian de lista, Start abre el menú. En la Thor, el detalle de la pantalla de abajo sigue al juego marcado. Se puede desactivar o intercambiar A y B en Ajustes → Apariencia.':'Gamepad control: D-pad or left stick moves the focus, A opens, B goes back, right stick scrolls, L1/R1 switch lists, Start opens the menu. On the Thor, the detail on the bottom screen follows the highlighted game. You can turn it off or swap A and B in Settings → Appearance.','Manejar la app con el mando':'Control the app with a gamepad','Intercambiar los botones A y B':'Swap the A and B buttons','Con un mando conectado (o los botones de una consola portátil): cruceta o stick izquierdo mueven el foco, A abre o acepta, B vuelve, stick derecho hace scroll, L1/R1 cambian de lista, L2/R2 saltan una página, X completa o mueve el juego, Y busca, Start abre el menú y Select cambia el modo de pantallas en la Thor.':'With a gamepad connected (or the buttons of a handheld): D-pad or left stick moves the focus, A opens or accepts, B goes back, right stick scrolls, L1/R1 switch lists, L2/R2 jump a page, X completes or moves the game, Y searches, Start opens the menu and Select changes the screen mode on the Thor.'});
 Object.assign(EN, {'RetroAchievements: en Ajustes pones tu usuario y tu clave de la API. Los juegos retro muestran sus logros en el detalle, puedes traer los que ya has jugado allí y ver el resumen de tu perfil.':'RetroAchievements: enter your username and API key in Settings. Retro games show their achievements in the details, you can bring in the ones you have already played there and see your profile summary.','Nuevo interruptor en Ajustes → Apariencia para quitar solo los personajes y bichitos de los temas especiales (el resto del tema se queda igual).':'New switch in Settings → Appearance to remove only the characters and critters from special themes (the rest of the theme stays).'});
 Object.assign(EN, {'Sin personajes en los temas especiales':'No characters in special themes','Quita solo los personajes y bichitos de los temas especiales. El resto del tema (colores, fuentes, formas, nubes, chispas y demás efectos) se queda igual.':'Removes only the characters and critters from special themes. Everything else (colours, fonts, shapes, clouds, sparks and other effects) stays.','Logros de RetroAchievements':'RetroAchievements achievements','Conecta tu cuenta de RetroAchievements para ver los logros de tus juegos retro en su detalle, traer los juegos que ya has jugado y ver tu resumen. La clave se guarda solo en este dispositivo (no va en las copias ni se sincroniza) y solo se usa para leer tus datos.':'Connect your RetroAchievements account to see the achievements of your retro games in their details, bring in the games you have already played and see your summary. The key is stored only on this device (not in backups, not synced) and is only used to read your data.','Usuario de RetroAchievements':'RetroAchievements username','Tu usuario':'Your username','Clave de la API':'API key','Pega aquí tu clave (32 caracteres)':'Paste your key here (32 characters)','Comprobar y ver mi resumen':'Check and see my summary','Traer mis juegos jugados':'Bring in my played games','Vincular mis juegos':'Link my games','Añade a la biblioteca los juegos que has jugado en RetroAchievements, con su progreso de logros (los terminados o con premio van a Completados). Antes de añadir nada verás la pantalla de revisión.':'Adds the games you have played on RetroAchievements to the library, with their achievement progress (finished or awarded ones go to Completed). You will see the review screen before anything is added.','Busca entre tus juegos de la app los que coinciden con los que has jugado en RetroAchievements (mismo título y consola) y los vincula, para ver sus logros en el detalle.':'Looks among your games in the app for those matching what you have played on RetroAchievements (same title and console) and links them, so you can see their achievements in the details.'});
@@ -2420,7 +2421,7 @@ function padMove(dir){
   let cur = GP.cur && ts.includes(GP.cur) ? GP.cur : null;
   if (!cur){
     const vis = t => { const r = t.getBoundingClientRect(); return r.bottom > 60 && r.top < innerHeight - 40; };
-    cur = ts.find(t => t.classList.contains('card') && vis(t)) || ts.find(vis) || ts[0];
+    cur = ts.find(t => t.classList.contains('card') && vis(t)) || ts.find(t => vis(t) && t.id !== 'x') || ts.find(vis) || ts[0];
     padSet(cur); return;
   }
   const c = gpCtr(cur.getBoundingClientRect()); let best = null, bs = 1e9;
@@ -2473,8 +2474,12 @@ function padHandle(k, v, fromPeer){
     else if (k === 'b'){
       const a = document.activeElement;
       if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){ a.blur(); return; }
-      const x = $('#sheet #x'); if (x) x.click(); else closeSheet();
-      GP.cur = null; if (DUAL === 'detail') dualSend({t: 'pane', v: 'list'});
+      const x = $('#sheet #x'), nested = x && /atr[aá]s|back/i.test(x.textContent);
+      if (DUAL === 'detail' && fromPeer && !nested){   // desde la lista: se vuelve a ella sin vaciar el detalle de abajo
+        if (GP.cur) GP.cur.classList.remove('gpf'); GP.cur = null; $('#sheet').scrollTop = 0; dualSend({t: 'pane', v: 'list'}); return;
+      }
+      if (x) x.click(); else closeSheet();
+      GP.cur = null; if (DUAL === 'detail' && !nested) dualSend({t: 'pane', v: 'list'});
     }
     return;
   }
@@ -2492,14 +2497,7 @@ function padHandle(k, v, fromPeer){
   else if (k === 'start') drawerOpen(true);
   else if (k === 'sel'){ try { window.AndroidDual.cycleMode(); } catch(_) {} }
 }
-function padPoll(){
-  GP.raf = requestAnimationFrame(padPoll);
-  if (document.hidden || S.padOff) return;
-  let p = null; for (const x of (navigator.getGamepads ? navigator.getGamepads() : [])) if (x && x.connected){ p = x; break; }
-  if (!p){ cancelAnimationFrame(GP.raf); GP.raf = 0; return; }
-  const b = i => { const t = p.buttons[i]; return !!t && (t.pressed || t.value > .5); }, ax = i => p.axes[i] || 0, sw = !!S.padSwap;
-  const dn = {up: b(12) || ax(1) < -.55, down: b(13) || ax(1) > .55, left: b(14) || ax(0) < -.55, right: b(15) || ax(0) > .55,
-    a: b(sw ? 1 : 0), b: b(sw ? 0 : 1), x: b(2), y: b(3), l1: b(4), r1: b(5), l2: b(6), r2: b(7), sel: b(8), start: b(9)};
+function padFeed(dn, sy){   // dn = botones que están pulsados ahora; las direcciones se repiten mientras se mantienen
   const now = performance.now();
   for (const k in dn){
     const st = GP.st[k] || (GP.st[k] = {d: false, n: 0});
@@ -2508,8 +2506,31 @@ function padPoll(){
       else if (/^(up|down|left|right)$/.test(k) && now >= st.n){ st.n = now + 110; padHandle(k); }
     } else st.d = false;
   }
-  const sy = ax(3); if (Math.abs(sy) > .2) padHandle('scroll', sy * 16);
+  if (Math.abs(sy) > .2) padHandle('scroll', sy * 16);
 }
+function padPoll(){   // Gamepad API: navegador normal; en el APK de Android lo sustituyen los botones nativos
+  GP.raf = requestAnimationFrame(padPoll);
+  if (document.hidden || S.padOff || GP.native || (DUAL && !document.hasFocus())) return;
+  let p = null; for (const x of (navigator.getGamepads ? navigator.getGamepads() : [])) if (x && x.connected){ p = x; break; }
+  if (!p){ cancelAnimationFrame(GP.raf); GP.raf = 0; return; }
+  const b = i => { const t = p.buttons[i]; return !!t && (t.pressed || t.value > .5); }, ax = i => p.axes[i] || 0, sw = !!S.padSwap;
+  padFeed({up: b(12) || ax(1) < -.55, down: b(13) || ax(1) > .55, left: b(14) || ax(0) < -.55, right: b(15) || ax(0) > .55,
+    a: b(sw ? 1 : 0), b: b(sw ? 0 : 1), x: b(2), y: b(3), l1: b(4), r1: b(5), l2: b(6), r2: b(7), sel: b(8), start: b(9)}, ax(3));
+}
+window.__padKey = (k, rep) => {   // botones que llegan del APK (cada ventana solo recibe los suyos cuando tiene el foco)
+  GP.native = true; if (S.padOff) return;
+  if (S.padSwap && (k === 'a' || k === 'b')) k = k === 'a' ? 'b' : 'a';
+  if (rep && !/^(up|down|left|right)$/.test(k)) return;
+  padHandle(k);
+};
+window.__padAxes = (lx, ly, rx, ry, hx, hy) => {   // sticks y cruceta analógica
+  GP.native = true; GP.ax = {lx, ly, ry, hx, hy};
+  if (!GP.axT) GP.axT = setInterval(() => {
+    const a = GP.ax; if (!a || S.padOff){ clearInterval(GP.axT); GP.axT = 0; return; }
+    padFeed({up: a.ly < -.55 || a.hy < 0, down: a.ly > .55 || a.hy > 0, left: a.lx < -.55 || a.hx < 0, right: a.lx > .55 || a.hx > 0}, a.ry);
+    if (Math.abs(a.lx) < .1 && Math.abs(a.ly) < .1 && Math.abs(a.ry) < .1 && !a.hx && !a.hy){ clearInterval(GP.axT); GP.axT = 0; padFeed({up: 0, down: 0, left: 0, right: 0}, 0); }
+  }, 16);
+};
 function padStart(){ if (!GP.raf) GP.raf = requestAnimationFrame(padPoll); }
 addEventListener('gamepadconnected', padStart);
 if (navigator.getGamepads && [...navigator.getGamepads()].some(Boolean)) padStart();
@@ -4943,9 +4964,12 @@ function impDone(ids, o){
 }
 
 /* ---------- novedades y aviso de actualización ---------- */
-const APP_VER = 62;
+const APP_VER = 63;
 /* Historial de cambios: cada versión nueva añade su entrada AL PRINCIPIO. La primera es la que enseña el aviso de novedades. */
 const CHANGELOG = [
+  {v:63, items:[
+    'Mando en la Thor: ahora solo se mueve la pantalla que tiene el foco, ya no se pone blanquecina la de arriba y al salir de la app se cierra también la de abajo (hay que instalar el APK 1.2). Si el mando no responde en el navegador, prueba a pulsar un botón primero.',
+  ]},
   {v:62, items:[
     'Manejo con mando: cruceta o stick izquierdo mueven el foco, A abre, B vuelve, stick derecho hace scroll, L1/R1 cambian de lista, Start abre el menú. En la Thor, el detalle de la pantalla de abajo sigue al juego marcado. Se puede desactivar o intercambiar A y B en Ajustes → Apariencia.',
   ]},
